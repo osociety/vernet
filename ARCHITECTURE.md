@@ -197,6 +197,41 @@ colors.
 
 ------------------------------------------------------------------------
 
+### Camera Detection
+
+List the devices on the local network that may be IP cameras, with the
+evidence behind each guess.
+
+Responsibilities:
+
+-   a dedicated scan from the Wi-Fi panel on the home dashboard, reusing
+    the host scan so vendor, names and open ports are already resolved
+-   offline heuristics only: curated camera-vendor OUIs and vendor-name
+    keywords, RTSP ports (554, 8554, 10554), camera service ports
+    (37777, 34567, 8899), camera-like hostnames and brand tokens, and a
+    web-only IoT device as the weakest signal
+-   confidence from weighted signals — high at 4, medium at 2, low below
+    that — so a vendor match alone outranks a generic web port, and a
+    device matched only by its web interface never reads as certain
+-   the device running the app and the gateway are excluded, because both
+    always expose a web interface
+-   tap-through to the device detail page for the port scan, a
+    router-blocking guide with numbered steps and a link to the gateway
+    admin page, and a "Not a camera" mark that hides the device from
+    later scans
+-   a legal note that the scan stays on the user's own network and never
+    touches a camera's video stream
+
+Service location:
+
+lib/services/network_analysis/camera_detector.dart (pure, no I/O), with
+the model in `lib/models/camera_detection.dart` and the page in
+`lib/pages/camera_detection/camera_detection_page.dart`. Dismissals live
+in `lib/repository/camera_detection_dismissal_repository.dart`, keyed by
+both the normalized MAC and the address so a DHCP change keeps the mark.
+
+------------------------------------------------------------------------
+
 ### Network Health Report
 
 Turn one scan's findings into a graded, full-page report.

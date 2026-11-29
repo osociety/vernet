@@ -15,6 +15,7 @@ import 'package:vernet/models/ndt7_result.dart';
 import 'package:vernet/models/network_connection_status.dart';
 import 'package:vernet/models/wifi_info.dart';
 import 'package:vernet/models/wifi_metrics.dart';
+import 'package:vernet/pages/camera_detection/camera_detection_page.dart';
 import 'package:vernet/pages/donate_page.dart';
 import 'package:vernet/pages/host_scan_page/host_scan_page.dart';
 import 'package:vernet/pages/host_scan_page/scan_history/scan_history_page.dart';
@@ -283,6 +284,15 @@ class _WifiDetailState extends State<HomePage> {
     );
   }
 
+  void _openCameraDetection(WifiInfo info) {
+    Navigator.push(
+      context,
+      MaterialPageRoute<void>(
+        builder: (context) => CameraDetectionPage(wifiInfo: info),
+      ),
+    );
+  }
+
   Widget _buildWifiPanel(BuildContext context, WifiInfo info,
       {bool isChecking = false}) {
     final colors = Theme.of(context).colorScheme;
@@ -446,6 +456,18 @@ class _WifiDetailState extends State<HomePage> {
                 icon: const Icon(Icons.history),
               ),
             ],
+          ),
+          const SizedBox(height: 10),
+          SizedBox(
+            width: double.infinity,
+            child: OutlinedButton.icon(
+              key: WidgetKey.cameraDetectionButton.key,
+              onPressed: (connected || globals.testingActive)
+                  ? () => _openCameraDetection(info)
+                  : null,
+              icon: const Icon(Icons.videocam_outlined),
+              label: Text(l10n.cameraDetectionTitle),
+            ),
           ),
         ],
       ),
