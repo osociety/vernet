@@ -3,7 +3,7 @@ import 'package:vernet/models/changelog_entry.dart';
 import 'package:vernet/values/store_links.dart';
 
 /// The version these notes describe: the `version:` in `pubspec.yaml`.
-const String changelogVersion = '1.8.0';
+const String changelogVersion = '1.9.0';
 
 /// Release notes for [changelogVersion], in the language [l10n] renders.
 ///
@@ -14,11 +14,14 @@ const String changelogVersion = '1.8.0';
 ChangelogEntry currentChangelog(AppLocalizations l10n) => ChangelogEntry(
       version: changelogVersion,
       changes: [
-        l10n.changelogTrustedDevices,
-        l10n.changelogTrustScore,
-        l10n.changelogSettingsCategories,
-        l10n.changelogScanBehavior,
-        l10n.changelogSpeedChart,
+        l10n.changelogCameraDetection,
+        l10n.changelogDeviceRisk,
+        l10n.changelogHealthReport,
+        l10n.changelogFindingFixes,
+        l10n.changelogScanFilters,
+        l10n.changelogSettingsReset,
+        l10n.changelogLocaleNumbers,
+        l10n.changelogIosScanFixes,
       ],
     );
 

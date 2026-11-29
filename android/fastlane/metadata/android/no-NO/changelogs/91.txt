@@ -1,0 +1,8 @@
+Kameraer oppdages og får sin egen fane og side.
+Enheter vurderes etter risiko, og risikable åpne porter listes opp.
+Hver skanning får en nettverkshelserapport med karakter.
+Funn senker nettverksscoren og inneholder utbedringstrinn.
+Enhetslisten viser åpne porter og filtre for Alle, Enheter og Kameraer.
+Innstillingene er gruppert og kan nullstilles med ett trykk.
+Tall følger språkets skilletegn.
+iOS-statuslinjen er tilbake, og skanninger henger ikke lenger på mDNS.

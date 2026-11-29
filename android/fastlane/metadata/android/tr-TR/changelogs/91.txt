@@ -1,0 +1,8 @@
+Kameralar algılanır ve kendi sekme ve sayfasına sahip olur.
+Cihazlar riske göre derecelendirilir ve riskli açık portlar listelenir.
+Her tarama bir ağ sağlığı raporu ve notu alır.
+Bulgular ağ puanını düşürür ve düzeltme adımları içerir.
+Cihaz listesi açık portları ve Tümü, Cihazlar, Kameralar filtrelerini gösterir.
+Ayarlar gruplanmıştır ve tek dokunuşla sıfırlanabilir.
+Sayılar dilinizin ayırıcılarını kullanır.
+iOS durum çubuğu geri döndü ve taramalar artık mDNS'te takılmıyor.

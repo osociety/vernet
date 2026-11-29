@@ -1,0 +1,8 @@
+Camerele sunt detectate și au propriul tab.
+Dispozitivele sunt evaluate după risc, iar porturile riscante sunt listate.
+Fiecare scanare primește un raport de sănătate și o notă.
+Constatările scad scorul rețelei și includ pași de remediere.
+Lista arată porturile deschise și filtre pe tip.
+Setările sunt grupate și pot fi resetate cu o atingere.
+Numerele folosesc separatoarele limbii tale.
+Bara de stare iOS a revenit, iar scanările nu mai blochează pe mDNS.

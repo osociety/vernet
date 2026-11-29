@@ -4740,24 +4740,36 @@
   "@whatsNewReleaseLink": {
     "description": "Link at the foot of the release-notes dialog that opens the running build's own GitHub release page, where the full asset list and the discussion live."
   },
-  "changelogTrustedDevices": "Vernet keeps a trusted-device list and flags new devices",
-  "@changelogTrustedDevices": {
+  "changelogCameraDetection": "Cameras are detected and get their own tab and page",
+  "@changelogCameraDetection": {
     "description": "What's New release-note bullet."
   },
-  "changelogTrustScore": "The network score counts untrusted devices as a risk",
-  "@changelogTrustScore": {
+  "changelogDeviceRisk": "Devices are rated by risk, and risky open ports are listed",
+  "@changelogDeviceRisk": {
     "description": "What's New release-note bullet."
   },
-  "changelogSettingsCategories": "Settings are grouped into clear categories",
-  "@changelogSettingsCategories": {
+  "changelogHealthReport": "Each scan gets a network health report and grade",
+  "@changelogHealthReport": {
     "description": "What's New release-note bullet."
   },
-  "changelogScanBehavior": "Scan timeout, concurrency, ping method and mDNS can be tuned",
-  "@changelogScanBehavior": {
+  "changelogFindingFixes": "Findings lower the network score and include fix steps",
+  "@changelogFindingFixes": {
     "description": "What's New release-note bullet."
   },
-  "changelogSpeedChart": "The speed test chart redraws less while you drag across it",
-  "@changelogSpeedChart": {
+  "changelogScanFilters": "The device list shows open-port counts and All, Devices and Cameras filters",
+  "@changelogScanFilters": {
+    "description": "What's New release-note bullet."
+  },
+  "changelogSettingsReset": "Settings are grouped and can be reset in one tap",
+  "@changelogSettingsReset": {
+    "description": "What's New release-note bullet."
+  },
+  "changelogLocaleNumbers": "Numbers follow the separators of your language",
+  "@changelogLocaleNumbers": {
+    "description": "What's New release-note bullet."
+  },
+  "changelogIosScanFixes": "The iOS status bar is back and scans no longer hang on mDNS",
+  "@changelogIosScanFixes": {
     "description": "What's New release-note bullet."
   },
   "commonCouldNotLaunch": "Could not launch {url}",

@@ -1,0 +1,8 @@
+Kameras werden erkannt und bekommen einen eigenen Tab.
+Geräte werden nach Risiko bewertet; riskante Ports sind gelistet.
+Jeder Scan erhält einen Netzwerk-Gesundheitsbericht mit Note.
+Befunde senken den Score und nennen Lösungsschritte.
+Die Geräteliste zeigt offene Ports und Filter für Geräte und Kameras.
+Einstellungen sind gruppiert und mit einem Tipp zurücksetzbar.
+Zahlen folgen den Trennzeichen deiner Sprache.
+iOS: Statusleiste zurück; Scans hängen nicht mehr an mDNS.

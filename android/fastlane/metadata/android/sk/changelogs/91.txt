@@ -1,0 +1,8 @@
+Kamery sa rozpoznajú a majú vlastnú kartu aj stránku.
+Zariadenia sa hodnotia podľa rizika a rizikové otvorené porty sa vypisujú.
+Každé skenovanie dostane správu o stave siete a hodnotenie.
+Nálezy znižujú skóre siete a obsahujú kroky na nápravu.
+Zoznam zariadení ukazuje otvorené porty a filtre Všetko, Zariadenia a Kamery.
+Nastavenia sú rozdelené do skupín a dajú sa resetovať jedným klepnutím.
+Čísla používajú oddeľovače vášho jazyka.
+Stavový riadok iOS je späť a skenovania už nevisia na mDNS.
