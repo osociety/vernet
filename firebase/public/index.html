@@ -290,7 +290,7 @@
   /* Camera detection spotlight: the feature the page leads with, so it gets a
      card of its own between the hero and the generic feature list. */
   .spotlight {
-    display: grid; grid-template-columns: minmax(0, 1fr) 200px; gap: 32px;
+    display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 40px;
     align-items: center;
     border-radius: 24px; padding: 48px;
     background: linear-gradient(135deg, rgba(160,107,255,0.16), rgba(85,23,140,0.28));
@@ -304,21 +304,14 @@
   .spotlight p { color: var(--ink-dim); line-height: 1.65; margin: 0; max-width: 620px; }
   .spotlight .checklist { margin-top: 18px; }
   .spotlight .cta-row { justify-content: flex-start; margin: 24px 0 0; }
-  .spotlight-badge {
-    display: flex; align-items: center; justify-content: center;
-    width: 200px; height: 200px; border-radius: 50%;
-    color: var(--purple-accent-2);
-    background: radial-gradient(circle at 35% 30%, rgba(160,107,255,0.35), rgba(16,10,26,0.2) 70%);
-    border: 1px solid rgba(160,107,255,0.35);
-    box-shadow: 0 24px 48px -24px rgba(0,0,0,0.6);
-  }
-  .spotlight-badge svg {
-    width: 88px; height: 88px; fill: none; stroke: currentColor;
-    stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round;
+  .spotlight-shot {
+    width: 100%; max-width: 300px; justify-self: center;
+    border-radius: 20px; border: 1px solid rgba(255,255,255,0.14);
+    box-shadow: 0 30px 70px -25px rgba(0,0,0,0.65);
   }
   @media (max-width: 780px) {
     .spotlight { grid-template-columns: minmax(0, 1fr); padding: 32px 24px; }
-    .spotlight-badge { display: none; }
+    .spotlight-shot { max-width: 260px; margin-top: 8px; }
   }
 
   footer {
@@ -800,9 +793,7 @@
           <a href="#download" class="btn">Scan your network</a>
         </div>
       </div>
-      <div class="spotlight-badge" aria-hidden="true">
-        <svg viewBox="0 0 24 24"><path d="M3 8h3l2-3h8l2 3h3v11H3V8Z"/><circle cx="12" cy="13.5" r="3.5"/><path d="M17 11h.01"/></svg>
-      </div>
+      <img class="spotlight-shot" loading="lazy" decoding="async" width="585" height="1266" src="images/camera-detection.webp" alt="Vernet camera detection page listing a suspected camera with its open ports">
     </div>
   </div>
 </section>
@@ -933,6 +924,19 @@
           <li>Spot unfamiliar devices at a glance</li>
         </ul>
       </div>
+    </div>
+    <div class="showcase">
+      <div class="txt">
+        <span class="eyebrow">Cameras</span>
+        <h2>Give suspected cameras a tab of their own</h2>
+        <p>Devices that look like cameras are grouped under their own tab next to the full list, and every device carries a risk rating, so the two things worth checking first never hide in a long list.</p>
+        <ul class="checklist">
+          <li>All, Devices and Cameras tabs with live counts</li>
+          <li>Low, medium or high risk on every device</li>
+          <li>Open-port counts without opening each device</li>
+        </ul>
+      </div>
+      <img loading="lazy" decoding="async" width="585" height="1266" src="images/cameras-tab.webp" alt="Vernet device list with a Cameras tab and medium risk ratings">
     </div>
     <div class="showcase">
       <div class="txt">
