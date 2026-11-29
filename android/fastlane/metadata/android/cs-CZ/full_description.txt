@@ -17,6 +17,12 @@ Prohledejte zařízení a najděte otevřené porty — zjistíte, které služb
 🌐 Co se skrývá za touto adresou?
 Vestavěné nástroje DNS vyhledají doménová jména, převedou IP adresy a ukážou, jak se adresy na internetu mapují.
 
+🎥 Jsou v mé síti kamery?
+Vernet označí zařízení, která vypadají jako kamery, a dá jim vlastní kartu, abyste si mohli prohlédnout, co vás možná sleduje, než jim budete věřit.
+
+🛡️ Je moje síť zabezpečená?
+Každé zařízení dostane hodnocení rizika nízké, střední nebo vysoké a rizikové otevřené porty se vypisují jako nálezy. Každý sken přinese zdravotní přehled sítě s hodnocením, nálezy se počítají do skóre a každý obsahuje očíslované kroky k nápravě.
+
 ✅ Zdarma a open source
 Vernet je bezplatný a open-source na GitHubu: https://github.com/osociety/vernet
 Tento sestavení může obsahovat reklamy. Pokud je nechcete, nainstalujte Vernet z F-Droidu.

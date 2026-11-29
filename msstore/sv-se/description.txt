@@ -17,5 +17,11 @@ Sök en enhet efter öppna portar och se vilka tjänster som går att nå – an
 🌐 Vad ligger bakom den här adressen?
 Använd de inbyggda DNS-verktygen för att slå upp domännamn, lösa IP-adresser och följa hur adresser mappas på internet.
 
+🎥 Finns det kameror i mitt nätverk?
+Vernet markerar enheter som liknar kameror och ger dem en egen flik, så du kan granska vad som kan titta på dig innan du litar på dem.
+
+🛡️ Är mitt nätverk säkert?
+Varje enhet får en riskbedömning låg, medel eller hög, och riskfyllda öppna portar listas som fynd. Varje skanning ger en nätverkshälsorapport med betyg, fynd räknas i din poäng och varje fynd innehåller numrerade åtgärdssteg.
+
 ✅ Gratis och open source
 Vernet är gratis och open source på GitHub: https://github.com/osociety/vernet

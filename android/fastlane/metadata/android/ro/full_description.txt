@@ -17,6 +17,12 @@ Scanează un dispozitiv pentru porturi deschise și vezi ce servicii sunt accesi
 🌐 Ce se ascunde în spatele acestei adrese?
 Folosește uneltele DNS încorporate pentru a căuta nume de domeniu, a rezolva IP-uri și a urmări cum sunt mapate adresele pe internet.
 
+🎥 Există camere în rețeaua mea?
+Vernet marchează dispozitivele care arată ca niște camere și le oferă propriul tab, ca să poți verifica ce te-ar putea urmări înainte să ai încredere în ele.
+
+🛡️ Rețeaua mea este sigură?
+Fiecare dispozitiv primește o evaluare de risc mică, medie sau mare, iar porturile deschise riscante sunt listate ca constatări. Fiecare scanare oferă un raport de sănătate a rețelei cu notă, constatările contează în scor, iar fiecare include pași numerotați de remediere.
+
 ✅ Gratuit și open-source
 Vernet este gratuit și open-source pe GitHub: https://github.com/osociety/vernet
 Această versiune poate conține reclame. Pentru o experiență fără reclame, obține Vernet pe F-Droid.

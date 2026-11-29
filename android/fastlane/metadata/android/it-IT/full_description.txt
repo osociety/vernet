@@ -17,6 +17,12 @@ Scansiona un dispositivo alla ricerca di porte aperte per vedere quali servizi s
 🌐 Cosa c'è dietro questo indirizzo?
 Usa gli strumenti DNS integrati per cercare nomi a dominio, risolvere IP e tracciare come gli indirizzi sono mappati su internet.
 
+🎥 Ci sono telecamere sulla mia rete?
+Vernet segnala i dispositivi che sembrano telecamere e assegna loro una scheda dedicata, così puoi controllare cosa potrebbe osservarti prima di fidarti di loro.
+
+🛡️ La mia rete è sicura?
+Ogni dispositivo riceve una valutazione del rischio bassa, media o alta, e le porte aperte a rischio sono elencate come rilevamenti. Ogni scansione produce un rapporto di salute della rete con un voto, i rilevamenti contano nel punteggio e ognuno include passaggi numerati per risolverlo.
+
 ✅ Gratuita e open source
 Vernet è gratuito e open source su GitHub: https://github.com/osociety/vernet
 Questa build potrebbe contenere annunci. Per un'esperienza senza annunci, ottieni Vernet su F-Droid.
