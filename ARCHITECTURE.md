@@ -95,7 +95,9 @@ Responsibilities:
 
 -   trust registry keyed by normalized MAC address, falling back to the
     IP address for devices that expose no MAC
--   first-scan baseline that trusts the devices already on the network
+-   first-scan baseline that trusts the devices already on the network,
+    except cameras, which stay untrusted until the user trusts them by
+    hand; auto-trusting new devices skips them for the same reason
 -   ip-to-mac key migration when a later scan resolves the MAC
 -   local notification when a scan finds a device outside the registry
 -   security dimension of the network score deducts five points per
@@ -225,6 +227,8 @@ Responsibilities:
     device matched only by its web interface never reads as certain
 -   the device running the app and the gateway are excluded, because both
     always expose a web interface
+-   the device list's type tabs reuse the same detector, so the Cameras tab
+    and the dedicated page group a host the same way
 -   tap-through to the device detail page for the port scan, a
     router-blocking guide with numbered steps and a link to the gateway
     admin page, and a "Not a camera" mark that hides the device from
@@ -377,13 +381,15 @@ The shell (`TabBarPage`) branches at `TabBarPage.largeLayoutBreakpoint`
 destination's navigation label; above it, it shows the `SidebarX` rail and no
 bar of its own.
 
--   A page hosted by the shell must not paint a second heading. Pages read
-    `ShellChrome.providesAppBar(context)` and pass `appBar: null` when it is
-    true. A page pushed with `Navigator` has no `ShellChrome` ancestor, so the
-    same expression keeps its own bar and back button.
+-   A page hosted by the shell must not paint its own heading at any width.
+    The highlighted sidebar row names the destination on desktop, and the
+    shell's `AppBar` repeats it on a phone. Pages read
+    `ShellChrome.inShell(context)` and pass `appBar: null` when it is true. A
+    page pushed with `Navigator` has no `ShellChrome` ancestor, so the same
+    expression keeps its own bar, title and back button.
 -   An action that used to sit in a shell-hosted page's `AppBar` belongs in the
-    page body at that width (`ScanHistoryButton`, placed in the scan results
-    header, is the existing example).
+    page body (`ScanHistoryButton`, placed in the scan results header, is the
+    existing example).
 -   `AdaptiveListTile` renders `CupertinoListTile` on iOS/macOS and `ListTile`
     elsewhere, and aligns both on `ListTile`'s 16px leading edge so a mixed
     list keeps one column. Cupertino clamps `leading` to a square, so a wide

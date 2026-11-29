@@ -57,7 +57,7 @@ class DonatePage extends StatelessWidget {
       isStoreBuild: kStoreBuild,
     );
     return Scaffold(
-      appBar: ShellChrome.providesAppBar(context)
+      appBar: ShellChrome.inShell(context)
           ? null
           : AppBar(title: Text(l10n.navSupport)),
       body: SafeArea(

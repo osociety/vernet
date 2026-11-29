@@ -137,6 +137,22 @@ void main() {
       }
       expect(find.byType(AdaptiveListTile), findsAtLeast(2));
 
+      // The type tabs filter the finished list; cycling through them and back
+      // to All must keep every discovered device reachable. Each label carries
+      // its own count, so match on the name inside the tab bar.
+      Finder tab(String name) => find.descendant(
+            of: find.byType(TabBar),
+            matching: find.textContaining(name),
+          );
+      expect(tab('All'), findsOneWidget);
+      expect(tab('Devices'), findsOneWidget);
+      expect(tab('Cameras'), findsOneWidget);
+      for (final name in ['Cameras', 'Devices', 'All']) {
+        await tester.tap(tab(name));
+        await tester.pumpAndSettle();
+      }
+      expect(find.byKey(WidgetKey.rescanIconButton.key), findsOneWidget);
+
       final routerIconButton =
           find.byKey(WidgetKey.thisDeviceTileIconButton.key);
 

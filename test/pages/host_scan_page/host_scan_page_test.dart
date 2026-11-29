@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:drift/native.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -64,6 +66,33 @@ class _InMemoryDatabaseService implements DatabaseService<AppDatabase> {
 
   @override
   Future<AppDatabase?> open() async => db;
+}
+
+/// Keeps the scan open so the in-progress layout can be inspected.
+class _PendingScannerService implements DeviceScannerService {
+  _PendingScannerService(this.controller);
+
+  final StreamController<DeviceData> controller;
+  int startCalls = 0;
+
+  @override
+  Stream<DeviceData> startNewScan(
+    String subnet,
+    String ip,
+    String gatewayIp, {
+    void Function(double progress)? onProgress,
+  }) {
+    startCalls++;
+    onProgress?.call(0);
+    return controller.stream;
+  }
+
+  @override
+  Future<Stream<List<DeviceData>>> getOnGoingScan() async =>
+      const Stream<List<DeviceData>>.empty();
+
+  @override
+  Future<int> getCurrentDevicesCount() async => 0;
 }
 
 class _MockNotificationPlugin extends Mock
@@ -424,12 +453,11 @@ void main() {
                   onPressed: () => Navigator.push(
                     context,
                     PageRouteBuilder<void>(
-                      // What the compact shell builds: its own bar, then the
+                      // What the shell builds: its own bar, then the
                       // page under a scope that says the heading is taken.
                       pageBuilder: (_, __, ___) => Scaffold(
                         appBar: AppBar(title: const Text('Scan your network')),
                         body: ShellChrome(
-                          hasAppBar: true,
                           child: HostScanPage(),
                         ),
                       ),
@@ -572,6 +600,151 @@ void main() {
     tester.view.physicalSize = const Size(390, 844);
     await tester.pumpAndSettle();
 
+    await disposeTree(tester);
+  });
+
+  testWidgets('labels a device by its number of open ports', (tester) async {
+    await runScan(
+      tester,
+      _FakeScannerService(devices: const [
+        DeviceData(
+          id: 1,
+          scanId: 1,
+          internetAddress: '192.168.1.42',
+          macAddress: '00:03:93:AA:BB:01',
+          vendorName: 'Acme',
+          hostMake: 'Office printer',
+          deviceType: 'Printer',
+          openPorts: '631,9100',
+          currentDeviceIp: '192.168.1.10',
+          gatewayIp: '192.168.1.1',
+        ),
+      ]),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.textContaining('2 open ports'), findsOneWidget);
+    expect(find.textContaining('631'), findsNothing);
+    expect(find.textContaining('9100'), findsNothing);
+
+    await disposeTree(tester);
+  });
+
+  testWidgets('filters the list into cameras and other devices',
+      (tester) async {
+    await runScan(
+      tester,
+      _FakeScannerService(devices: const [
+        DeviceData(
+          id: 1,
+          scanId: 1,
+          internetAddress: '192.168.1.42',
+          macAddress: '00:03:93:AA:BB:01',
+          hostMake: 'Front door',
+          openPorts: '554,80',
+          currentDeviceIp: '192.168.1.10',
+          gatewayIp: '192.168.1.1',
+        ),
+        DeviceData(
+          id: 2,
+          scanId: 1,
+          internetAddress: '192.168.1.43',
+          macAddress: '00:03:93:AA:BB:02',
+          hostMake: 'Office printer',
+          deviceType: 'Printer',
+          openPorts: '631',
+          currentDeviceIp: '192.168.1.10',
+          gatewayIp: '192.168.1.1',
+        ),
+      ]),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('Front door'), findsOneWidget);
+    expect(find.text('Office printer'), findsOneWidget);
+    expect(find.text('All (2)'), findsOneWidget);
+    expect(find.text('Devices (1)'), findsOneWidget);
+    expect(find.text('Cameras (1)'), findsOneWidget);
+
+    await tester.tap(find.text('Cameras (1)'));
+    await tester.pumpAndSettle();
+    expect(find.text('Front door'), findsOneWidget);
+    expect(find.text('Office printer'), findsNothing);
+
+    await tester.tap(find.text('Devices (1)'));
+    await tester.pumpAndSettle();
+    expect(find.text('Front door'), findsNothing);
+    expect(find.text('Office printer'), findsOneWidget);
+
+    await disposeTree(tester);
+  });
+
+  testWidgets('pins the progress bar first and drops the percentage',
+      (tester) async {
+    final controller = StreamController<DeviceData>();
+    final scanner = _PendingScannerService(controller);
+    await getIt.unregister<DeviceScannerService>();
+    getIt.registerSingleton<DeviceScannerService>(scanner);
+
+    tester.view.devicePixelRatio = 1;
+    tester.view.physicalSize = const Size(1200, 1200);
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    await tester.pumpWidget(
+      ChangeNotifierProvider<DarkThemeProvider>(
+        create: (_) => DarkThemeProvider(),
+        child: MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: Builder(
+            builder: (context) => Scaffold(
+              body: Center(
+                child: TextButton(
+                  onPressed: () => Navigator.push(
+                    context,
+                    PageRouteBuilder<void>(
+                      pageBuilder: (_, __, ___) => HostScanPage(),
+                    ),
+                  ),
+                  child: const Text('open'),
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+
+    await tester.tap(find.text('open'));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 250));
+
+    bool loading() => bloc.state.maybeMap(
+          loadInProgress: (_) => true,
+          orElse: () => false,
+        );
+    for (var i = 0; i < 40 && (scanner.startCalls == 0 || !loading()); i++) {
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 20)),
+      );
+      await tester.pump(const Duration(milliseconds: 50));
+    }
+
+    expect(loading(), isTrue);
+    expect(find.byType(LinearProgressIndicator), findsOneWidget);
+    expect(
+      find.byType(CircularProgressIndicator),
+      findsNothing,
+      reason: 'the thin bar replaces the full-screen spinner',
+    );
+    expect(
+      find.textContaining('%'),
+      findsNothing,
+      reason: 'the percentage line was dropped to free vertical space',
+    );
+
+    await controller.close();
     await disposeTree(tester);
   });
 

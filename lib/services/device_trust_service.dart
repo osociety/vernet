@@ -3,6 +3,7 @@ import 'package:vernet/database/drift/drift_database.dart';
 import 'package:vernet/main.dart';
 import 'package:vernet/repository/drift/known_device_repository.dart';
 import 'package:vernet/repository/notification_service.dart';
+import 'package:vernet/services/network_analysis/camera_detector.dart';
 import 'package:vernet/utils/device_util.dart';
 
 /// Records the devices scans discover and answers whether they are trusted.
@@ -64,6 +65,11 @@ class DeviceTrustService {
     final newDevices = <DeviceData>[];
 
     for (final device in devices) {
+      // A camera never inherits the baseline or auto-trust: the user has to
+      // vouch for it by hand, because a camera on the network is exactly the
+      // device worth noticing.
+      final trustedWhenNew =
+          (baseline || trustNewDevices) && !_isCamera(device);
       final macKey = DeviceUtil.macDeviceKey(device.macAddress);
       final addressKey = DeviceUtil.addressDeviceKey(device.internetAddress);
       String deviceKey;
@@ -93,7 +99,7 @@ class DeviceTrustService {
       await _repository.saveSighting(
         device,
         deviceKey: deviceKey,
-        trustedWhenNew: baseline || trustNewDevices,
+        trustedWhenNew: trustedWhenNew,
         seenAt: stamp,
         scanId: scanId,
       );
@@ -103,6 +109,11 @@ class DeviceTrustService {
     }
     return newDevices;
   }
+
+  /// Whether the scan's camera heuristics flag [device]; the same detector
+  /// backs the scan list's Cameras tab, so both agree on what a camera is.
+  static bool _isCamera(DeviceData device) =>
+      CameraDetector.detectDevice(device) != null;
 
   /// Records a finished scan and raises the alert for any untrusted arrivals.
   ///

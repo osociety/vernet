@@ -13,11 +13,13 @@ import 'package:vernet/utils/localization.dart';
 class HostScanPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    // On a phone the shell's bar is the page's only heading, and its action
-    // slot does not exist for the page; the results header carries history then.
-    final shellOwnsBar = ShellChrome.providesAppBar(context);
+    // The shell names this destination through its sidebar (and its bar on a
+    // phone), so the page skips its heading there; the results header carries
+    // the history action when no bar exists. Pushed from the dashboard, the
+    // page is outside the shell and keeps its own bar with the title.
+    final hostedByShell = ShellChrome.inShell(context);
     return Scaffold(
-      appBar: shellOwnsBar
+      appBar: hostedByShell
           ? null
           : AppBar(
               title: Text(context.l10n.hostScanPageTitle),

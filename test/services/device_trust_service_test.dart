@@ -41,12 +41,14 @@ void main() {
     String address = '192.168.0.5',
     String? mac = '00:03:93:AA:BB:CC',
     String? hostMake,
+    String? openPorts,
   }) =>
       DeviceData(
         id: id,
         internetAddress: address,
         macAddress: mac,
         hostMake: hostMake,
+        openPorts: openPorts,
         currentDeviceIp: '192.168.0.100',
         gatewayIp: '192.168.0.1',
         scanId: 7,
@@ -66,6 +68,65 @@ void main() {
       final rows = await repository.getAll();
       expect(rows, hasLength(2));
       expect(rows.every((row) => row.trusted), isTrue);
+    });
+
+    test('leaves a camera untrusted even on the baseline scan', () async {
+      final untrusted = await service.evaluateScan(
+        devices: [
+          device(),
+          device(
+            id: 2,
+            address: '192.168.0.6',
+            mac: '00:03:93:AA:BB:DD',
+            openPorts: '554',
+          ),
+        ],
+        trustNewDevices: false,
+      );
+
+      expect(untrusted, isEmpty);
+      final router = await repository.getByKey('mac:00:03:93:aa:bb:cc');
+      final camera = await repository.getByKey('mac:00:03:93:aa:bb:dd');
+      expect(router!.trusted, isTrue);
+      expect(camera!.trusted, isFalse);
+    });
+
+    test('does not auto-trust a camera seen after the baseline', () async {
+      await service.evaluateScan(
+        devices: [device()],
+        trustNewDevices: false,
+      );
+
+      await service.evaluateScan(
+        devices: [
+          device(
+            id: 2,
+            address: '192.168.0.6',
+            mac: '00:03:93:AA:BB:DD',
+            openPorts: '554',
+          ),
+        ],
+        trustNewDevices: true,
+      );
+
+      final camera = await repository.getByKey('mac:00:03:93:aa:bb:dd');
+      expect(camera!.trusted, isFalse);
+    });
+
+    test('keeps a camera the user trusted by hand', () async {
+      final camera = device(
+        id: 2,
+        address: '192.168.0.6',
+        mac: '00:03:93:AA:BB:DD',
+        openPorts: '554',
+      );
+      await service.evaluateScan(devices: [camera], trustNewDevices: false);
+      await service.setTrusted(camera, true);
+
+      await service.evaluateScan(devices: [camera], trustNewDevices: false);
+
+      final stored = await repository.getByKey('mac:00:03:93:aa:bb:dd');
+      expect(stored!.trusted, isTrue);
     });
 
     test('returns only the device that is new after the baseline', () async {

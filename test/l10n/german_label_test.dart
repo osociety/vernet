@@ -86,6 +86,7 @@ const Set<String> kGermanKeepsTheEnglish = {
   'pingSummaryMax',
   'speedTestServerAt',
   'scoreSpeedServerAt',
+  'scanTabCount',
 };
 
 /// The message entries of one ARB file, metadata (`@`-prefixed) left out.

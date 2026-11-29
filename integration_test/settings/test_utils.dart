@@ -267,7 +267,7 @@ class TestUtils {
     WidgetTester tester,
     CommonFinders find,
   ) async {
-    await tapNavigationItem('Home', tester, find);
+    await tapNavigationItem('Dashboard', tester, find);
   }
 
   static Future<void> tapNavigationItem(
@@ -500,7 +500,7 @@ class TestUtils {
   }
 
   static String? _navigationLabel(WidgetKey key) => switch (key) {
-        WidgetKey.homeButton => 'Home',
+        WidgetKey.homeButton => 'Dashboard',
         WidgetKey.settingsButton => 'Settings',
         WidgetKey.ping => 'Check a website',
         WidgetKey.scanForOpenPortsButton => 'Find security gaps',
