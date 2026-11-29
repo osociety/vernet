@@ -118,6 +118,15 @@ async function sameOriginReferences(page) {
   return resolved;
 }
 
+// Every navigation asks GitHub for the release list and the repo totals, and
+// the unauthenticated budget is sixty calls an hour for the machine's whole IP.
+// One run of this suite asks for more than that, which empties the live site's
+// release history until the window resets, so the default is no network. Tests
+// that read real data unroute this and answer the calls themselves.
+test.beforeEach(async ({ page }) => {
+  await page.route('**api.github.com/**', (route) => route.abort());
+});
+
 test('SITE_URL points at a Firebase-hosted site', async () => {
   // CI's job sets this from the preview channel it is about to promote, which is
   // what makes a red suite block the deployment. Locally it points at a loopback
@@ -338,6 +347,8 @@ test('release history lists the newest stable builds with their artifacts', asyn
     return;
   }
 
+  // The probe answered, so this test spends its calls on the real list.
+  await page.unroute('**api.github.com/**');
   await page.goto('/');
   const rows = page.locator('.release-row');
   await expect(rows, 'release history did not render').toHaveCount(10, { timeout: 30_000 });
@@ -858,6 +869,188 @@ test('each walkthrough block pairs a heading, a screenshot and a checklist', asy
   );
 });
 
+// The order of the walkthrough and the screenshot beside each heading are the
+// page's explanation of what the app does. Pin them so a feature cannot lose its
+// block, or swap screenshots with its neighbour, without this failing first.
+const WALKTHROUGH_STORY = [
+  { eyebrow: 'Discover', shot: 'network-scan.webp', heading: /device/i },
+  { eyebrow: 'Cameras', shot: 'camera-detection.webp', heading: /camera/i },
+  { eyebrow: 'Check connection', shot: 'ping-test.webp', heading: /ping/i },
+  { eyebrow: 'Measure', shot: 'speed-test.webp', heading: /speed/i },
+  { eyebrow: 'Investigate', shot: 'port-scan.webp', heading: /port/i },
+];
+
+test('the walkthrough tells the tools the page ships, in its shipped order', async ({ page }) => {
+  await page.goto('/');
+  const blocks = await page.locator('#how .showcase').evaluateAll((nodes) =>
+    nodes.map((block) => ({
+      eyebrow: (block.querySelector('.eyebrow')?.textContent ?? '').trim(),
+      heading: (block.querySelector('h2')?.textContent ?? '').trim(),
+      shot: (block.querySelector('img')?.getAttribute('src') ?? '').split('/').pop(),
+      text: (block.textContent ?? '').replace(/\s+/g, ' ').trim(),
+    })),
+  );
+
+  expect(
+    blocks.map((block) => `${block.eyebrow} > ${block.shot}`),
+    'the walkthrough no longer tells the story it shipped',
+  ).toEqual(WALKTHROUGH_STORY.map((step) => `${step.eyebrow} > ${step.shot}`));
+
+  const problems = [];
+  blocks.forEach((block, index) => {
+    const expected = WALKTHROUGH_STORY[index];
+    if (!expected.heading.test(block.heading)) {
+      problems.push(
+        `block ${index} heading "${block.heading}" no longer mentions ${expected.heading}`,
+      );
+    }
+  });
+  if (new Set(blocks.map((block) => block.shot)).size !== blocks.length) {
+    problems.push('one screenshot stands in for two different tools');
+  }
+  // The camera block sits second on purpose: it is the feature the hero and the
+  // first carousel card lead with, and the block is where its limits are spelled
+  // out. A silent reorder would weaken that story without breaking a layout test.
+  const camera = blocks[1] ?? { text: '' };
+  if (!/video stream/i.test(camera.text)) {
+    problems.push('the camera block no longer says the scan never touches a video stream');
+  }
+  if (!/not a camera/i.test(camera.text)) {
+    problems.push('the camera block lost the way to dismiss a false match');
+  }
+  expect(problems, 'Walkthrough content that drifted:\n' + problems.join('\n')).toEqual([]);
+});
+
+test('the walkthrough draws every screenshot at one width on a shared frame', async ({ page }) => {
+  await page.goto('/');
+  const images = page.locator('#how .showcase img');
+  const count = await images.count();
+  expect(count, 'the walkthrough lost its screenshots').toBeGreaterThanOrEqual(3);
+
+  // Below-the-fold captures are lazy-loaded, so load each one before measuring.
+  for (let index = 0; index < count; index += 1) {
+    await images.nth(index).scrollIntoViewIfNeeded();
+  }
+  await expect
+    .poll(() =>
+      images.evaluateAll((nodes) => nodes.every((img) => img.complete && img.naturalWidth > 0)),
+    )
+    .toBe(true);
+
+  const shots = await images.evaluateAll((nodes) =>
+    nodes.map((image) => {
+      const box = image.getBoundingClientRect();
+      const style = getComputedStyle(image);
+      return {
+        src: (image.getAttribute('src') ?? '').split('/').pop(),
+        width: box.width,
+        height: box.height,
+        naturalWidth: image.naturalWidth,
+        naturalHeight: image.naturalHeight,
+        padding: parseFloat(style.paddingTop) || 0,
+      };
+    }),
+  );
+
+  const problems = [];
+  const widths = shots.map((shot) => Math.round(shot.width));
+  if (Math.max(...widths) - Math.min(...widths) > 1) {
+    problems.push(
+      `screenshots render ${widths.join('/')}px wide, so one looks smaller than its neighbours`,
+    );
+  }
+  for (const shot of shots) {
+    // The phone-body captures are cropped to the shared window and the framed
+    // ones carry that window inside their padding, so a mismatch here means the
+    // layout is squashing a screen rather than the asset being a different shape.
+    const contentWidth = shot.width - 2 * shot.padding;
+    const contentHeight = shot.height - 2 * shot.padding;
+    const window = contentWidth / contentHeight;
+    if (Math.abs(window - 520 / 729) > 0.01) {
+      problems.push(
+        `${shot.src} shows a ${window.toFixed(3)}:1 window, not the shared 520:729 one`,
+      );
+    }
+  }
+
+  // These two captures already carry a light screen frame, so they sit in the
+  // padded card and share one canvas; the phone-body shots keep their own body.
+  const framed = shots.filter((shot) => shot.padding > 0);
+  expect(
+    framed.map((shot) => shot.src),
+    'the framed captures are the camera and open-ports screens',
+  ).toEqual(['camera-detection.webp', 'port-scan.webp']);
+  const canvas = framed.map((shot) => `${shot.naturalWidth}x${shot.naturalHeight}`);
+  if (new Set(canvas).size !== 1 || canvas[0] !== '520x729') {
+    problems.push(`framed captures ship on ${canvas.join(' and ')}, not the shared 520x729 canvas`);
+  }
+  const paddings = framed.map((shot) => shot.padding);
+  if (new Set(paddings).size !== 1) {
+    problems.push(`framed captures have ${paddings.join('/')}px padding, so one card is tighter`);
+  }
+  expect(problems, 'Walkthrough screenshots that do not line up:\n' + problems.join('\n')).toEqual(
+    [],
+  );
+});
+
+test('the page leads with camera detection wherever a visitor first reads it', async ({ page }) => {
+  await page.goto('/');
+  const lede = await page.evaluate(() => {
+    const text = (element) => (element?.textContent ?? '').replace(/\s+/g, ' ').trim();
+    return {
+      hero: text(document.querySelector('.hero .sub')),
+      description:
+        document.querySelector('meta[name="description"]')?.getAttribute('content') ?? '',
+      firstCard: text(document.querySelector('#feature-carousel .card h3')),
+      firstCardCopy: text(document.querySelector('#feature-carousel .card p')),
+      cards: [...document.querySelectorAll('#feature-carousel .card h3')].map((h) =>
+        h.textContent.trim(),
+      ),
+    };
+  });
+
+  // These are the three places a reader meets the feature set: the hero sentence,
+  // the search snippet, and the first card of the carousel. Camera detection is
+  // the 1.9 headline, so losing it from any of them is a content regression.
+  expect(lede.hero, 'the hero no longer leads with hidden cameras').toMatch(/hidden cameras/i);
+  expect(lede.hero, 'the hero no longer mentions device risk').toMatch(/risk/i);
+  expect(lede.description, 'the search snippet no longer names hidden cameras').toMatch(
+    /hidden cameras/i,
+  );
+  expect(lede.firstCard, 'camera detection is no longer the first feature card').toBe(
+    'Hidden camera detection',
+  );
+  expect(lede.firstCardCopy, 'the first card no longer says the scan stays passive').toMatch(
+    /video stream/i,
+  );
+  for (const title of ['Device risk ratings', 'Findings and fixes']) {
+    expect(lede.cards, `the 1.9 feature "${title}" lost its card`).toContain(title);
+  }
+});
+
+test('the walkthrough alternates which column leads', async ({ page }) => {
+  await page.goto('/');
+  const leads = await page.locator('#how .showcase').evaluateAll((blocks) =>
+    blocks.map((block) => {
+      const image = block.querySelector('img');
+      const text = block.querySelector('.txt');
+      // The two-column grid paints in DOM order, so the side a block leads with
+      // is whichever child comes first, not where CSS happens to place it.
+      return image.compareDocumentPosition(text) & Node.DOCUMENT_POSITION_FOLLOWING
+        ? 'image'
+        : 'text';
+    }),
+  );
+  expect(leads.length, 'the walkthrough lost its blocks').toBeGreaterThanOrEqual(3);
+  const clashes = [];
+  for (let index = 1; index < leads.length; index += 1) {
+    if (leads[index] === leads[index - 1]) {
+      clashes.push(`blocks ${index - 1} and ${index} both lead with the ${leads[index]}`);
+    }
+  }
+  expect(clashes, 'Walkthrough blocks that break the zig-zag:\n' + clashes.join('\n')).toEqual([]);
+});
+
 test('every platform card routes its OS to a source that exists', async ({ page }) => {
   await page.goto('/');
   const cards = await page
@@ -1150,7 +1343,7 @@ test('llms.txt and the agent manifests describe this app', async ({ request }) =
   const llmsText = await llms.text();
   expect(llmsText, 'llms.txt must open with its title').toMatch(/^# Vernet$/m);
   expect(llmsText, 'llms.txt must say what the app is').toMatch(/^> .{40,}/m);
-  for (const need of ['device', 'port', 'ping', 'subnet', 'speed']) {
+  for (const need of ['device', 'port', 'ping', 'subnet', 'speed', 'camera', 'risk']) {
     expect(llmsText.toLowerCase(), `llms.txt never mentions ${need}`).toContain(need);
   }
 
@@ -1305,10 +1498,62 @@ test('the page still offers downloads when the GitHub API is unreachable', async
   expect(hrefs.length, 'no platform download links rendered').toBeGreaterThan(4);
   expect(hrefs, `every key must keep its ${latest} fallback`).toEqual(hrefs.map(() => latest));
   await expect(page.locator('#release-list .release-row'), 'a phantom release row').toHaveCount(0);
+  // An empty run of nothing reads as a broken section, so the failure has to say
+  // what happened and where the list still is.
+  await expect(
+    page.locator('#release-list .release-empty'),
+    'the empty release list gave no explanation',
+  ).toContainText('Every build is on GitHub');
   await expect(page.locator('.release-note a')).toHaveAttribute('href', latest.replace('/latest', ''));
   await expect(page.locator('.hero .cta-row a').first()).toBeVisible();
 
   expect(errors, 'the failed lookups raised uncaught errors:\n' + errors.join('\n')).toEqual([]);
+});
+
+test('release history survives a reload after the GitHub API goes quiet', async ({ page }) => {
+  const tag = 'v9.9.9+999';
+  const release = {
+    tag_name: tag,
+    prerelease: false,
+    draft: false,
+    published_at: '2026-11-01T00:00:00Z',
+    html_url: `https://github.com/osociety/vernet/releases/tag/${tag}`,
+    assets: [
+      {
+        name: `Vernet-${tag}-linux-x64.zip`,
+        download_count: 7,
+        size: 1048576,
+        browser_download_url:
+          `https://github.com/osociety/vernet/releases/download/${tag}/Vernet-${tag}-linux-x64.zip`,
+      },
+    ],
+  };
+  await page.route('**api.github.com/**', (route) =>
+    route.fulfill({
+      contentType: 'application/json',
+      body: JSON.stringify(
+        route.request().url().includes('/releases')
+          ? [release]
+          : { stargazers_count: 1234, forks_count: 56 },
+      ),
+    }),
+  );
+  await page.goto('/');
+  await expect(page.locator('#release-list .release-row')).toHaveCount(1);
+
+  // The quota is spent now. The reload gets no live answer, so the copy this
+  // browser kept stands in and the rows stay whole.
+  await page.unroute('**api.github.com/**');
+  await page.route('**api.github.com/**', (route) => route.abort());
+  await page.reload();
+  const rows = page.locator('#release-list .release-row');
+  await expect(rows, 'a reload without the API lost the release list').toHaveCount(1);
+  await expect(rows.locator('.release-version')).toHaveText(tag);
+  await expect(rows.locator('.release-page')).toHaveAttribute('href', release.html_url);
+  await expect(
+    page.locator('#release-list .release-empty'),
+    'a replayed list also claimed it could not load',
+  ).toHaveCount(0);
 });
 
 test('the stats band is wired for exactly the three numbers it publishes', async ({
