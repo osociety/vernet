@@ -205,7 +205,7 @@ class _WakeOnLanPageState extends State<WakeOnLanPage> {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     return Scaffold(
-      appBar: ShellChrome.providesAppBar(context)
+      appBar: ShellChrome.inShell(context)
           ? null
           : AppBar(
               title: Text(context.l10n.wakeOnLanPageTitle),

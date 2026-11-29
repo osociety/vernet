@@ -305,13 +305,13 @@
       }
     }
   },
-  "navHome": "Home",
+  "navHome": "Dashboard",
   "@navHome": {
-    "description": "Sidebar destination that opens the home dashboard."
+    "description": "Sidebar destination that opens the dashboard."
   },
   "navYourNetwork": "Your network",
   "@navYourNetwork": {
-    "description": "Compact app bar title for the home dashboard; the sidebar says navHome instead."
+    "description": "Compact app bar title for the dashboard; the sidebar labels the same destination navHome."
   },
   "navScanNetwork": "Scan your network",
   "@navScanNetwork": {
@@ -1213,15 +1213,6 @@
       }
     }
   },
-  "scanPercentDone": "{percent}% scanned",
-  "@scanPercentDone": {
-    "description": "Progress counter under the spinner on the device list",
-    "placeholders": {
-      "percent": {
-        "type": "String"
-      }
-    }
-  },
   "scanCouldNotFinish": "We could not finish looking for devices",
   "@scanCouldNotFinish": {
     "description": "Failure message on the device list"
@@ -1256,18 +1247,42 @@
   "@scanCompleteOne": {
     "description": "Heading and alert shown when a device scan finishes, singular"
   },
-  "scanProgressPercent": "Scanning {percent}%",
-  "@scanProgressPercent": {
-    "description": "Progress text under the scan progress bar",
+  "scanTabAll": "All",
+  "@scanTabAll": {
+    "description": "Device-scanner tab that shows every discovered device"
+  },
+  "scanTabDevices": "Devices",
+  "@scanTabDevices": {
+    "description": "Device-scanner tab that hides suspected cameras"
+  },
+  "scanTabCameras": "Cameras",
+  "@scanTabCameras": {
+    "description": "Device-scanner tab that shows devices that look like cameras"
+  },
+  "scanTabCount": "{label} ({count})",
+  "@scanTabCount": {
+    "description": "Device-scanner tab label with the number of devices it holds, such as All (12)",
     "placeholders": {
-      "percent": {
+      "label": {
+        "type": "String"
+      },
+      "count": {
         "type": "String"
       }
     }
   },
-  "scanStarting": "Starting scan...",
-  "@scanStarting": {
-    "description": "Progress text before the scan has reported any progress"
+  "scanOpenPortsOne": "1 open port",
+  "@scanOpenPortsOne": {
+    "description": "Device list subtitle for a host with exactly one open port"
+  },
+  "scanOpenPortsMany": "{count} open ports",
+  "@scanOpenPortsMany": {
+    "description": "Device list subtitle for a host with several open ports",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
   },
   "scanThisDevice": "This device",
   "@scanThisDevice": {

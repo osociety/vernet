@@ -233,7 +233,7 @@ class _ServerCheckerPageState extends State<ServerCheckerPage> {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-        appBar: ShellChrome.providesAppBar(context)
+        appBar: ShellChrome.inShell(context)
             ? null
             : AppBar(title: Text(context.l10n.serverCheckerTitle)),
         floatingActionButton: Padding(

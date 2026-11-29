@@ -207,7 +207,7 @@ void main() {
       );
     });
 
-    testWidgets('Settings and Home are available from the persistent menu',
+    testWidgets('Settings and Dashboard are available from the persistent menu',
         (tester) async {
       await pumpTabBarPage(tester);
 
@@ -215,7 +215,7 @@ void main() {
       await pumpVisibleFrame(tester);
       expect(find.byType(SettingsPage), findsOneWidget);
 
-      await tester.tap(find.text('Home').last);
+      await tester.tap(find.text('Dashboard').last);
       await pumpVisibleFrame(tester);
       expect(find.byType(HomePage), findsOneWidget);
     });
@@ -247,8 +247,9 @@ void main() {
   // padding draws underneath them. osociety/vernet#428.
   // A page hosted by the shell used to paint its own AppBar under the shell's
   // compact one, so a phone showed the destination named twice with two bars
-  // stacked. Desktop has no shell bar, so there the page bar stays the only
-  // heading; a page pushed over the shell keeps its bar at any width.
+  // stacked. The highlighted sidebar row now names the destination at every
+  // width, so a hosted page paints no heading even on desktop, where the shell
+  // has no bar; a page pushed over the shell keeps its bar at any width.
   group('One heading per destination', () {
     const destinations = <(String shellTitle, String pageTitle)>[
       ('Check a website', 'Check connection'),
@@ -273,16 +274,16 @@ void main() {
         }
       });
 
-      testWidgets('$shellTitle keeps the page heading on desktop',
-          (tester) async {
+      testWidgets('$shellTitle paints no heading on desktop', (tester) async {
         await pumpTabBarPage(tester);
 
         await tester.tap(find.text(shellTitle).first);
         await pumpVisibleFrame(tester);
 
-        expect(find.byType(AppBar), findsOneWidget);
+        expect(find.byType(AppBar), findsNothing);
+        expect(find.text(shellTitle), findsOneWidget);
         if (pageTitle != shellTitle) {
-          expect(find.text(pageTitle), findsOneWidget);
+          expect(find.text(pageTitle), findsNothing);
         }
       });
     }

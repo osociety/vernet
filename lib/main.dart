@@ -661,7 +661,7 @@ class _HomePageState extends State<TabBarPage> {
               : null,
           drawer: isCompact ? Drawer(child: SafeArea(child: rail)) : null,
           body: isCompact
-              ? SafeArea(child: _content(shellHasAppBar: true))
+              ? SafeArea(child: _content())
               : SafeArea(
                   child: Row(
                     children: [
@@ -670,7 +670,7 @@ class _HomePageState extends State<TabBarPage> {
                         width: 1,
                         color: Theme.of(context).colorScheme.outlineVariant,
                       ),
-                      Expanded(child: _content(shellHasAppBar: false)),
+                      Expanded(child: _content()),
                     ],
                   ),
                 ),
@@ -686,12 +686,11 @@ class _HomePageState extends State<TabBarPage> {
   /// the page out of the repaints the widening rail causes on the frames where
   /// the row re-lays it out.
   ///
-  /// [shellHasAppBar] is what the pages read through [ShellChrome] to decide
-  /// whether to paint their own heading.
-  Widget _content({required bool shellHasAppBar}) {
+  /// The scope tells the page the shell already names its destination, so the
+  /// page skips its own heading at every width.
+  Widget _content() {
     return RepaintBoundary(
       child: ShellChrome(
-        hasAppBar: shellHasAppBar,
         child: ListenableBuilder(
           listenable: _sidebarController,
           builder: (context, _) => _selectedPage,

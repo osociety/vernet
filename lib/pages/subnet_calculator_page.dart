@@ -43,7 +43,7 @@ class _SubnetCalculatorPageState extends State<SubnetCalculatorPage> {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     return Scaffold(
-      appBar: ShellChrome.providesAppBar(context)
+      appBar: ShellChrome.inShell(context)
           ? null
           : AppBar(title: Text(context.l10n.subnetCalcTitle)),
       body: SafeArea(

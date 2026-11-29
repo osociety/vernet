@@ -61,7 +61,7 @@ abstract class BasePage<T extends StatefulWidget> extends State<T> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: ShellChrome.providesAppBar(context)
+      appBar: ShellChrome.inShell(context)
           ? null
           : AppBar(
               title: Text(title(context)),
