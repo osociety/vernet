@@ -869,6 +869,165 @@ test('each walkthrough block pairs a heading, a screenshot and a checklist', asy
   );
 });
 
+// The order of the walkthrough and the screenshot beside each heading are the
+// page's explanation of what the app does. Pin them so a feature cannot lose its
+// block, or swap screenshots with its neighbour, without this failing first.
+const WALKTHROUGH_STORY = [
+  { eyebrow: 'Discover', shot: 'network-scan.webp', heading: /device/i },
+  { eyebrow: 'Cameras', shot: 'camera-detection.webp', heading: /camera/i },
+  { eyebrow: 'Check connection', shot: 'ping-test.webp', heading: /ping/i },
+  { eyebrow: 'Measure', shot: 'speed-test.webp', heading: /speed/i },
+  { eyebrow: 'Investigate', shot: 'port-scan.webp', heading: /port/i },
+];
+
+test('the walkthrough tells the tools the page ships, in its shipped order', async ({ page }) => {
+  await page.goto('/');
+  const blocks = await page.locator('#how .showcase').evaluateAll((nodes) =>
+    nodes.map((block) => ({
+      eyebrow: (block.querySelector('.eyebrow')?.textContent ?? '').trim(),
+      heading: (block.querySelector('h2')?.textContent ?? '').trim(),
+      shot: (block.querySelector('img')?.getAttribute('src') ?? '').split('/').pop(),
+      text: (block.textContent ?? '').replace(/\s+/g, ' ').trim(),
+    })),
+  );
+
+  expect(
+    blocks.map((block) => `${block.eyebrow} > ${block.shot}`),
+    'the walkthrough no longer tells the story it shipped',
+  ).toEqual(WALKTHROUGH_STORY.map((step) => `${step.eyebrow} > ${step.shot}`));
+
+  const problems = [];
+  blocks.forEach((block, index) => {
+    const expected = WALKTHROUGH_STORY[index];
+    if (!expected.heading.test(block.heading)) {
+      problems.push(
+        `block ${index} heading "${block.heading}" no longer mentions ${expected.heading}`,
+      );
+    }
+  });
+  if (new Set(blocks.map((block) => block.shot)).size !== blocks.length) {
+    problems.push('one screenshot stands in for two different tools');
+  }
+  // The camera block sits second on purpose: it is the feature the hero and the
+  // first carousel card lead with, and the block is where its limits are spelled
+  // out. A silent reorder would weaken that story without breaking a layout test.
+  const camera = blocks[1] ?? { text: '' };
+  if (!/video stream/i.test(camera.text)) {
+    problems.push('the camera block no longer says the scan never touches a video stream');
+  }
+  if (!/not a camera/i.test(camera.text)) {
+    problems.push('the camera block lost the way to dismiss a false match');
+  }
+  expect(problems, 'Walkthrough content that drifted:\n' + problems.join('\n')).toEqual([]);
+});
+
+test('the walkthrough draws every screenshot at one width on a shared frame', async ({ page }) => {
+  await page.goto('/');
+  const images = page.locator('#how .showcase img');
+  const count = await images.count();
+  expect(count, 'the walkthrough lost its screenshots').toBeGreaterThanOrEqual(3);
+
+  // Below-the-fold captures are lazy-loaded, so load each one before measuring.
+  for (let index = 0; index < count; index += 1) {
+    await images.nth(index).scrollIntoViewIfNeeded();
+  }
+  await expect
+    .poll(() =>
+      images.evaluateAll((nodes) => nodes.every((img) => img.complete && img.naturalWidth > 0)),
+    )
+    .toBe(true);
+
+  const shots = await images.evaluateAll((nodes) =>
+    nodes.map((image) => {
+      const box = image.getBoundingClientRect();
+      const style = getComputedStyle(image);
+      return {
+        src: (image.getAttribute('src') ?? '').split('/').pop(),
+        width: box.width,
+        height: box.height,
+        naturalWidth: image.naturalWidth,
+        naturalHeight: image.naturalHeight,
+        padding: parseFloat(style.paddingTop) || 0,
+      };
+    }),
+  );
+
+  const problems = [];
+  const widths = shots.map((shot) => Math.round(shot.width));
+  if (Math.max(...widths) - Math.min(...widths) > 1) {
+    problems.push(
+      `screenshots render ${widths.join('/')}px wide, so one looks smaller than its neighbours`,
+    );
+  }
+  for (const shot of shots) {
+    // The phone-body captures are cropped to the shared window and the framed
+    // ones carry that window inside their padding, so a mismatch here means the
+    // layout is squashing a screen rather than the asset being a different shape.
+    const contentWidth = shot.width - 2 * shot.padding;
+    const contentHeight = shot.height - 2 * shot.padding;
+    const window = contentWidth / contentHeight;
+    if (Math.abs(window - 520 / 729) > 0.01) {
+      problems.push(
+        `${shot.src} shows a ${window.toFixed(3)}:1 window, not the shared 520:729 one`,
+      );
+    }
+  }
+
+  // These two captures already carry a light screen frame, so they sit in the
+  // padded card and share one canvas; the phone-body shots keep their own body.
+  const framed = shots.filter((shot) => shot.padding > 0);
+  expect(
+    framed.map((shot) => shot.src),
+    'the framed captures are the camera and open-ports screens',
+  ).toEqual(['camera-detection.webp', 'port-scan.webp']);
+  const canvas = framed.map((shot) => `${shot.naturalWidth}x${shot.naturalHeight}`);
+  if (new Set(canvas).size !== 1 || canvas[0] !== '520x729') {
+    problems.push(`framed captures ship on ${canvas.join(' and ')}, not the shared 520x729 canvas`);
+  }
+  const paddings = framed.map((shot) => shot.padding);
+  if (new Set(paddings).size !== 1) {
+    problems.push(`framed captures have ${paddings.join('/')}px padding, so one card is tighter`);
+  }
+  expect(problems, 'Walkthrough screenshots that do not line up:\n' + problems.join('\n')).toEqual(
+    [],
+  );
+});
+
+test('the page leads with camera detection wherever a visitor first reads it', async ({ page }) => {
+  await page.goto('/');
+  const lede = await page.evaluate(() => {
+    const text = (element) => (element?.textContent ?? '').replace(/\s+/g, ' ').trim();
+    return {
+      hero: text(document.querySelector('.hero .sub')),
+      description:
+        document.querySelector('meta[name="description"]')?.getAttribute('content') ?? '',
+      firstCard: text(document.querySelector('#feature-carousel .card h3')),
+      firstCardCopy: text(document.querySelector('#feature-carousel .card p')),
+      cards: [...document.querySelectorAll('#feature-carousel .card h3')].map((h) =>
+        h.textContent.trim(),
+      ),
+    };
+  });
+
+  // These are the three places a reader meets the feature set: the hero sentence,
+  // the search snippet, and the first card of the carousel. Camera detection is
+  // the 1.9 headline, so losing it from any of them is a content regression.
+  expect(lede.hero, 'the hero no longer leads with hidden cameras').toMatch(/hidden cameras/i);
+  expect(lede.hero, 'the hero no longer mentions device risk').toMatch(/risk/i);
+  expect(lede.description, 'the search snippet no longer names hidden cameras').toMatch(
+    /hidden cameras/i,
+  );
+  expect(lede.firstCard, 'camera detection is no longer the first feature card').toBe(
+    'Hidden camera detection',
+  );
+  expect(lede.firstCardCopy, 'the first card no longer says the scan stays passive').toMatch(
+    /video stream/i,
+  );
+  for (const title of ['Device risk ratings', 'Findings and fixes']) {
+    expect(lede.cards, `the 1.9 feature "${title}" lost its card`).toContain(title);
+  }
+});
+
 test('the walkthrough alternates which column leads', async ({ page }) => {
   await page.goto('/');
   const leads = await page.locator('#how .showcase').evaluateAll((blocks) =>
@@ -1184,7 +1343,7 @@ test('llms.txt and the agent manifests describe this app', async ({ request }) =
   const llmsText = await llms.text();
   expect(llmsText, 'llms.txt must open with its title').toMatch(/^# Vernet$/m);
   expect(llmsText, 'llms.txt must say what the app is').toMatch(/^> .{40,}/m);
-  for (const need of ['device', 'port', 'ping', 'subnet', 'speed']) {
+  for (const need of ['device', 'port', 'ping', 'subnet', 'speed', 'camera', 'risk']) {
     expect(llmsText.toLowerCase(), `llms.txt never mentions ${need}`).toContain(need);
   }
 
