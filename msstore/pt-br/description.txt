@@ -17,5 +17,11 @@ Escaneie um dispositivo em busca de portas abertas para ver quais serviços est�
 🌐 O que está por trás deste endereço?
 Use as ferramentas de DNS integradas para consultar domínios, resolver IPs e acompanhar como os endereços são mapeados na internet.
 
+🎥 Há câmeras na minha rede?
+O Vernet marca dispositivos que parecem câmeras e dá a eles uma aba própria, para você revisar o que pode estar observando antes de confiar neles.
+
+🛡️ Minha rede é segura?
+Cada dispositivo recebe uma avaliação de risco baixa, média ou alta, e portas abertas de risco são listadas como achados. Cada verificação gera um relatório de saúde da rede com nota, os achados contam para a pontuação e cada um inclui passos de correção numerados.
+
 ✅ Gratuito e de código aberto
 O Vernet é gratuito e de código aberto no GitHub: https://github.com/osociety/vernet

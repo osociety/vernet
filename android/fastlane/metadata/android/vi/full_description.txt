@@ -17,6 +17,12 @@ Quét thiết bị để tìm cổng đang mở và xem dịch vụ nào truy c�
 🌐 Đằng sau địa chỉ này là gì?
 Dùng công cụ DNS tích hợp để tra tên miền, phân giải IP và theo dõi cách các địa chỉ được ánh xạ trên internet.
 
+🎥 Có camera trong mạng của tôi không?
+Vernet đánh dấu các thiết bị trông giống camera và cấp cho chúng tab riêng, để bạn xem xét thứ có thể đang theo dõi trước khi tin tưởng chúng.
+
+🛡️ Mạng của tôi có an toàn không?
+Mỗi thiết bị nhận đánh giá rủi ro thấp, trung bình hoặc cao, và cổng mở rủi ro được liệt kê là phát hiện. Mỗi lần quét tạo báo cáo sức khỏe mạng kèm điểm số, các phát hiện được tính vào điểm và mỗi phát hiện có các bước khắc phục được đánh số.
+
 ✅ Miễn phí và mã nguồn mở
 Vernet miễn phí và mã nguồn mở trên GitHub: https://github.com/osociety/vernet
 Bản dựng này có thể chứa quảng cáo. Để dùng không quảng cáo, hãy lấy Vernet trên F-Droid.

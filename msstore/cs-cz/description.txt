@@ -17,5 +17,11 @@ Naskenujte zařízení na otevřené porty a zjistěte, které služby jsou dost
 🌐 Co se skrývá za touto adresou?
 Použijte vestavěné nástroje DNS pro vyhledání doménových jmen, překlad IP adres a sledování toho, jak se adresy v internetu mapují.
 
+🎥 Jsou v mé síti kamery?
+Vernet označí zařízení, která vypadají jako kamery, a dá jim vlastní kartu, abyste si mohli prohlédnout, co vás možná sleduje, než jim budete věřit.
+
+🛡️ Je moje síť zabezpečená?
+Každé zařízení dostane hodnocení rizika nízké, střední nebo vysoké a rizikové otevřené porty se vypisují jako nálezy. Každý sken přinese zdravotní přehled sítě s hodnocením, nálezy se počítají do skóre a každý obsahuje očíslované kroky k nápravě.
+
 ✅ Zdarma a open source
 Vernet je zdarma a s otevřeným zdrojovým kódem na GitHubu: https://github.com/osociety/vernet

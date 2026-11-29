@@ -17,6 +17,12 @@ Scan a device for open ports to see which services are reachable — helpful for
 🌐 What's behind this address?
 Use built-in DNS tools to look up domain names, resolve IPs, and trace how addresses are mapped on the internet.
 
+🎥 Are there cameras on my network?
+Vernet flags devices that look like cameras and gives them their own tab, so you can review what could be watching before you trust it.
+
+🛡️ How secure is my network?
+Every device gets a low, medium or high risk rating, and risky open ports are listed as findings. Each scan earns a network health report with a grade, findings count toward your score, and every finding includes numbered steps to fix it.
+
 ✅ Free & open source
 Vernet is free and open source on GitHub: https://github.com/osociety/vernet
 This build may contain ads. For an ad-free experience, get Vernet on F-Droid.

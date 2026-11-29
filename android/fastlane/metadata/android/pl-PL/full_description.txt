@@ -17,6 +17,12 @@ Przeskanuj urządzenie w poszukiwaniu otwartych portów i zobacz, które usługi
 🌐 Co kryje się pod tym adresem?
 Użyj wbudowanych narzędzi DNS, aby wyszukać nazwy domen, rozwiązać adresy IP i prześledzić, jak adresy są mapowane w internecie.
 
+🎥 Czy w mojej sieci są kamery?
+Vernet oznacza urządzenia przypominające kamery i daje im własną kartę, abyś mógł sprawdzić, co może Cię obserwować, zanim im zaufasz.
+
+🛡️ Czy moja sieć jest bezpieczna?
+Każde urządzenie otrzymuje ocenę ryzyka niską, średnią lub wysoką, a ryzykowne otwarte porty są wymieniane jako znaleziska. Każde skanowanie daje raport stanu sieci z oceną, znaleziska liczą się do wyniku, a każde zawiera numerowane kroki naprawy.
+
 ✅ Darmowy i open source
 Vernet jest darmowy i otwartoźródłowy na GitHubie: https://github.com/osociety/vernet
 Ta wersja może zawierać reklamy. Aby korzystać bez reklam, pobierz Vernet z F-Droid.

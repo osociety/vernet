@@ -17,6 +17,12 @@ Skannaa laite avoimien porttien varalta ja näet, mitkä palvelut ovat tavoitett
 🌐 Mitä tämän osoitteen takana on?
 Käytä sisään rakennettuja DNS-työkaluja verkkotunnusten hakuun, IP-osoitteiden selvittämiseen ja siihen, miten osoitteet kartoitetaan internetissä.
 
+🎥 Onko verkossani kameroita?
+Vernet merkitsee laitteet, jotka näyttävät kameroilta, ja antaa niille oman välilehden, jotta voit tarkistaa, mikä saattaa tarkkailla sinua ennen kuin luotat niihin.
+
+🛡️ Onko verkkoni turvallinen?
+Jokainen laite saa riskiarvion matala, keskitasoinen tai korkea, ja riskialttiit avoimet portit listataan löydöksinä. Jokainen skannaus saa verkon terveysraportin ja arvosanan, löydökset lasketaan pisteytykseesi ja jokainen löydös sisältää numeroidut korjausohjeet.
+
 ✅ Ilmainen ja avoimen lähdekoodin
 Vernet on ilmainen ja avoimen lähdekoodin GitHubissa: https://github.com/osociety/vernet
 Tämä versio voi sisältää mainoksia. Mainoksattoman kokemuksen saat Vernetistä F-Droidissa.

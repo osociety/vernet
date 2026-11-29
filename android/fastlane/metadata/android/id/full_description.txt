@@ -17,6 +17,12 @@ Pindai perangkat untuk mencari port terbuka dan lihat layanan mana yang terjangk
 🌐 Apa di balik alamat ini?
 Gunakan alat DNS bawaan untuk mencari nama domain, menerjemahkan IP, dan menelusuri bagaimana alamat dipetakan di internet.
 
+🎥 Apakah ada kamera di jaringan saya?
+Vernet menandai perangkat yang tampak seperti kamera dan memberinya tab sendiri, agar Anda bisa meninjau apa yang mungkin mengawasi sebelum memercayai mereka.
+
+🛡️ Apakah jaringan saya aman?
+Setiap perangkat mendapat penilaian risiko rendah, sedang, atau tinggi, dan port terbuka berisiko dicantumkan sebagai temuan. Setiap pemindaian menghasilkan laporan kesehatan jaringan dengan nilai, temuan dihitung dalam skor, dan setiap temuan memuat langkah perbaikan bernomor.
+
 ✅ Gratis & sumber terbuka
 Vernet gratis dan sumber terbuka di GitHub: https://github.com/osociety/vernet
 Build ini mungkin berisi iklan. Untuk pengalaman tanpa iklan, dapatkan Vernet di F-Droid.
