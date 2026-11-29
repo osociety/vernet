@@ -195,7 +195,12 @@ On macOS, keep the `vernet.app` window frontmost while a device suite runs. An
 occluded window starves frames, and the live binding blocks every `pump()` on a
 real frame, so the suite crawls to roughly one test per five minutes at ~0% CPU
 and looks like a hang. The `expanded` reporter also repeats each test name at
-start and completion, which reads as a loop but is not one.
+start and completion, which reads as a loop but is not one. `open -a
+build/macos/Build/Products/Debug/Vernet.app` can return 1 without helping; when
+the log has not advanced a test in minutes, activate through System Events
+instead: `osascript -e 'tell application "System Events" to set frontmost of
+first process whose name contains "Vernet" to true'`. A run stuck 16 minutes on
+its first test completed that test within seconds of this on 2026-11-29.
 
 ## Definition of done
 
