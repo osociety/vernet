@@ -858,6 +858,29 @@ test('each walkthrough block pairs a heading, a screenshot and a checklist', asy
   );
 });
 
+test('the walkthrough alternates which column leads', async ({ page }) => {
+  await page.goto('/');
+  const leads = await page.locator('#how .showcase').evaluateAll((blocks) =>
+    blocks.map((block) => {
+      const image = block.querySelector('img');
+      const text = block.querySelector('.txt');
+      // The two-column grid paints in DOM order, so the side a block leads with
+      // is whichever child comes first, not where CSS happens to place it.
+      return image.compareDocumentPosition(text) & Node.DOCUMENT_POSITION_FOLLOWING
+        ? 'image'
+        : 'text';
+    }),
+  );
+  expect(leads.length, 'the walkthrough lost its blocks').toBeGreaterThanOrEqual(3);
+  const clashes = [];
+  for (let index = 1; index < leads.length; index += 1) {
+    if (leads[index] === leads[index - 1]) {
+      clashes.push(`blocks ${index - 1} and ${index} both lead with the ${leads[index]}`);
+    }
+  }
+  expect(clashes, 'Walkthrough blocks that break the zig-zag:\n' + clashes.join('\n')).toEqual([]);
+});
+
 test('every platform card routes its OS to a source that exists', async ({ page }) => {
   await page.goto('/');
   const cards = await page

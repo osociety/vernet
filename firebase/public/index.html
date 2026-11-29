@@ -249,7 +249,9 @@
     box-shadow: 0 30px 70px -25px rgba(0,0,0,0.65);
     width: 100%; max-width: 320px; margin: 0 auto;
   }
-  .showcase img.investigate-shot {
+  /* A screenshot already carrying its own light frame sits in a padded card so
+     every walkthrough shot keeps the same width and breathing room. */
+  .showcase img.framed-shot {
     background: #100a1a; border-color: rgba(255,255,255,0.14); border-radius: 22px; padding: 12px;
   }
   .showcase img.feature-shot {
@@ -257,14 +259,6 @@
   }
   .showcase img.speed-test-shot { object-position: center top; }
   .showcase img.ping-test-shot { object-position: center bottom; }
-  /* The phone body is part of the asset, so it keeps its own outline and
-     shadow instead of the card frame the other walkthrough shots use. */
-  .showcase img.camera-shot {
-    max-width: 408px; border: 0; border-radius: 0; box-shadow: none;
-    filter: drop-shadow(0 18px 26px rgba(0,0,0,0.55));
-  }
-  @media (max-width: 780px) { .showcase img.camera-shot { max-width: 320px; } }
-  @media (max-width: 560px) { .showcase img.camera-shot { max-width: 280px; } }
   .showcase .txt h2 { font-size: clamp(1.5rem, 3vw, 2rem); margin: 0 0 16px; letter-spacing: -0.02em; }
   .showcase .txt p { color: var(--ink-dim); line-height: 1.65; margin: 0 0 16px; font-size: 1rem; }
   .checklist { list-style: none; padding: 0; margin: 20px 0 0; }
@@ -466,7 +460,7 @@
   .card h3 { letter-spacing: 0; }
   .card p { color: var(--ink-dim); }
   .showcase img { border-radius: 14px; border-color: rgba(255,255,255,0.12); box-shadow: 0 24px 48px -24px rgba(0,0,0,0.6); }
-  .showcase img.investigate-shot { background: #100a1a; border-radius: 14px; }
+  .showcase img.framed-shot { background: #100a1a; border-radius: 14px; }
   .checklist li { color: var(--ink-dim); }
   .checklist li::before { color: var(--mint-accent); }
   .platforms { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
@@ -896,9 +890,10 @@
           <li>Vernet never connects to a video stream, so the scan stays passive</li>
         </ul>
       </div>
-      <img class="camera-shot" loading="lazy" decoding="async" width="560" height="617" src="images/camera-detection.webp" alt="Vernet camera detection page listing a suspected camera with its open ports and block actions">
+      <img class="framed-shot" loading="lazy" decoding="async" width="520" height="729" src="images/camera-detection.webp" alt="Vernet camera detection page listing a suspected camera with its open ports and block actions">
     </div>
     <div class="showcase">
+      <img class="framed-shot" loading="lazy" decoding="async" width="520" height="729" src="images/port-scan.webp" alt="Vernet open ports scanner">
       <div class="txt">
         <span class="eyebrow">Investigate</span>
         <h2>Check open ports on any device or site</h2>
@@ -909,10 +904,8 @@
           <li>Useful findings, explained simply</li>
         </ul>
       </div>
-      <img class="investigate-shot" loading="lazy" decoding="async" width="520" height="729" src="images/port-scan.webp" alt="Vernet open ports scanner">
     </div>
     <div class="showcase">
-      <img class="feature-shot speed-test-shot" loading="lazy" decoding="async" width="506" height="900" src="images/speed-test.webp" alt="Vernet built-in internet speed test">
       <div class="txt">
         <span class="eyebrow">Measure</span>
         <h2>Test your internet speed in seconds</h2>
@@ -923,8 +916,10 @@
           <li>Run a fresh test whenever you need it</li>
         </ul>
       </div>
+      <img class="feature-shot speed-test-shot" loading="lazy" decoding="async" width="506" height="900" src="images/speed-test.webp" alt="Vernet built-in internet speed test">
     </div>
     <div class="showcase">
+      <img class="feature-shot ping-test-shot" loading="lazy" decoding="async" width="450" height="900" src="images/ping-test.webp" alt="Vernet ping tool checking a website connection">
       <div class="txt">
         <span class="eyebrow">Check connection</span>
         <h2>Ping a website and check if it responds</h2>
@@ -935,7 +930,6 @@
           <li>Spot connection delays or dropped replies</li>
         </ul>
       </div>
-      <img class="feature-shot ping-test-shot" loading="lazy" decoding="async" width="450" height="900" src="images/ping-test.webp" alt="Vernet ping tool checking a website connection">
     </div>
   </div>
 </section>
