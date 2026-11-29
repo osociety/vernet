@@ -4,12 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Vernet - Know your network</title>
-<meta name="description" content="Score your network's health, discover devices, review scan history, monitor servers, calculate IPv4 and IPv6 subnets, test speed, scan ports, and run ping and DNS checks with Vernet.">
+<meta name="description" content="Score network health and device risk, flag devices that may be cameras, discover devices, review scan history, monitor servers, calculate IPv4 and IPv6 subnets, and run speed, port, ping and DNS checks with Vernet.">
 <link rel="canonical" href="https://vernet-app.web.app/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Vernet">
 <meta property="og:title" content="Vernet - Know your network">
-<meta property="og:description" content="Score your network's health, discover devices, review scan history, monitor servers, calculate IPv4 and IPv6 subnets, test speed, scan ports, and run ping and DNS checks with Vernet.">
+<meta property="og:description" content="Score network health and device risk, flag devices that may be cameras, discover devices, review scan history, monitor servers, calculate IPv4 and IPv6 subnets, and run speed, port, ping and DNS checks with Vernet.">
 <meta property="og:url" content="https://vernet-app.web.app/">
 <meta property="og:image" content="https://vernet-app.web.app/images/og-preview.png">
 <meta property="og:image:secure_url" content="https://vernet-app.web.app/images/og-preview.png">
@@ -19,7 +19,7 @@
 <meta property="og:image:alt" content="Vernet helps you discover devices, test network speed, and stay in control.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Vernet - Know your network">
-<meta name="twitter:description" content="Score your network's health, discover devices, review scan history, monitor servers, calculate IPv4 and IPv6 subnets, test speed, scan ports, and run ping and DNS checks with Vernet.">
+<meta name="twitter:description" content="Score network health and device risk, flag devices that may be cameras, discover devices, review scan history, monitor servers, calculate IPv4 and IPv6 subnets, and run speed, port, ping and DNS checks with Vernet.">
 <meta name="twitter:image" content="https://vernet-app.web.app/images/og-preview.png">
 <meta name="twitter:image:alt" content="Vernet helps you discover devices, test network speed, and stay in control.">
 <link rel="ard" href="/.well-known/ard.json">
@@ -704,7 +704,7 @@
   <div class="wrap">
     <span class="eyebrow">Free &amp; open source</span>
     <h1>See what's really<br class="desktop-break"> happening on <span>your network</span></h1>
-    <p class="sub">Score your network's health, discover devices and inspect their details, review past scans, monitor servers, wake compatible devices, calculate IPv4 and IPv6 subnets, and run speed, port, ping, and DNS checks in one network utility.</p>
+    <p class="sub">Score your network's health, discover devices and inspect their details, flag devices that may be cameras and rate every device's risk, review past scans, monitor servers, wake compatible devices, calculate IPv4 and IPv6 subnets, and run speed, port, ping, and DNS checks in one network utility.</p>
     <div class="cta-row">
       <a href="https://play.google.com/store/apps/details?id=org.fsociety.vernet.store" class="btn">Get it on Google Play</a>
       <a href="https://f-droid.org/packages/org.fsociety.vernet" class="btn ghost">Get it on F-Droid</a>
@@ -768,6 +768,11 @@
         <p>Scan your network to find connected devices, and optionally start a scan whenever the app opens.</p>
       </div>
       <div class="card">
+        <div class="icon"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 8h3l2-3h8l2 3h3v11H3V8Z"/><circle cx="12" cy="13.5" r="3.5"/></svg></div>
+        <h3>Camera detection</h3>
+        <p>Scan for devices that look like cameras from their vendor, open ports and name, mark anything that is not a camera, and never connect to a video stream.</p>
+      </div>
+      <div class="card">
         <div class="icon"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 9h6m-6 3h6m-6 3h4"/></svg></div>
         <h3>Device details</h3>
         <p>Inspect IP and MAC addresses, hostnames, mDNS names, and on desktop the manufacturer behind each MAC, then run quick port scans, ping checks, or Wake-on-LAN directly from any discovered device.</p>
@@ -776,6 +781,11 @@
         <div class="icon"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01M11 7.5h6M11 16.5h6"/></svg></div>
         <h3>Open ports scanner</h3>
         <p>Check popular ports, a custom range, or a single port on any device or website.</p>
+      </div>
+      <div class="card">
+        <div class="icon"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m12 3 9 17H3L12 3Z"/><path d="M12 9v5m0 3h.01"/></svg></div>
+        <h3>Device risk ratings</h3>
+        <p>Every device is rated low, medium or high risk from its open ports, vendor and scan history, so the device worth checking first stands out.</p>
       </div>
       <div class="card">
         <div class="icon"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10Z"/></svg></div>
@@ -810,7 +820,12 @@
       <div class="card">
         <div class="icon"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3.34 19a10 10 0 1 1 17.32 0"/><path d="m12 14 4-4"/></svg></div>
         <h3>Network health score</h3>
-        <p>One score out of 100 for how well your network is doing, built from security, health, reliability, and speed, with the checks behind each.</p>
+        <p>One score out of 100 for how well your network is doing, built from security, health, reliability, and speed, with the checks behind each and a graded report for every scan.</p>
+      </div>
+      <div class="card">
+        <div class="icon"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 3h6v3H9z"/><path d="m9 14 2 2 4-4"/></svg></div>
+        <h3>Findings and fixes</h3>
+        <p>Risky open ports become findings with numbered steps to close them, and open findings count against your network score.</p>
       </div>
       <div class="card">
         <div class="icon"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg></div>
