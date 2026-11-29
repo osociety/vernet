@@ -257,6 +257,14 @@
   }
   .showcase img.speed-test-shot { object-position: center top; }
   .showcase img.ping-test-shot { object-position: center bottom; }
+  /* The phone body is part of the asset, so it keeps its own outline and
+     shadow instead of the card frame the other walkthrough shots use. */
+  .showcase img.camera-shot {
+    max-width: 408px; border: 0; border-radius: 0; box-shadow: none;
+    filter: drop-shadow(0 18px 26px rgba(0,0,0,0.55));
+  }
+  @media (max-width: 780px) { .showcase img.camera-shot { max-width: 320px; } }
+  @media (max-width: 560px) { .showcase img.camera-shot { max-width: 280px; } }
   .showcase .txt h2 { font-size: clamp(1.5rem, 3vw, 2rem); margin: 0 0 16px; letter-spacing: -0.02em; }
   .showcase .txt p { color: var(--ink-dim); line-height: 1.65; margin: 0 0 16px; font-size: 1rem; }
   .checklist { list-style: none; padding: 0; margin: 20px 0 0; }
@@ -286,33 +294,6 @@
   .oss p.oss-links { margin: 22px auto 0; font-size: 0.85rem; }
   .oss-links a { color: var(--purple-accent-2); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
   .oss-links a:hover { color: var(--purple-accent); }
-
-  /* Camera detection spotlight: the feature the page leads with, so it gets a
-     card of its own between the hero and the generic feature list. */
-  .spotlight {
-    display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 40px;
-    align-items: center;
-    border-radius: 24px; padding: 48px;
-    background: linear-gradient(135deg, rgba(160,107,255,0.16), rgba(85,23,140,0.28));
-    border: 1px solid rgba(160,107,255,0.35);
-  }
-  .spotlight .eyebrow { margin-bottom: 14px; }
-  .spotlight h2 {
-    font-size: clamp(1.6rem, 3.2vw, 2.2rem); margin: 0 0 14px;
-    letter-spacing: -0.02em;
-  }
-  .spotlight p { color: var(--ink-dim); line-height: 1.65; margin: 0; max-width: 620px; }
-  .spotlight .checklist { margin-top: 18px; }
-  .spotlight .cta-row { justify-content: flex-start; margin: 24px 0 0; }
-  .spotlight-shot {
-    width: 100%; max-width: 300px; justify-self: center;
-    border-radius: 20px; border: 1px solid rgba(255,255,255,0.14);
-    box-shadow: 0 30px 70px -25px rgba(0,0,0,0.65);
-  }
-  @media (max-width: 780px) {
-    .spotlight { grid-template-columns: minmax(0, 1fr); padding: 32px 24px; }
-    .spotlight-shot { max-width: 260px; margin-top: 8px; }
-  }
 
   footer {
     border-top: 1px solid var(--card-border); padding: 40px 0; text-align: center;
@@ -776,28 +757,6 @@
   </div>
 </section>
 
-<section id="cameras">
-  <div class="wrap">
-    <div class="spotlight">
-      <div>
-        <span class="eyebrow">Hidden camera detection</span>
-        <h2>Find the cameras that don't announce themselves</h2>
-        <p>A camera on your Wi-Fi rarely looks like a camera in a device list. Vernet scans for the ones that behave like it — camera vendors, streaming and service ports, and telltale hostnames — and puts every match in a tab of its own, with a confidence rating and its open ports on show.</p>
-        <ul class="checklist">
-          <li>Every match shows its open ports and confidence, with the device details one tap away.</li>
-          <li>Mark a false match once and it stays out of future lists.</li>
-          <li>Numbered steps show how to block a camera from your router.</li>
-          <li>Vernet never connects to a video stream, so your scan stays passive.</li>
-        </ul>
-        <div class="cta-row">
-          <a href="#download" class="btn">Scan your network</a>
-        </div>
-      </div>
-      <img class="spotlight-shot" loading="lazy" decoding="async" width="585" height="1266" src="images/camera-detection.webp" alt="Vernet camera detection page listing a suspected camera with its open ports">
-    </div>
-  </div>
-</section>
-
 <section id="features">
   <div class="wrap">
     <div class="section-head">
@@ -928,15 +887,16 @@
     <div class="showcase">
       <div class="txt">
         <span class="eyebrow">Cameras</span>
-        <h2>Give suspected cameras a tab of their own</h2>
-        <p>Devices that look like cameras are grouped under their own tab next to the full list, and every device carries a risk rating, so the two things worth checking first never hide in a long list.</p>
+        <h2>Find the cameras that don't announce themselves</h2>
+        <p>Devices that look like cameras get a tab of their own next to the full list. Open a match to see the ports it exposes, how confident the match is, numbered steps to block it from your router, and a way to mark it as not a camera so it stops appearing.</p>
         <ul class="checklist">
-          <li>All, Devices and Cameras tabs with live counts</li>
-          <li>Low, medium or high risk on every device</li>
-          <li>Open-port counts without opening each device</li>
+          <li>Confidence and open ports on every suspected camera</li>
+          <li>Numbered steps to block it from your router</li>
+          <li>Mark a false match once and it stays out of future lists</li>
+          <li>Vernet never connects to a video stream, so the scan stays passive</li>
         </ul>
       </div>
-      <img loading="lazy" decoding="async" width="585" height="1266" src="images/cameras-tab.webp" alt="Vernet device list with a Cameras tab and medium risk ratings">
+      <img class="camera-shot" loading="lazy" decoding="async" width="560" height="617" src="images/camera-detection.webp" alt="Vernet camera detection page listing a suspected camera with its open ports and block actions">
     </div>
     <div class="showcase">
       <div class="txt">
