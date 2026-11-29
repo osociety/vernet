@@ -14,6 +14,7 @@ Follow the [GitHub Issue Implementation skill](../skills/github-issue-implementa
 - For issue URLs, fetch the title, body, labels, comments, and URL with `gh issue view <url> --json number,title,body,labels,comments,url`; verify the issue belongs to the current repository. Do not ask the user to paste details unless access fails.
 - For plain descriptions, clarify only when materially different interpretations would lead to different changes.
 - Inspect the closest responsible implementation and test, state a falsifiable cause/behavior hypothesis, choose a focused check, make a minimal fix, and run relevant verification.
+- When the change alters a user-visible workflow an existing integration suite covers, add the integration scenario to that suite and run it. Widget tests alone do not close the issue.
 - Keep Vernet's layering: UI in pages/widgets, networking in services, structured data in models, and local feature state in existing patterns. Read `ARCHITECTURE.md` before structural changes.
 - Preserve user edits and unrelated dirty-worktree changes. Never reset, clean, or overwrite them.
 

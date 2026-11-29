@@ -21,6 +21,7 @@ import 'package:vernet/providers/dark_theme_provider.dart';
 import 'package:vernet/repository/drift/device_repository.dart';
 import 'package:vernet/repository/drift/health_report_repository.dart';
 import 'package:vernet/repository/drift/scan_repository.dart';
+import 'package:vernet/repository/finding_remediation_repository.dart';
 import 'package:vernet/repository/notification_service.dart';
 import 'package:vernet/services/device_trust_service.dart';
 import 'package:vernet/services/network_analysis/network_health_report_service.dart';
@@ -342,6 +343,113 @@ void main() {
       expect(find.text(_en.securitySeverityCritical), findsOneWidget);
     });
 
+    testWidgets('a finding unfolds into its steps and keeps its done mark',
+        (tester) async {
+      _useWindow(tester, _tallWindow);
+      final start = DateTime.now().subtract(const Duration(minutes: 7));
+      final scan = await _insertScan(
+        id: 1151,
+        gatewayIp: '192.168.0.1',
+        startTime: start,
+        endTime: start.add(const Duration(seconds: 30)),
+      );
+      await _insertDevice(
+        id: 11501,
+        scanId: scan.id,
+        gatewayIp: '192.168.0.1',
+        internetAddress: '192.168.0.5',
+        macAddress: '00:03:93:AA:BB:01',
+        hostMake: 'Storage Box',
+        deviceType: 'nas',
+        openPorts: '23',
+      );
+
+      await _pumpApp(tester);
+      await _openHistoryFromHome(tester);
+      await _openScanReport(tester, '192.168.0.1');
+      final address = find.text('192.168.0.5');
+      await _revealInPage(
+        tester,
+        find
+            .descendant(
+              of: find.byType(ScanDetailPage),
+              matching: find.byType(Scrollable),
+            )
+            .first,
+        address,
+      );
+      await tester.tap(address);
+      await tester.pumpAndSettle();
+      expect(find.byType(DeviceDetailPage), findsOneWidget);
+
+      final deviceScrollable = find
+          .descendant(
+            of: find.byType(DeviceDetailPage),
+            matching: find.byType(Scrollable),
+          )
+          .first;
+      await _revealInPage(
+        tester,
+        deviceScrollable,
+        find.byKey(WidgetKey.deviceDetailSecurityFindings.key),
+      );
+      // Steps stay folded until the row is tapped.
+      expect(find.text(_en.findingHowToFix), findsNothing);
+
+      await tester.tap(find.text(_en.securityFindingTelnetTitle));
+      await tester.pumpAndSettle();
+      await _revealInPage(
+        tester,
+        deviceScrollable,
+        find.text(_en.findingHowToFix),
+      );
+      expect(find.textContaining('Disable Telnet'), findsOneWidget);
+      expect(find.text(_en.findingOpenRouter), findsOneWidget);
+
+      await _revealInPage(
+          tester, deviceScrollable, find.text(_en.findingMarkDone));
+      await tester.tap(find.text(_en.findingMarkDone));
+      await tester.pumpAndSettle();
+
+      expect(find.text(_en.findingMarkOpen), findsOneWidget);
+      final marks = await getIt<FindingRemediationRepository>().load();
+      expect(
+        FindingRemediationRepository.isDone(
+          marks['192.168.0.5|telnet|23'],
+          start,
+        ),
+        isTrue,
+      );
+
+      // The mark is read back when the page is opened again.
+      await tester.pageBack();
+      await tester.pumpAndSettle();
+      final addressAgain = find.text('192.168.0.5');
+      await _revealInPage(
+        tester,
+        find
+            .descendant(
+              of: find.byType(ScanDetailPage),
+              matching: find.byType(Scrollable),
+            )
+            .first,
+        addressAgain,
+      );
+      await tester.tap(addressAgain);
+      await tester.pumpAndSettle();
+      await _revealInPage(
+        tester,
+        find
+            .descendant(
+              of: find.byType(DeviceDetailPage),
+              matching: find.byType(Scrollable),
+            )
+            .first,
+        find.byKey(WidgetKey.deviceDetailSecurityFindings.key),
+      );
+      expect(find.byTooltip(_en.findingDoneTooltip), findsOneWidget);
+    });
+
     testWidgets('a device with only encrypted web access shows no findings',
         (tester) async {
       _useWindow(tester, const Size(800, 1600));
@@ -464,6 +572,22 @@ void main() {
       expect(find.byTooltip(_en.healthReportCopyTooltip), findsOneWidget);
       await tester.tap(find.byIcon(Icons.copy_all_outlined));
       await TestUtils.waitForWidget(tester, find.text(_en.healthReportCopied));
+
+      // A finding in the report unfolds into the same steps.
+      await _revealInPage(
+        tester,
+        find
+            .descendant(
+              of: find.byType(NetworkHealthReportPage),
+              matching: find.byType(Scrollable),
+            )
+            .first,
+        find.text(_en.securityFindingTelnetTitle),
+      );
+      await tester.tap(find.text(_en.securityFindingTelnetTitle));
+      await tester.pumpAndSettle();
+      expect(find.text(_en.findingHowToFix), findsOneWidget);
+      expect(find.textContaining('Disable Telnet'), findsOneWidget);
 
       await _waitForStoredReport(tester, scan.id);
     });
