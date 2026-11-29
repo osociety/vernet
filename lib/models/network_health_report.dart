@@ -35,11 +35,15 @@ class HealthFinding {
     required this.deviceLabel,
     required this.address,
     required this.finding,
+    this.gatewayIp,
   });
 
   final String deviceLabel;
   final String address;
   final NetworkFinding finding;
+
+  /// The device's gateway, so the report can offer the router admin shortcut.
+  final String? gatewayIp;
 }
 
 /// Everything a health report page renders plus the snapshot the trend uses.

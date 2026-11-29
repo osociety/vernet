@@ -5,11 +5,13 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:vernet/database/database_service.dart';
 import 'package:vernet/database/drift/drift_database.dart';
+import 'package:vernet/injection.dart';
 import 'package:vernet/l10n/app_localizations.dart';
 import 'package:vernet/pages/health_report/network_health_report_page.dart';
 import 'package:vernet/repository/drift/device_repository.dart';
 import 'package:vernet/repository/drift/health_report_repository.dart';
 import 'package:vernet/repository/drift/scan_repository.dart';
+import 'package:vernet/repository/finding_remediation_repository.dart';
 import 'package:vernet/services/network_analysis/device_risk_service.dart';
 import 'package:vernet/services/network_analysis/network_health_report_service.dart';
 
@@ -114,6 +116,37 @@ void main() {
     expect(find.text('Legacy box'), findsOneWidget);
     expect(find.text('Low 1'), findsOneWidget);
     expect(find.text('High 1'), findsOneWidget);
+
+    await disposeTree(tester);
+  });
+
+  testWidgets('unfolds a finding into its steps and marks it done',
+      (tester) async {
+    await getIt.reset();
+    getIt.registerSingleton<FindingRemediationRepository>(
+      FindingRemediationRepository(),
+    );
+    addTearDown(() async {
+      await getIt.reset();
+    });
+
+    await tester.pumpWidget(wrap());
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Telnet is enabled'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('How to fix'), findsOneWidget);
+    expect(find.textContaining('Disable Telnet'), findsOneWidget);
+
+    await tester.tap(find.text('Mark as done'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Mark as not done'), findsOneWidget);
+    expect(
+      (await FindingRemediationRepository().load()).keys,
+      contains('192.168.0.50|telnet|23'),
+    );
 
     await disposeTree(tester);
   });

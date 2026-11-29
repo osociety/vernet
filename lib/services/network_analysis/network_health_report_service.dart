@@ -63,6 +63,7 @@ class NetworkHealthReportService {
           deviceLabel: label,
           address: device.internetAddress,
           finding: finding,
+          gatewayIp: device.gatewayIp,
         );
         switch (finding.severity) {
           case NetworkFindingSeverity.critical:

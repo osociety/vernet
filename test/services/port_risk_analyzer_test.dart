@@ -99,6 +99,38 @@ void main() {
       expect(findings.single.description, contains('Port 8080'));
     });
 
+    test('every finding carries the steps that fix it', () {
+      final findings = PortRiskAnalyzer.analyze(
+        [23, 21, 69, 139, 445, 3389, 5900, 3306, 161, 80, 8080],
+        l10n: l10n,
+      );
+
+      expect(findings, isNotEmpty);
+      for (final finding in findings) {
+        expect(
+          finding.remediation,
+          isNotEmpty,
+          reason: '${finding.code.name} has no remediation',
+        );
+        expect(finding.remediation.first, startsWith('1. '));
+      }
+      expect(
+        findings
+            .firstWhere((finding) => finding.code == NetworkFindingCode.telnet)
+            .remediation
+            .first,
+        contains('Disable Telnet'),
+      );
+    });
+
+    test('names the service and port in service-specific steps', () {
+      final database = PortRiskAnalyzer.analyze([3306], l10n: l10n);
+      final alternate = PortRiskAnalyzer.analyze([8080], l10n: l10n);
+
+      expect(database.single.remediation.first, contains('MySQL'));
+      expect(alternate.single.remediation.first, contains('8080'));
+    });
+
     test('reports one finding per port however often it is listed', () {
       expect(
         PortRiskAnalyzer.analyze([21, 21, 21], l10n: l10n),

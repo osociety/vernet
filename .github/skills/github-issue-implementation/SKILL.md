@@ -24,6 +24,13 @@ Turn issue context into a focused, verified Vernet change. Apply the repository'
 5. Immediately run the focused check after the first substantive edit; if it fails, fix the same slice and rerun it before widening scope. After coherent Dart changes, run `flutter analyze` and hot reload/restart an attached app when available.
 6. Do not hand-edit generated files. Verify package APIs against installed versions and avoid unit/widget tests that rely on live network, host state, or unavailable native plugins unless that behavior is the test's subject.
 
+## Integration coverage
+
+1. A change to a user-visible workflow that an existing integration suite already covers — scan insights, settings, network tools, device detail, network score — ships an integration-test scenario in the same change. Widget tests alone do not finish the issue.
+2. The scenario drives the real flow through the app: navigate to the screen, perform the interaction the change adds, and assert the user-visible result plus any state that must persist across a page or app reload. Asserting text that renders before the interaction is not coverage.
+3. Extend the nearest existing scenario file and run it with that suite's repository command on an available device before opening the pull request. When no suite covers the workflow, say so in the report instead of implying integration coverage exists.
+4. Report unit, widget, and integration runs as separate claims; a widget test is never evidence for an integration one.
+
 ## Cross-repository fixes
 
 1. When the root cause lives in a third-party package, work in its own checkout or fork and keep the consuming app on the released version. Do not commit a local path or git override to the app to make its side testable; open the app PR as a draft and name the release it waits on.

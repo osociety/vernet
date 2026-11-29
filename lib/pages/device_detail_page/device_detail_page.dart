@@ -14,6 +14,8 @@ import 'package:vernet/models/port.dart';
 import 'package:vernet/pages/network_troubleshoot/port_scan_page.dart';
 import 'package:vernet/pages/ping_page/ping_page.dart';
 import 'package:vernet/pages/wake_on_lan_page/wake_on_lan_page.dart';
+import 'package:vernet/repository/drift/scan_repository.dart';
+import 'package:vernet/repository/finding_remediation_repository.dart';
 import 'package:vernet/services/device_trust_service.dart';
 import 'package:vernet/services/network_analysis/device_risk_analyzer.dart';
 import 'package:vernet/services/network_analysis/device_risk_service.dart';
@@ -61,11 +63,19 @@ class _DeviceDetailPageState extends State<DeviceDetailPage> {
   bool _riskRequested = false;
   bool _trustBusy = false;
 
+  FindingRemediationRepository? _remediation;
+  Map<String, DateTime> _doneMarks = const {};
+  DateTime? _scanStartTime;
+
   @override
   void initState() {
     super.initState();
     if (widget.autoScan) {
       Future.delayed(Durations.short2, _startQuickPortScan);
+    }
+    if (getIt.isRegistered<FindingRemediationRepository>()) {
+      _remediation = getIt<FindingRemediationRepository>();
+      unawaited(_loadRemediation());
     }
     // The detail page also opens from stored scans, whose rows exist before
     // any scan of this session, so the registry is read rather than assumed.
@@ -190,6 +200,35 @@ class _DeviceDetailPageState extends State<DeviceDetailPage> {
         sshVersion: _sshVersion,
         deviceAddress: widget.device.internetAddress,
       );
+
+  Future<void> _loadRemediation() async {
+    final repository = _remediation;
+    if (repository == null) return;
+    final marks = await repository.load();
+    DateTime? scanStart;
+    if (getIt.isRegistered<ScanRepository>()) {
+      final scan = await getIt<ScanRepository>().get(widget.device.scanId);
+      scanStart = scan?.startTime;
+    }
+    if (!mounted) return;
+    setState(() {
+      _doneMarks = marks;
+      _scanStartTime = scanStart;
+    });
+  }
+
+  Future<void> _toggleDone(NetworkFinding finding, bool done) async {
+    final repository = _remediation;
+    if (repository == null) return;
+    final key = FindingRemediationRepository.keyFor(finding);
+    if (done) {
+      await repository.markDone(key);
+    } else {
+      await repository.markOpen(key);
+    }
+    final marks = await repository.load();
+    if (mounted) setState(() => _doneMarks = marks);
+  }
 
   void _copyToClipboard(String text, String label) {
     Clipboard.setData(ClipboardData(text: text));
@@ -520,8 +559,19 @@ class _DeviceDetailPageState extends State<DeviceDetailPage> {
                 ),
               )
             else
-              ...findings
-                  .map((finding) => NetworkFindingTile(finding: finding)),
+              ...findings.map(
+                (finding) => NetworkFindingTile(
+                  finding: finding,
+                  done: FindingRemediationRepository.isDone(
+                    _doneMarks[FindingRemediationRepository.keyFor(finding)],
+                    _scanStartTime,
+                  ),
+                  onDoneChanged: _remediation == null
+                      ? null
+                      : (done) => _toggleDone(finding, done),
+                  gatewayIp: widget.device.gatewayIp,
+                ),
+              ),
           ],
         ),
       ),

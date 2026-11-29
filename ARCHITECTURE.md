@@ -154,6 +154,15 @@ page shows them in its security findings card. Host scans are LAN-only, so
 SMB and NetBIOS are warnings rather than the critical they would be on an
 internet-facing host; Telnet is critical everywhere.
 
+Each finding also carries numbered remediation steps in the language the
+analyzer ran in, and a row unfolds into them. The steps reuse the same ARB
+messages as the report, and the row links to the gateway's admin page for
+the fixes that live in the router. A done toggle records progress in
+`lib/repository/finding_remediation_repository.dart`: SharedPreferences
+keyed by address, finding code and port, and a mark only counts while it is
+newer than the scan on screen, so a later scan that still reports the issue
+reopens it.
+
 ------------------------------------------------------------------------
 
 ### Device Risk
