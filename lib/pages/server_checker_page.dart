@@ -398,7 +398,9 @@ class _ServerCheckerPageState extends State<ServerCheckerPage> {
                     Text(l10n.serverCheckerOutages('$outages')),
                     Text(uptime == null
                         ? l10n.serverCheckerUptimeNone
-                        : l10n.serverCheckerUptime(uptime.toStringAsFixed(1))),
+                        : l10n.serverCheckerUptime(
+                            formatDecimal(l10n.localeName, uptime),
+                          )),
                     Text(l10n.serverCheckerDowntime(
                       _formatDuration(l10n, downtime),
                     )),

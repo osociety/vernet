@@ -1,10 +1,14 @@
+import 'dart:convert';
+
 import 'package:drift/native.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:vernet/database/database_service.dart';
 import 'package:vernet/database/drift/drift_database.dart';
 import 'package:vernet/helper/app_settings.dart';
 import 'package:vernet/models/network_scan_analysis.dart';
+import 'package:vernet/providers/locale_provider.dart';
 import 'package:vernet/repository/drift/device_repository.dart';
 import 'package:vernet/repository/drift/known_device_repository.dart';
 import 'package:vernet/repository/drift/scan_repository.dart';
@@ -250,6 +254,33 @@ void main() {
       expect(
         score.vulnerabilities.factors,
         contains('✗ No network scan found (-50 points)'),
+      );
+    });
+  });
+
+  group('locale-aware numbers', () {
+    tearDown(() => LocaleProvider.active = null);
+
+    test('writes speed factors with the German decimal separator', () async {
+      SharedPreferences.setMockInitialValues({
+        'networkScore.speedSnapshot': jsonEncode({
+          'downloadMbps': 250.4,
+          'uploadMbps': 42.1,
+          'latencyMs': 12.0,
+          'timestamp': DateTime.now()
+              .subtract(const Duration(minutes: 5))
+              .toIso8601String(),
+        }),
+      });
+      LocaleProvider.active = const Locale('de');
+
+      final score = await service.computeScore();
+
+      expect(score.speed.factors, contains(contains('250,4')));
+      expect(score.speed.factors, contains(contains('42,1')));
+      expect(
+        score.speed.factors.where((factor) => factor.contains('250.4')),
+        isEmpty,
       );
     });
   });

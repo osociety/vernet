@@ -383,7 +383,11 @@ class _SpeedTestView extends StatelessWidget {
                         const SizedBox(width: 8),
                         Text(
                           context.l10n.speedTestPacketLoss(
-                            state.packetLossPercent!.toStringAsFixed(2),
+                            formatDecimal(
+                              context.l10n.localeName,
+                              state.packetLossPercent!,
+                              fractionDigits: 2,
+                            ),
                           ),
                           style: Theme.of(context).textTheme.bodyMedium,
                         ),
@@ -435,11 +439,13 @@ class _SpeedTestView extends StatelessWidget {
                     ),
                     child: Text(
                       context.l10n.speedTestMbps(
-                        (state.downloadSpeedTestDone &&
-                                    !state.uploadSpeedTestDone
-                                ? state.currentUploadSpeed
-                                : state.currentDownloadSpeed)
-                            .toStringAsFixed(1),
+                        formatDecimal(
+                          context.l10n.localeName,
+                          state.downloadSpeedTestDone &&
+                                  !state.uploadSpeedTestDone
+                              ? state.currentUploadSpeed
+                              : state.currentDownloadSpeed,
+                        ),
                       ),
                       style: Theme.of(context).textTheme.titleSmall?.copyWith(
                             fontWeight: FontWeight.bold,
@@ -567,7 +573,9 @@ class _SpeedTestView extends StatelessWidget {
                   ? const Color(0xFF43EA6A)
                   : const Color(0xFFFFD700);
               return LineTooltipItem(
-                context.l10n.speedTestMbps(spot.y.toStringAsFixed(1)),
+                context.l10n.speedTestMbps(
+                  formatDecimal(context.l10n.localeName, spot.y),
+                ),
                 TextStyle(
                   color: color,
                   fontWeight: FontWeight.bold,
@@ -735,7 +743,8 @@ class _SpeedTestView extends StatelessWidget {
             else
               Text(
                 value != null
-                    ? context.l10n.speedTestMbps(value.toStringAsFixed(1))
+                    ? context.l10n.speedTestMbps(
+                        formatDecimal(context.l10n.localeName, value))
                     : '--',
                 style: Theme.of(context).textTheme.titleMedium?.copyWith(
                       fontWeight: FontWeight.bold,
@@ -826,7 +835,7 @@ class _SpeedTestView extends StatelessWidget {
                     builder: (context, value, _) => Column(
                       children: [
                         Text(
-                          value.toStringAsFixed(1),
+                          formatDecimal(context.l10n.localeName, value),
                           style: Theme.of(context)
                               .textTheme
                               .displayMedium
@@ -985,7 +994,9 @@ class _SpeedTestView extends StatelessWidget {
               duration: const Duration(milliseconds: 1000),
               curve: Curves.easeOutCubic,
               builder: (context, v, _) => Text(
-                value != null ? '${v.toStringAsFixed(1)} $unit' : '--',
+                value != null
+                    ? '${formatDecimal(context.l10n.localeName, v)} $unit'
+                    : '--',
                 textAlign: TextAlign.center,
                 style: Theme.of(context).textTheme.titleLarge?.copyWith(
                       fontWeight: FontWeight.w700,
