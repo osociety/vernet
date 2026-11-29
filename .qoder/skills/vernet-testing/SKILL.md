@@ -29,9 +29,16 @@ behavior, mirror the source path, and keep platform-specific guards in mind.
   `await tester.pumpWidget(const SizedBox.shrink());` followed by
   `await tester.pump(const Duration(seconds: 5));`; a bare `pump()` does not run
   a zero-duration timer, and the five seconds also expire any snackbar timer.
+- A test that drives a page from a `StreamController` must not `await
+  controller.close()`, and `addTearDown(controller.close)` must not await it
+  either. In fake async the done event is only delivered on a pump, so the
+  future never completes and the test hangs until the 10-minute timeout. Close
+  with `unawaited(controller.close())`, `pump()` once or twice, and give the
+  teardown a void closure.
 - Widget tests wrap pages with `wrapWithDarkThemeProvider` and pass repositories
   through the page constructor instead of `getIt` when the page supports it
-  (`ScanHistoryPage`, `ScanDetailPage`).
+  (`ScanHistoryPage`, `ScanDetailPage`). `AdaptiveDialog` reads
+  `DarkThemeProvider`, so any page test that opens one needs the wrapper too.
 - Do not call `pumpAndSettle` while an indeterminate `CircularProgressIndicator`
   is mounted; it never settles. Use a resolved fake, bounded `pump` calls, or
   test the bloc separately.

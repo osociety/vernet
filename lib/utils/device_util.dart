@@ -87,9 +87,16 @@ class DeviceUtil {
         'Unknown Device' => l10n.deviceTypeUnknownDevice,
         'Printer' => l10n.deviceTypePrinter,
         'NAS' => l10n.deviceTypeNas,
+        'Camera' => l10n.deviceTypeCamera,
         'Unknown device' => l10n.unknownDevice,
         _ => deviceType,
       };
+
+  /// The name the scan stores when the network reported no name.
+  ///
+  /// Mirrors `ActiveHost.generic` in network_tools; it carries no information,
+  /// so a device the scan typed is shown as that type instead.
+  static const String _genericHostMake = 'Generic Device';
 
   static String? getDeviceMake(DeviceData deviceData) {
     // Return the actual device name, not "This device" label.
@@ -99,8 +106,18 @@ class DeviceUtil {
       return 'Router/Gateway';
     } else if (deviceData.mdnsDomainName != null) {
       return deviceData.mdnsDomainName;
+    } else if (_isUnnamed(deviceData)) {
+      final type = deviceData.deviceType?.trim();
+      if (type != null && type.isNotEmpty && type != 'Unknown Device') {
+        return type;
+      }
     }
     return deviceData.hostMake;
+  }
+
+  static bool _isUnnamed(DeviceData deviceData) {
+    final hostMake = deviceData.hostMake?.trim();
+    return hostMake == null || hostMake.isEmpty || hostMake == _genericHostMake;
   }
 
   /// Returns true if this device is the one running the app.

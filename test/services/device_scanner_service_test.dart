@@ -9,6 +9,7 @@ import 'package:vernet/injection.dart';
 import 'package:vernet/repository/drift/device_repository.dart';
 import 'package:vernet/repository/drift/scan_repository.dart';
 import 'package:vernet/services/impls/device_scanner_service.dart';
+import 'package:vernet/services/network_analysis/camera_detector.dart';
 import 'package:vernet/values/globals.dart' as globals;
 
 class MockScanRepository extends Mock implements ScanRepository {}
@@ -106,6 +107,56 @@ void main() {
 
     test('can be instantiated', () {
       expect(deviceScannerService, isA<DeviceScannerService>());
+    });
+
+    test('enrichment probes the camera ports detection scores', () {
+      final ports = enrichmentScanPorts();
+
+      expect(ports, containsAll(PortScannerService.commonPorts));
+      expect(ports, containsAll(CameraDetector.probePorts));
+    });
+
+    test('a camera port types the host as a camera', () {
+      expect(
+        inferDeviceTypeFromPorts([554, 80]),
+        'Camera',
+      );
+      expect(inferDeviceTypeFromPorts([8000]), 'Camera');
+      expect(
+        inferDeviceTypeFromPorts([37777, 80]),
+        'Camera',
+      );
+      expect(inferDeviceTypeFromPorts([1935]), 'Camera');
+    });
+
+    test('the camera type does not outrank a router or a printer', () {
+      expect(
+        inferDeviceTypeFromPorts([53, 80]),
+        'Router',
+      );
+      expect(inferDeviceTypeFromPorts([631]), 'Printer');
+    });
+
+    test('types hosts from every port combination the scan can see', () {
+      const expected = {
+        'NAS': [21, 445],
+        'Router': [53],
+        'Server': [22, 80, 443],
+        'Linux Server': [22, 8080],
+        'Windows PC': [445],
+        'Linux/Unix Device': [22],
+        'Web Device': [80, 443],
+        'IoT Device': [8080],
+        'Remote Display': [5900],
+        'Unknown Device': [1234],
+      };
+      for (final entry in expected.entries) {
+        expect(
+          inferDeviceTypeFromPorts(entry.value),
+          entry.key,
+          reason: '$entry should type as ${entry.key}',
+        );
+      }
     });
 
     test('getCurrentDevicesCount returns 0 when no scan in progress', () async {

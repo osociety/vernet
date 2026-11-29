@@ -11,6 +11,7 @@ import 'package:vernet/main.dart';
 import 'package:vernet/repository/drift/device_repository.dart';
 import 'package:vernet/repository/drift/scan_repository.dart';
 import 'package:vernet/services/host_scan_behavior_service.dart';
+import 'package:vernet/services/network_analysis/camera_detector.dart';
 import 'package:vernet/services/scanner_service.dart';
 import 'package:vernet/values/globals.dart' as globals;
 
@@ -52,6 +53,84 @@ Future<List<ActiveHost>> mdnsWithinBudget(
       );
       return const <ActiveHost>[];
     });
+
+/// Ports the background enrichment probes: the scanner's generic set plus the
+/// ports camera detection scores a host on. Without the camera ports a camera
+/// that closes RTSP and the web UI used to look like a host with no services.
+@visibleForTesting
+List<int> enrichmentScanPorts() => {
+      ...PortScannerService.commonPorts,
+      ...CameraDetector.probePorts,
+    }.toList();
+
+/// Infers the stored device type from open port numbers.
+@visibleForTesting
+String inferDeviceTypeFromPorts(List<int> ports) {
+  final portSet = ports.toSet();
+
+  // Printer: IPP (631) or JetDirect (9100) - most specific
+  if (portSet.contains(631) || portSet.contains(9100)) return 'Printer';
+
+  // NAS: FTP (21) + SMB (445)
+  if (portSet.contains(21) && portSet.contains(445)) return 'NAS';
+
+  // Router/Gateway: DNS (53) is the key indicator, especially with other services
+  if (portSet.contains(53)) {
+    if (portSet.contains(161) ||
+        portSet.contains(80) ||
+        portSet.contains(443) ||
+        portSet.contains(8080) ||
+        portSet.contains(8443)) {
+      return 'Router';
+    }
+    // DNS alone often indicates a router/gateway
+    if (portSet.length == 1) return 'Router';
+  }
+
+  // Camera: RTSP or a camera/recorder service port. More specific than the
+  // generic SSH and web combinations below, so it wins over them.
+  if (portSet.any(CameraDetector.rtspPorts.contains) ||
+      portSet.any(CameraDetector.cameraServicePorts.contains)) {
+    return 'Camera';
+  }
+
+  // Server: SSH + both HTTP and HTTPS
+  if (portSet.contains(22) && portSet.contains(80) && portSet.contains(443)) {
+    return 'Server';
+  }
+
+  // Linux Server: SSH + web services
+  if (portSet.contains(22) &&
+      (portSet.contains(80) ||
+          portSet.contains(443) ||
+          portSet.contains(8080))) {
+    return 'Linux Server';
+  }
+
+  // Windows PC: SMB or RDP
+  if (portSet.contains(445) || portSet.contains(3389)) return 'Windows PC';
+
+  // Linux/Unix Device: SSH only
+  if (portSet.contains(22) && portSet.length == 1) return 'Linux/Unix Device';
+
+  // Web Device: HTTP + HTTPS only
+  if (portSet.contains(80) && portSet.contains(443) && portSet.length == 2) {
+    return 'Web Device';
+  }
+
+  // IoT Device: limited ports with HTTP/HTTPS
+  if (portSet.length <= 2 &&
+      (portSet.contains(80) ||
+          portSet.contains(443) ||
+          portSet.contains(8080))) {
+    return 'IoT Device';
+  }
+
+  // Remote Display: VNC only
+  if (portSet.contains(5900) && portSet.length == 1) return 'Remote Display';
+
+  return 'Unknown Device';
+}
 
 @Injectable()
 class DeviceScannerService extends ScannerService {
@@ -439,6 +518,7 @@ class DeviceScannerService extends ScannerService {
     try {
       final stream = PortScannerService.instance.customDiscover(
         device.internetAddress,
+        portList: enrichmentScanPorts(),
         timeout: Duration(milliseconds: appSettings.socketTimeout),
         async: true,
       );
@@ -452,7 +532,7 @@ class DeviceScannerService extends ScannerService {
       if (ports.isEmpty) return;
 
       final openPortsStr = ports.toSet().map((p) => p.toString()).join(',');
-      final deviceType = _inferDeviceTypeFromPorts(ports.toSet().toList());
+      final deviceType = inferDeviceTypeFromPorts(ports.toSet().toList());
 
       final updated = DeviceData(
         id: device.id,
@@ -480,66 +560,5 @@ class DeviceScannerService extends ScannerService {
     } catch (error) {
       debugPrint('Failed to scan ports for ${device.internetAddress}: $error');
     }
-  }
-
-  /// Infers device type from open port numbers.
-  String _inferDeviceTypeFromPorts(List<int> ports) {
-    final portSet = ports.toSet();
-
-    // Printer: IPP (631) or JetDirect (9100) - most specific
-    if (portSet.contains(631) || portSet.contains(9100)) return 'Printer';
-
-    // NAS: FTP (21) + SMB (445)
-    if (portSet.contains(21) && portSet.contains(445)) return 'NAS';
-
-    // Router/Gateway: DNS (53) is the key indicator, especially with other services
-    if (portSet.contains(53)) {
-      if (portSet.contains(161) ||
-          portSet.contains(80) ||
-          portSet.contains(443) ||
-          portSet.contains(8080) ||
-          portSet.contains(8443)) {
-        return 'Router';
-      }
-      // DNS alone often indicates a router/gateway
-      if (portSet.length == 1) return 'Router';
-    }
-
-    // Server: SSH + both HTTP and HTTPS
-    if (portSet.contains(22) && portSet.contains(80) && portSet.contains(443)) {
-      return 'Server';
-    }
-
-    // Linux Server: SSH + web services
-    if (portSet.contains(22) &&
-        (portSet.contains(80) ||
-            portSet.contains(443) ||
-            portSet.contains(8080))) {
-      return 'Linux Server';
-    }
-
-    // Windows PC: SMB or RDP
-    if (portSet.contains(445) || portSet.contains(3389)) return 'Windows PC';
-
-    // Linux/Unix Device: SSH only
-    if (portSet.contains(22) && portSet.length == 1) return 'Linux/Unix Device';
-
-    // Web Device: HTTP + HTTPS only
-    if (portSet.contains(80) && portSet.contains(443) && portSet.length == 2) {
-      return 'Web Device';
-    }
-
-    // IoT Device: limited ports with HTTP/HTTPS
-    if (portSet.length <= 2 &&
-        (portSet.contains(80) ||
-            portSet.contains(443) ||
-            portSet.contains(8080))) {
-      return 'IoT Device';
-    }
-
-    // Remote Display: VNC only
-    if (portSet.contains(5900) && portSet.length == 1) return 'Remote Display';
-
-    return 'Unknown Device';
   }
 }

@@ -11,6 +11,7 @@ import 'package:vernet/injection.dart';
 import 'package:vernet/repository/notification_service.dart';
 import 'package:vernet/values/globals.dart' as globals;
 
+import 'camera_detection/camera_detection.dart' as camera_detection_test;
 import 'device_detail/device_detail.dart' as device_detail_test;
 import 'dns/lookup/lookup.dart' as lookup_test;
 import 'dns/reverse_lookup/reverse_lookup.dart' as reverse_lookup;
@@ -68,6 +69,7 @@ void main() {
   reverse_lookup.main();
   settings_test.main();
   home_page_test.main();
+  camera_detection_test.main();
   wake_on_lan_test.main();
   server_checker_test.main();
   device_detail_test.main();

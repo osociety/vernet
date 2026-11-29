@@ -4807,6 +4807,10 @@
   "@deviceTypeNas": {
     "description": "Device type the scanner infers from FTP plus SMB ports."
   },
+  "deviceTypeCamera": "Camera",
+  "@deviceTypeCamera": {
+    "description": "Device type the scanner infers from RTSP or camera service ports."
+  },
   "settingsValueRequired": "Please enter a value",
   "@settingsValueRequired": {
     "description": "Form error shown when a settings field is left empty."
@@ -4834,5 +4838,166 @@
   "netStepsHeading": "Troubleshooting Steps",
   "@netStepsHeading": {
     "description": "Heading above the fix-it list in the connection details dialog."
+  },
+  "cameraDetectionTitle": "Camera Detection",
+  "@cameraDetectionTitle": {
+    "description": "Title of the camera detection page and the Home button that opens it."
+  },
+  "cameraDetectionDisclaimer": "Scans only the network this device is on and lists devices that may be cameras. Matches are a guess from public vendor lists and open ports, so a flagged device can be something else. Vernet never connects to a camera's video stream.",
+  "@cameraDetectionDisclaimer": {
+    "description": "Legal note shown at the top of the camera detection page."
+  },
+  "cameraDetectionRescan": "Scan again",
+  "@cameraDetectionRescan": {
+    "description": "Button that repeats the camera detection scan."
+  },
+  "cameraDetectionScanning": "Looking for camera-like devices…",
+  "@cameraDetectionScanning": {
+    "description": "Title of the progress card while the camera scan runs."
+  },
+  "cameraDetectionProgress": "{percent}% of the scan finished",
+  "@cameraDetectionProgress": {
+    "description": "Progress line under the camera scan bar; percent is a rounded whole number.",
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "cameraDetectionScanFailed": "The scan could not finish. Check the Wi-Fi connection and try again.",
+  "@cameraDetectionScanFailed": {
+    "description": "Message shown when the camera scan ends in an error."
+  },
+  "cameraDetectionResultsOne": "1 suspected camera",
+  "@cameraDetectionResultsOne": {
+    "description": "Heading above the found devices when exactly one looks like a camera."
+  },
+  "cameraDetectionResultsMany": "{count} suspected cameras",
+  "@cameraDetectionResultsMany": {
+    "description": "Heading above the found devices when more than one looks like a camera.",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "cameraDetectionFoundSoFarOne": "1 suspected camera so far",
+  "@cameraDetectionFoundSoFarOne": {
+    "description": "Heading shown during the scan when one suspect has arrived already."
+  },
+  "cameraDetectionFoundSoFarMany": "{count} suspected cameras so far",
+  "@cameraDetectionFoundSoFarMany": {
+    "description": "Heading shown during the scan when several suspects have arrived already.",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "cameraDetectionNoCameras": "No camera-like devices found",
+  "@cameraDetectionNoCameras": {
+    "description": "Empty result title when the camera scan matched nothing."
+  },
+  "cameraDetectionNoCamerasHint": "Nothing on this network matched a camera vendor, port or name. A camera that is powered off or on another network cannot be seen.",
+  "@cameraDetectionNoCamerasHint": {
+    "description": "Empty result body explaining what a miss can mean."
+  },
+  "cameraDetectionNotACamera": "Not a camera",
+  "@cameraDetectionNotACamera": {
+    "description": "Action that hides this device from the camera list."
+  },
+  "cameraDetectionDismissed": "Hidden from camera scans",
+  "@cameraDetectionDismissed": {
+    "description": "Snack bar confirming that a device was marked as not a camera."
+  },
+  "cameraDetectionUndo": "Undo",
+  "@cameraDetectionUndo": {
+    "description": "Snack bar action that restores a hidden device."
+  },
+  "cameraConfidenceHigh": "High confidence",
+  "@cameraConfidenceHigh": {
+    "description": "Confidence label for a device with several strong camera signals."
+  },
+  "cameraConfidenceMedium": "May be a camera",
+  "@cameraConfidenceMedium": {
+    "description": "Confidence label for a device with weaker camera signals."
+  },
+  "cameraConfidenceLow": "Low confidence",
+  "@cameraConfidenceLow": {
+    "description": "Confidence label for a device matched only by a generic signal."
+  },
+  "cameraManufacturer": "Maker: {brand}",
+  "@cameraManufacturer": {
+    "description": "Line naming the camera vendor behind a detection; brand is the vendor name.",
+    "placeholders": {
+      "brand": {
+        "type": "String"
+      }
+    }
+  },
+  "cameraOpenPorts": "Open ports: {ports}",
+  "@cameraOpenPorts": {
+    "description": "Line listing the open ports of a suspected camera.",
+    "placeholders": {
+      "ports": {
+        "type": "String"
+      }
+    }
+  },
+  "cameraSignalVendor": "Known camera maker",
+  "@cameraSignalVendor": {
+    "description": "Signal chip shown when the network adapter vendor makes cameras."
+  },
+  "cameraSignalRtsp": "RTSP port open",
+  "@cameraSignalRtsp": {
+    "description": "Signal chip shown when the RTSP streaming port answers."
+  },
+  "cameraSignalServicePort": "Camera service port open",
+  "@cameraSignalServicePort": {
+    "description": "Signal chip shown when a vendor-specific camera service port answers."
+  },
+  "cameraSignalName": "Camera-like name",
+  "@cameraSignalName": {
+    "description": "Signal chip shown when the hostname looks like a camera."
+  },
+  "cameraSignalWebPort": "Web admin port open",
+  "@cameraSignalWebPort": {
+    "description": "Signal chip shown when only a generic web admin port answers."
+  },
+  "cameraBlockButton": "How to block",
+  "@cameraBlockButton": {
+    "description": "Button that opens the router blocking guidance for a detection."
+  },
+  "cameraBlockTitle": "Block this device on your router",
+  "@cameraBlockTitle": {
+    "description": "Title of the dialog explaining how to block a suspected camera."
+  },
+  "cameraBlockIntro": "Blocking happens on the router, not in Vernet. These steps work in most router admin pages:",
+  "@cameraBlockIntro": {
+    "description": "Intro above the numbered router blocking steps."
+  },
+  "cameraBlockStepOpenRouter": "Open your router's admin page and sign in.",
+  "@cameraBlockStepOpenRouter": {
+    "description": "First blocking step: reach the router admin page."
+  },
+  "cameraBlockStepFindList": "Find the list of connected or known devices.",
+  "@cameraBlockStepFindList": {
+    "description": "Second blocking step: open the router's device list."
+  },
+  "cameraBlockStepMatchDevice": "Match the device by its IP address and, when shown, its MAC address.",
+  "@cameraBlockStepMatchDevice": {
+    "description": "Third blocking step: identify the suspect in the router list."
+  },
+  "cameraBlockStepPause": "Pause its internet access, or remove it from the allowed devices.",
+  "@cameraBlockStepPause": {
+    "description": "Fourth blocking step: cut the device off on the router."
+  },
+  "cameraBlockStepNotYours": "If the device is not yours, also change the Wi-Fi password so it cannot rejoin.",
+  "@cameraBlockStepNotYours": {
+    "description": "Fifth blocking step: lock out an unknown device for good."
+  },
+  "cameraBlockOpenRouter": "Open router page",
+  "@cameraBlockOpenRouter": {
+    "description": "Dialog action that opens the router admin page at the gateway address."
   }
 }
