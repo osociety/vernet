@@ -1,10 +1,12 @@
 # Vernet
 
-> Vernet is a free and open-source network diagnostics app that scores network health, discovers devices, views device details, keeps scan history, monitors servers, wakes compatible devices, calculates IPv4 and IPv6 subnets, checks ports, tests internet speed, and runs ping and DNS tools.
+> Vernet is a free and open-source network diagnostics app that finds devices which may be hidden cameras, rates device risk, scores network health, discovers devices, views device details, keeps scan history, monitors servers, wakes compatible devices, calculates IPv4 and IPv6 subnets, checks ports, tests internet speed, and runs ping and DNS tools.
 
 ## Features
 
-- Score overall network health out of 100 from security, health, reliability, and speed dimensions, each with the factors behind it.
+- Flag devices that look like cameras from their vendor, open ports, and hostname, never connect to a video stream, and mark a false match so it stops appearing.
+- Score overall network health out of 100 from security, health, reliability, and speed dimensions, each with the factors behind it, and get a graded health report for every scan.
+- Rate every device low, medium, or high risk, and list risky open ports as findings with numbered fix steps.
 - Discover devices on a Wi-Fi network and inspect switch neighbors with CDP and LLDP.
 - View detailed device information including IP, MAC address, hostname, mDNS names, and open ports, plus the MAC vendor on desktop platforms.
 - Keep a scan history of past scans by network, time, and duration, and compare devices between them.
