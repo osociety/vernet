@@ -17,6 +17,12 @@ Bir cihazı açık portlar için tarayın ve hangi hizmetlere erişilebildiğini
 🌐 Bu adresin arkasında ne var?
 Yerleşik DNS araçlarıyla alan adlarını sorgulayın, IP adreslerini çözümleyin ve internet üzerinde adreslerin nasıl eşlendiğini izleyin.
 
+🎥 Ağımda kameralar var mı?
+Vernet kameraya benzeyen cihazları işaretler ve onlara kendi sekmesini verir; böylece onlara güvenmeden önce sizi neyin izleyebileceğini gözden geçirebilirsiniz.
+
+🛡️ Ağım güvenli mi?
+Her cihaz düşük, orta veya yüksek risk derecesi alır ve riskli açık portlar bulgu olarak listelenir. Her tarama notlu bir ağ sağlığı raporu üretir, bulgular puanınıza sayılır ve her bulgu numaralı düzeltme adımları içerir.
+
 ✅ Ücretsiz ve açık kaynak
 Vernet GitHub üzerinde ücretsiz ve açık kaynaklıdır: https://github.com/osociety/vernet
 Bu sürüm reklam içerebilir. Reklamsız bir deneyim için Vernet'i F-Droid'den edinin.
