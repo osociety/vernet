@@ -1279,23 +1279,52 @@
     return row;
   };
 
-  const renderReleases = releases => {
+  // The unauthenticated GitHub API allows sixty calls an hour per IP, and a
+  // shared network can spend that before a visitor arrives. A browser that has
+  // seen the list once keeps it, so a dead quota costs freshness, not the rows.
+  const releaseCacheKey = 'vernet-release-list';
+
+  const readReleaseCache = () => {
+    try {
+      const cached = JSON.parse(localStorage.getItem(releaseCacheKey) || 'null');
+      return Array.isArray(cached) && cached.length > 0 ? cached : null;
+    } catch {
+      return null;
+    }
+  };
+
+  const saveReleaseCache = releases => {
+    const stable = releases
+      .filter(release => !release.prerelease && !release.draft && release.tag_name)
+      .slice(0, 10);
+    try {
+      localStorage.setItem(releaseCacheKey, JSON.stringify(stable));
+    } catch {
+      // Private modes and full storage both throw; the live list still works.
+    }
+  };
+
+  const renderReleases = (releases, { live = true } = {}) => {
     // Betas are tagged releases too, and a buyer wants the supported line. A
     // release with no tag would name nothing, so it is dropped, not rendered.
     const stable = releases.filter(
       release => !release.prerelease && !release.draft && release.tag_name
     );
 
-    // `/releases` answers newest first, so the first stable entry is the release
-    // `/releases/latest` handed the platform links before this page listed it.
-    const latest = stable[0];
-    if (latest) {
-      for (const link of document.querySelectorAll('[data-release-platform]')) {
-        const suffix = releaseAssetSuffixes[link.dataset.releasePlatform];
-        const asset = (latest.assets || []).find(
-          item => String(item.name).toLowerCase().endsWith(suffix)
-        );
-        if (asset) link.href = asset.browser_download_url;
+    // A replayed list never rewrites the download links: they already point at
+    // `/releases/latest`, which is newer than anything the cache holds.
+    if (live) {
+      // `/releases` answers newest first, so the first stable entry is the release
+      // `/releases/latest` handed the platform links before this page listed it.
+      const latest = stable[0];
+      if (latest) {
+        for (const link of document.querySelectorAll('[data-release-platform]')) {
+          const suffix = releaseAssetSuffixes[link.dataset.releasePlatform];
+          const asset = (latest.assets || []).find(
+            item => String(item.name).toLowerCase().endsWith(suffix)
+          );
+          if (asset) link.href = asset.browser_download_url;
+        }
       }
     }
 
@@ -1307,8 +1336,10 @@
       stable.slice(0, 10).forEach((release, index) => {
         rows.append(renderRelease(release, index === 0));
       });
-      list.append(rows);
+      list.replaceChildren(rows);
     }
+
+    if (!live) return;
 
     // One page holds every release published so far, so this sum is the repo
     // total; past a hundred releases it would only cover the newest hundred.
@@ -1323,8 +1354,28 @@
   };
 
   githubJson(`${repositoryApi}/releases?per_page=100`)
-    .then(renderReleases)
-    .catch(() => {});
+    .then(releases => {
+      renderReleases(releases);
+      saveReleaseCache(releases);
+    })
+    .catch(() => {
+      const cached = readReleaseCache();
+      if (cached) {
+        renderReleases(cached, { live: false });
+        return;
+      }
+      const list = document.getElementById('release-list');
+      if (!list) return;
+      const note = document.createElement('p');
+      note.className = 'release-empty';
+      note.append("The release list couldn't load just now. ");
+      const link = document.createElement('a');
+      link.className = 'release-page';
+      link.href = 'https://github.com/osociety/vernet/releases';
+      link.textContent = 'Every build is on GitHub';
+      note.append(link, '.');
+      list.append(note);
+    });
 
   githubJson(repositoryApi)
     .then(repo => {
