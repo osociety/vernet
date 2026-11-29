@@ -20,6 +20,23 @@ Use this when Firebase Hosting, Google Cloud permissions, Firebase project wirin
 8. Run the browser suite locally before you push, because no branch push other than `main` runs it: `flutter_pipeline.yml` listens for `push: branches: [main]`, and `deploy-firebase-content` adds `if: github.event_name == 'push'`. Serve the tree and point the suite at it — `python3 -m http.server 8099 --bind 127.0.0.1 --directory firebase/public`, then `cd firebase/e2e && SITE_URL=http://127.0.0.1:8099 npm test`; `SITE_URL` is mandatory and the config throws without it. Two tests skip on a loopback host by design, behind `hostedByFirebase()`: the `SITE_URL` host guard and the `Cache-Control` policy, since both assert `firebase.json` behavior only a real Hosting channel produces. Everything else must pass in both places, so a green local run is the only browser evidence a site branch has before merge. Isolate one test with `-g "<title>"`, and clean `test-results/`, `playwright-report/` and any scratch spec afterwards — they are not ignored artifacts of the suite alone.
 9. Report which configuration was inspected, the evidence for the cause, and any manual Cloud Console or CI-secret steps that remain.
 
+## Shipping a major feature to the landing page
+
+`firebase/public/` is what people read before they install, so a release that adds a major user-facing feature (camera detection, a new tool, a new report) is not finished while the site still advertises the old feature set. Update it in the same release cycle as its own `firebase/public/` pull request — the site deploys on merge to `main`, so it does not need to ride the release tag, but it does need to land before the release announcement points shoppers at it. Ship nothing the app does not actually do: `lib/` and the release assets are the source of truth.
+
+- **Hero subtitle** — the `p.sub` inside `<section class="hero">` names the top-level reasons to install. Add the feature there when it is one of them, and keep the sentence readable; it should not turn into a changelog.
+- **Feature carousel** — one `<div class="card">` per capability under `#feature-carousel`: an inline SVG icon, an `<h3>` and a one-sentence `<p>`. Add a card for a new capability, and correct or remove the card a feature made stale. The carousel is scroll-snapped with its own controls, so a longer list still works on both widths; check phone and desktop before pushing.
+- **`llms.txt`** — the summary line and feature bullets feed AI assistants. Add the feature with the same wording claim the page makes. The claims guard does not read this file, so nothing will catch an overclaim here.
+- **Showcase sections** — the "How it works" blocks each need a real screenshot of that screen, presented like its neighbours. Never reuse an unrelated image. Every shot renders at one width inside the same padded card (`.framed-shot`), so bring the capture onto the shared 520:729 canvas even when the screen itself is shorter; a phone body drawn into the asset does not replace that frame. The blocks alternate which column leads, so a block inserted mid-section has to keep the zig-zag, and the site suite checks it. A feature with no screenshot can still get a text-led spotlight card between the hero and the feature list; otherwise it lives in the carousel only, as the network score did.
+- **Release history** — leave `#release-list` alone. It is fetched from the GitHub API at runtime.
+
+Gate it like any site change, from the repository root:
+
+- `dart run scripts/check_store_claims.dart --check` — it reads `firebase/public/index.html` and refuses an unqualified ad-free, no-tracking or no-telemetry claim.
+- `python3 -m http.server 8099 --bind 127.0.0.1 --directory firebase/public`, then `cd firebase/e2e && SITE_URL=http://127.0.0.1:8099 npm test` — no branch push other than `main` runs this suite.
+
+Wording must match each channel: the Play build serves ads, MAC vendor is desktop-only, and iOS is unreleased (step 5 and the Safety rules below).
+
 ## Safety
 
 - Never expose Firebase tokens, service-account contents, signing material, or other secrets in output or committed files.
