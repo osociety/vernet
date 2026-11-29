@@ -20,9 +20,9 @@ enum NetworkFindingCode {
 
 /// One security issue found on a device's open ports.
 ///
-/// The analyzer fills [title] and [description] in the language active when it
-/// ran; the enum, port and service keep the finding usable for grouping and
-/// scoring without depending on that text.
+/// The analyzer fills [title], [description] and [remediation] in the language
+/// active when it ran; the enum, port and service keep the finding usable for
+/// grouping and scoring without depending on that text.
 class NetworkFinding {
   const NetworkFinding({
     required this.code,
@@ -31,6 +31,7 @@ class NetworkFinding {
     required this.service,
     required this.title,
     required this.description,
+    this.remediation = const [],
     this.deviceAddress,
   });
 
@@ -40,6 +41,10 @@ class NetworkFinding {
   final String service;
   final String title;
   final String description;
+
+  /// Steps that fix the finding, numbered and in the order they should be
+  /// tried. Empty for a caller that builds a finding without guidance.
+  final List<String> remediation;
   final String? deviceAddress;
 
   /// Critical first, then warning, then info; within one severity the lower

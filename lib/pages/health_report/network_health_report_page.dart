@@ -5,8 +5,11 @@ import 'package:flutter/services.dart';
 import 'package:vernet/database/drift/drift_database.dart';
 import 'package:vernet/injection.dart';
 import 'package:vernet/l10n/app_localizations.dart';
+import 'package:vernet/models/network_finding.dart';
 import 'package:vernet/models/network_health_report.dart';
+import 'package:vernet/repository/finding_remediation_repository.dart';
 import 'package:vernet/services/network_analysis/network_health_report_service.dart';
+import 'package:vernet/ui/finding_remediation.dart';
 import 'package:vernet/ui/semantic_colors.dart';
 import 'package:vernet/utils/localization.dart';
 
@@ -38,6 +41,9 @@ class _NetworkHealthReportPageState extends State<NetworkHealthReportPage> {
   late Future<NetworkHealthReport> _future;
   bool _requested = false;
 
+  FindingRemediationRepository? _remediation;
+  Map<String, DateTime> _marks = const {};
+
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
@@ -47,7 +53,30 @@ class _NetworkHealthReportPageState extends State<NetworkHealthReportPage> {
         (getIt.isRegistered<NetworkHealthReportService>()
             ? getIt<NetworkHealthReportService>()
             : null);
+    _remediation = getIt.isRegistered<FindingRemediationRepository>()
+        ? getIt<FindingRemediationRepository>()
+        : null;
+    if (_remediation != null) unawaited(_loadMarks());
     _future = _load();
+  }
+
+  Future<void> _loadMarks() async {
+    final marks = await _remediation?.load();
+    if (marks == null || !mounted) return;
+    setState(() => _marks = marks);
+  }
+
+  Future<void> _toggleDone(HealthFinding entry, bool done) async {
+    final repository = _remediation;
+    if (repository == null) return;
+    final key = FindingRemediationRepository.keyFor(entry.finding);
+    if (done) {
+      await repository.markDone(key);
+    } else {
+      await repository.markOpen(key);
+    }
+    final marks = await repository.load();
+    if (mounted) setState(() => _marks = marks);
   }
 
   Future<NetworkHealthReport> _load() async {
@@ -109,7 +138,11 @@ class _NetworkHealthReportPageState extends State<NetworkHealthReportPage> {
             if (snapshot.hasError || report == null) {
               return Center(child: Text(context.l10n.healthReportLoadError));
             }
-            return _ReportBody(report: report);
+            return _ReportBody(
+              report: report,
+              marks: _marks,
+              onDoneChanged: _remediation == null ? null : _toggleDone,
+            );
           },
         ),
       ),
@@ -161,9 +194,15 @@ void _writeFindings(StringBuffer buffer, List<HealthFinding> findings) {
 }
 
 class _ReportBody extends StatelessWidget {
-  const _ReportBody({required this.report});
+  const _ReportBody({
+    required this.report,
+    required this.marks,
+    this.onDoneChanged,
+  });
 
   final NetworkHealthReport report;
+  final Map<String, DateTime> marks;
+  final Future<void> Function(HealthFinding, bool)? onDoneChanged;
 
   @override
   Widget build(BuildContext context) {
@@ -184,6 +223,9 @@ class _ReportBody extends StatelessWidget {
                   icon: Icons.dangerous_outlined,
                   color: Theme.of(context).colorScheme.critical,
                   findings: report.critical,
+                  scanStartTime: report.scanStartTime,
+                  marks: marks,
+                  onDoneChanged: onDoneChanged,
                 ),
                 const SizedBox(height: 16),
                 _FindingSection(
@@ -191,6 +233,9 @@ class _ReportBody extends StatelessWidget {
                   icon: Icons.warning_amber_rounded,
                   color: Theme.of(context).colorScheme.warning,
                   findings: report.warnings,
+                  scanStartTime: report.scanStartTime,
+                  marks: marks,
+                  onDoneChanged: onDoneChanged,
                 ),
                 const SizedBox(height: 16),
                 _FindingSection(
@@ -198,6 +243,9 @@ class _ReportBody extends StatelessWidget {
                   icon: Icons.info_outline,
                   color: Theme.of(context).colorScheme.info,
                   findings: report.infos,
+                  scanStartTime: report.scanStartTime,
+                  marks: marks,
+                  onDoneChanged: onDoneChanged,
                 ),
                 const SizedBox(height: 16),
                 _DeviceSummaryCard(report: report),
@@ -325,12 +373,18 @@ class _FindingSection extends StatelessWidget {
     required this.icon,
     required this.color,
     required this.findings,
+    required this.scanStartTime,
+    required this.marks,
+    this.onDoneChanged,
   });
 
   final String title;
   final IconData icon;
   final Color color;
   final List<HealthFinding> findings;
+  final DateTime? scanStartTime;
+  final Map<String, DateTime> marks;
+  final Future<void> Function(HealthFinding, bool)? onDoneChanged;
 
   @override
   Widget build(BuildContext context) {
@@ -369,19 +423,96 @@ class _FindingSection extends StatelessWidget {
           for (final entry in findings) ...[
             const SizedBox(height: 12),
             Divider(color: colors.outlineVariant, height: 1),
-            const SizedBox(height: 12),
-            Text(entry.finding.title, style: textTheme.titleSmall),
-            const SizedBox(height: 2),
-            Text(
-              '${entry.deviceLabel} · ${entry.address}',
-              style: textTheme.bodySmall?.copyWith(
-                color: colors.onSurfaceVariant,
+            _FindingEntry(
+              entry: entry,
+              done: FindingRemediationRepository.isDone(
+                marks[FindingRemediationRepository.keyFor(entry.finding)],
+                scanStartTime,
               ),
+              onDoneChanged: onDoneChanged == null
+                  ? null
+                  : (done) => onDoneChanged!(entry, done),
             ),
-            const SizedBox(height: 4),
-            Text(entry.finding.description, style: textTheme.bodySmall),
           ],
         ],
+      ),
+    );
+  }
+}
+
+/// One finding row that unfolds into its remediation steps.
+class _FindingEntry extends StatelessWidget {
+  const _FindingEntry({
+    required this.entry,
+    required this.done,
+    this.onDoneChanged,
+  });
+
+  final HealthFinding entry;
+  final bool done;
+  final ValueChanged<bool>? onDoneChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+    final textTheme = Theme.of(context).textTheme;
+    final severity = entry.finding.severity;
+    final color = switch (severity) {
+      NetworkFindingSeverity.critical => colors.critical,
+      NetworkFindingSeverity.warning => colors.warning,
+      NetworkFindingSeverity.info => colors.info,
+    };
+    final icon = switch (severity) {
+      NetworkFindingSeverity.critical => Icons.error_outline,
+      NetworkFindingSeverity.warning => Icons.warning_amber_rounded,
+      NetworkFindingSeverity.info => Icons.info_outline,
+    };
+    // The section card paints its own background, so the tile needs a
+// transparent Material of its own for ink and expansion animations.
+    return Material(
+      type: MaterialType.transparency,
+      child: Theme(
+        data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
+        child: ExpansionTile(
+          tilePadding: EdgeInsets.zero,
+          childrenPadding: const EdgeInsets.only(bottom: 8),
+          leading: done
+              ? Tooltip(
+                  message: context.l10n.findingDoneTooltip,
+                  child:
+                      Icon(Icons.check_circle, color: colors.success, size: 22),
+                )
+              : Icon(icon, color: color, size: 22),
+          title: Text(entry.finding.title, style: textTheme.titleSmall),
+          subtitle: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                '${entry.deviceLabel} · ${entry.address}',
+                style: textTheme.bodySmall?.copyWith(
+                  color: colors.onSurfaceVariant,
+                ),
+              ),
+              const SizedBox(height: 4),
+              Text(entry.finding.description, style: textTheme.bodySmall),
+            ],
+          ),
+          children: [
+            Align(
+              alignment: Alignment.centerLeft,
+              child: FindingRemediationSteps(steps: entry.finding.remediation),
+            ),
+            const SizedBox(height: 8),
+            Align(
+              alignment: Alignment.centerLeft,
+              child: FindingRemediationActions(
+                done: done,
+                onDoneChanged: onDoneChanged,
+                gatewayIp: entry.gatewayIp,
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }

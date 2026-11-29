@@ -11,7 +11,9 @@ import 'package:vernet/pages/device_detail_page/device_detail_page.dart';
 import 'package:vernet/pages/network_troubleshoot/port_scan_page.dart';
 import 'package:vernet/providers/dark_theme_provider.dart';
 import 'package:vernet/repository/drift/known_device_repository.dart';
+import 'package:vernet/repository/finding_remediation_repository.dart';
 import 'package:vernet/services/device_trust_service.dart';
+import 'package:vernet/ui/network_finding_tile.dart';
 import 'package:vernet/values/keys.dart';
 
 class _InMemoryDatabaseService implements DatabaseService<AppDatabase> {
@@ -217,6 +219,64 @@ void main() {
 
       expect(
           find.byKey(WidgetKey.deviceDetailSecurityFindings.key), findsNothing);
+    });
+  });
+
+  group('remediation', () {
+    const deviceWithPorts = DeviceData(
+      id: 1,
+      scanId: 1,
+      internetAddress: '192.168.1.42',
+      currentDeviceIp: '192.168.1.10',
+      gatewayIp: '192.168.1.1',
+      macAddress: 'AA:BB:CC:DD:EE:FF',
+      openPorts: '23,445',
+    );
+
+    setUp(() async {
+      SharedPreferences.setMockInitialValues({});
+      await getIt.reset();
+      getIt.registerSingleton<FindingRemediationRepository>(
+        FindingRemediationRepository(),
+      );
+    });
+
+    tearDown(() async {
+      await getIt.reset();
+    });
+
+    testWidgets('marks a finding done and remembers it', (tester) async {
+      tester.view.physicalSize = const Size(800, 2600);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(() {
+        tester.view.resetPhysicalSize();
+        tester.view.resetDevicePixelRatio();
+      });
+
+      await tester.pumpWidget(createWidgetUnderTest(deviceWithPorts));
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.text('Telnet is enabled'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('How to fix'), findsOneWidget);
+      await tester.tap(find.text('Mark as done'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Mark as not done'), findsOneWidget);
+      expect(
+        find.descendant(
+          of: find.byType(NetworkFindingTile),
+          matching: find.byIcon(Icons.check_circle),
+        ),
+        findsOneWidget,
+      );
+      expect(
+        (await FindingRemediationRepository().load()).keys,
+        contains('192.168.1.42|telnet|23'),
+      );
+
+      await disposeTree(tester);
     });
   });
 

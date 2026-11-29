@@ -3002,6 +3002,87 @@
       }
     }
   },
+  "findingHowToFix": "How to fix",
+  "@findingHowToFix": {
+    "description": "Heading above the numbered steps that resolve a finding."
+  },
+  "findingMarkDone": "Mark as done",
+  "@findingMarkDone": {
+    "description": "Action that marks a finding's recommendation as handled."
+  },
+  "findingMarkOpen": "Mark as not done",
+  "@findingMarkOpen": {
+    "description": "Action that reopens a recommendation the user marked done."
+  },
+  "findingOpenRouter": "Open router admin",
+  "@findingOpenRouter": {
+    "description": "Action that opens the gateway's admin page in a browser."
+  },
+  "findingDoneTooltip": "Marked done. A later scan that still finds this issue reopens it.",
+  "@findingDoneTooltip": {
+    "description": "Explains how long a done mark lasts."
+  },
+  "securityRemediationTelnet": "1. Disable Telnet in the device's admin panel, usually under Administration or Services.\n2. Use SSH for remote access instead.\n3. If neither is possible, restrict Telnet to trusted devices.",
+  "@securityRemediationTelnet": {
+    "description": "Steps that fix an open Telnet port."
+  },
+  "securityRemediationFtp": "1. Switch the device's file service to SFTP or FTPS.\n2. If plain FTP must stay, limit it to trusted devices.\n3. Change any password that was sent over FTP.",
+  "@securityRemediationFtp": {
+    "description": "Steps that fix an open FTP port."
+  },
+  "securityRemediationSmb": "1. Turn off file sharing on devices that do not need it.\n2. On Windows, disable SMBv1 under Control Panel → Programs → Windows Features.\n3. Keep SMB reachable only from devices you trust.",
+  "@securityRemediationSmb": {
+    "description": "Steps that fix an exposed SMB port."
+  },
+  "securityRemediationNetbios": "1. Disable NetBIOS over TCP/IP in the IPv4 advanced settings of the adapter.\n2. If Windows file sharing needs it, keep sharing limited to trusted devices.",
+  "@securityRemediationNetbios": {
+    "description": "Steps that fix an exposed NetBIOS port."
+  },
+  "securityRemediationTftp": "1. Disable the TFTP server unless a device on your network needs it to boot or update.\n2. If it is required, allow only the device that uses it.",
+  "@securityRemediationTftp": {
+    "description": "Steps that fix an open TFTP port."
+  },
+  "securityRemediationRdp": "1. Turn off Remote Desktop where it is not used.\n2. If you need it, allow only trusted hosts and use a strong account password.\n3. For access from outside, connect through a VPN instead of opening RDP.",
+  "@securityRemediationRdp": {
+    "description": "Steps that fix an exposed Remote Desktop port."
+  },
+  "securityRemediationVnc": "1. Set a strong password on the VNC server, or turn it off when idle.\n2. Restrict connections to a trusted host or subnet.\n3. Use a VPN tunnel instead of exposing VNC directly.",
+  "@securityRemediationVnc": {
+    "description": "Steps that fix an open VNC port."
+  },
+  "securityRemediationDatabase": "1. Bind {service} to localhost so only apps on the device can connect.\n2. If remote access is needed, allow only one host through the firewall.\n3. Make sure the database user has a strong password.",
+  "@securityRemediationDatabase": {
+    "description": "Steps that fix a database port reachable from the network.",
+    "placeholders": {
+      "service": {
+        "type": "String"
+      }
+    }
+  },
+  "securityRemediationSnmp": "1. Use SNMPv3, which supports authentication and encryption.\n2. If the device only offers v1 or v2c, disable SNMP or change the community string.\n3. Allow SNMP only from your management host.",
+  "@securityRemediationSnmp": {
+    "description": "Steps that fix an exposed SNMP port."
+  },
+  "securityRemediationWeb": "1. Enable HTTPS in the device's settings if the interface supports it.\n2. Keep HTTP only if another tool on the network needs it.\n3. Avoid entering passwords on the HTTP page.",
+  "@securityRemediationWeb": {
+    "description": "Steps for a web interface without encryption."
+  },
+  "securityRemediationOutdatedSsh": "1. Update the SSH server to OpenSSH 8.0 or newer.\n2. If it ships with firmware, check the vendor's update page.\n3. Until you update, use keys rather than passwords.",
+  "@securityRemediationOutdatedSsh": {
+    "description": "Steps for an outdated OpenSSH server."
+  },
+  "securityRemediationAlternate": "1. Confirm that {service} on port {port} is intended.\n2. If it is not, close the port or stop the service on the device.\n3. If it is, make sure it requires a login and stays updated.",
+  "@securityRemediationAlternate": {
+    "description": "Steps for a possible service on an alternate port.",
+    "placeholders": {
+      "service": {
+        "type": "String"
+      },
+      "port": {
+        "type": "String"
+      }
+    }
+  },
   "deviceRiskLevelLow": "Low",
   "@deviceRiskLevelLow": {
     "description": "Risk tier chip for a device with no risk factors."

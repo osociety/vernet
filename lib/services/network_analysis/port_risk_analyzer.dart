@@ -163,6 +163,9 @@ class PortRiskAnalyzer {
             service: alternate,
             title: l10n.securityFindingAlternateTitle(alternate),
             description: l10n.securityFindingAlternateBody('$port', alternate),
+            remediation: _remediation(
+              l10n.securityRemediationAlternate(alternate, '$port'),
+            ),
             deviceAddress: deviceAddress,
           ),
         );
@@ -188,6 +191,7 @@ class PortRiskAnalyzer {
               version.label,
               _formatVersion(recommendedOpenSshVersion),
             ),
+            remediation: _remediation(l10n.securityRemediationOutdatedSsh),
             deviceAddress: deviceAddress,
           ),
         );
@@ -213,42 +217,52 @@ class PortRiskAnalyzer {
       NetworkFindingCode.telnet => (
           l10n.securityFindingTelnetTitle,
           l10n.securityFindingTelnetBody,
+          l10n.securityRemediationTelnet,
         ),
       NetworkFindingCode.ftp => (
           l10n.securityFindingFtpTitle,
           l10n.securityFindingFtpBody,
+          l10n.securityRemediationFtp,
         ),
       NetworkFindingCode.smb => (
           l10n.securityFindingSmbTitle,
           l10n.securityFindingSmbBody,
+          l10n.securityRemediationSmb,
         ),
       NetworkFindingCode.netbios => (
           l10n.securityFindingNetbiosTitle,
           l10n.securityFindingNetbiosBody,
+          l10n.securityRemediationNetbios,
         ),
       NetworkFindingCode.tftp => (
           l10n.securityFindingTftpTitle,
           l10n.securityFindingTftpBody,
+          l10n.securityRemediationTftp,
         ),
       NetworkFindingCode.rdp => (
           l10n.securityFindingRdpTitle,
           l10n.securityFindingRdpBody,
+          l10n.securityRemediationRdp,
         ),
       NetworkFindingCode.vnc => (
           l10n.securityFindingVncTitle,
           l10n.securityFindingVncBody,
+          l10n.securityRemediationVnc,
         ),
       NetworkFindingCode.database => (
           l10n.securityFindingDatabaseTitle(rule.service),
           l10n.securityFindingDatabaseBody,
+          l10n.securityRemediationDatabase(rule.service),
         ),
       NetworkFindingCode.snmp => (
           l10n.securityFindingSnmpTitle,
           l10n.securityFindingSnmpBody,
+          l10n.securityRemediationSnmp,
         ),
       NetworkFindingCode.unencryptedWeb => (
           l10n.securityFindingWebTitle,
           l10n.securityFindingWebBody,
+          l10n.securityRemediationWeb,
         ),
       NetworkFindingCode.outdatedSsh ||
       NetworkFindingCode.alternateService =>
@@ -261,9 +275,17 @@ class PortRiskAnalyzer {
       service: rule.service,
       title: text.$1,
       description: text.$2,
+      remediation: _remediation(text.$3),
       deviceAddress: deviceAddress,
     );
   }
+
+  /// One ARB message carries the numbered steps, one per line, so a
+  /// translation stays a single unit instead of a set of step keys.
+  static List<String> _remediation(String text) => [
+        for (final step in text.split('\n'))
+          if (step.trim().isNotEmpty) step.trim(),
+      ];
 
   static String _formatVersion((int, int) version) =>
       'OpenSSH ${version.$1}.${version.$2}';
