@@ -1,0 +1,8 @@
+Kamerat tunnistetaan ja saavat oman välilehden.
+Laitteet arvioidaan riskin mukaan ja riskialttiit avoimet portit listataan.
+Jokainen skannaus saa verkon terveysraportin ja arvosanan.
+Löydökset laskevat verkon pisteytystä ja sisältävät korjausohjeet.
+Laiteluettelo näyttää avoimet portit ja suodattimet Kaikki, Laitteet ja Kamerat.
+Asetukset on ryhmitelty ja voi nollata yhdellä napautuksella.
+Numerot käyttävät kielesi erottimia.
+iOS-tilarivi on palannut, eivätkä skannaukset enää juutu mDNS:ään.

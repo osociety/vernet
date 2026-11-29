@@ -1,0 +1,8 @@
+Kameror identifieras och får en egen flik och sida.
+Enheter bedöms efter risk och riskfyllda öppna portar listas.
+Varje skanning får en nätverkshälsorapport och ett betyg.
+Fynd sänker nätverkspoängen och innehåller åtgärdssteg.
+Enhetslistan visar öppna portar och filtren Alla, Enheter och Kameror.
+Inställningarna är grupperade och kan återställas med ett tryck.
+Siffror följer språkets avgränsare.
+iOS-statusfältet är tillbaka och skanningar fastnar inte längre på mDNS.

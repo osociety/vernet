@@ -1,0 +1,8 @@
+Kamery są wykrywane i mają własną kartę i stronę.
+Urządzenia są oceniane pod kątem ryzyka, ryzykowne porty są wymieniane.
+Każde skanowanie otrzymuje raport stanu sieci i ocenę.
+Znaleziska obniżają ocenę sieci i dają kroki naprawy.
+Lista urządzeń pokazuje otwarte porty i filtry Wszystkie, Urządzenia, Kamery.
+Ustawienia są pogrupowane i można je zresetować jednym dotknięciem.
+Liczby używają separatorów Twojego języka.
+Pasek stanu iOS wrócił, a skanowania nie zawieszają się już na mDNS.

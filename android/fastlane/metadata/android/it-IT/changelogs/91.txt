@@ -1,0 +1,8 @@
+Le telecamere vengono rilevate e hanno una pagina dedicata.
+I dispositivi sono classificati per rischio, con le porte aperte.
+Ogni scansione riceve un rapporto e un voto.
+I rilevamenti abbassano il punteggio e danno i passaggi per risolverli.
+L'elenco mostra le porte aperte e i filtri per tipo.
+Le impostazioni sono raggruppate e si azzerano con un tocco.
+I numeri seguono i separatori della tua lingua.
+La barra di stato iOS è tornata, le scansioni non si bloccano su mDNS.

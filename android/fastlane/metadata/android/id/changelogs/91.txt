@@ -1,0 +1,8 @@
+Kamera terdeteksi dan punya tab serta halaman sendiri.
+Perangkat dinilai menurut risiko, port terbuka berisiko dicantumkan.
+Setiap pemindaian mendapat laporan kesehatan jaringan dan nilai.
+Temuan menurunkan skor jaringan, dengan langkah perbaikan.
+Daftar perangkat menampilkan port terbuka dan filter jenis.
+Pengaturan dikelompokkan dan bisa diatur ulang dengan satu ketukan.
+Angka mengikuti pemisah bahasa Anda.
+Bilah status iOS kembali dan pemindaian tak lagi macet di mDNS.

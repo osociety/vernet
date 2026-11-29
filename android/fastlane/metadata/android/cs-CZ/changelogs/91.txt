@@ -1,0 +1,8 @@
+Kamery jsou rozpoznány a mají vlastní kartu i stránku.
+Zařízení se hodnotí podle rizika a rizikové otevřené porty se vypisují.
+Každý sken dostane síťový zdravotní přehled s hodnocením.
+Nálezy snižují skóre sítě a obsahují kroky k nápravě.
+Seznam zařízení ukazuje otevřené porty a filtry Vše, Zařízení a Kamery.
+Nastavení je rozděleno do skupin a lze je jedním klepnutím resetovat.
+Čísla používají oddělovače vašeho jazyka.
+Stavový řádek iOS je zpět a skeny už nevisí na mDNS.

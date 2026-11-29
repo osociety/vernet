@@ -1,0 +1,8 @@
+Les caméras sont détectées et ont leur propre onglet.
+Les appareils sont classés par risque et les ports ouverts risqués listés.
+Chaque analyse reçoit un rapport de santé et une note.
+Les constats abaissent le score et incluent des étapes de correction.
+La liste affiche les ports ouverts et des filtres par type.
+Les réglages sont regroupés et se réinitialisent d'un geste.
+Les nombres suivent les séparateurs de votre langue.
+La barre d'état iOS revient et les analyses ne bloquent plus sur mDNS.

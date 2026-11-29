@@ -1,0 +1,8 @@
+Camera's worden gedetecteerd en krijgen een eigen tabblad.
+Apparaten krijgen een risicobeoordeling en riskante poorten worden vermeld.
+Elke scan krijgt een netwerkgezondheidsrapport en cijfer.
+Bevindingen verlagen de netwerkscore en geven oplossingsstappen.
+De apparatenlijst toont open poorten en filters per type.
+Instellingen zijn gegroepeerd en met één tik te resetten.
+Getallen volgen de scheidingstekens van je taal.
+De iOS-statusbalk is terug en scans hangen niet meer op mDNS.

@@ -1,5 +1,7 @@
-Vernet keeps a trusted-device list and flags new devices.
-The network score counts untrusted devices as a security risk.
-Settings are grouped into clear categories.
-Scan timeout, concurrency, ping method and mDNS can be tuned.
-The speed test chart redraws less while you drag across it.
+Cameras are detected and get their own tab and page.
+Devices are rated by risk, and risky open ports are listed.
+Each scan gets a network health report and grade.
+Findings lower the network score and include fix steps.
+The device list shows open-port counts, with All, Devices and Cameras filters.
+Settings are grouped and can be reset in one tap.
+Numbers follow the separators of your language.

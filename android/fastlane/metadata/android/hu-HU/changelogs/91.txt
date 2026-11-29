@@ -1,0 +1,8 @@
+A kameráknak saját fülük és oldaluk van.
+Az eszközöket kockázat szerint értékeli, a kockázatos portokat listázza.
+Minden vizsgálat állapotjelentést és osztályzatot kap.
+A leletek csökkentik a pontszámot, és javítási lépéseket adnak.
+Az eszközlista nyitott portokat és típus szerinti szűrőket mutat.
+A beállítások csoportosítva, egy koppintással visszaállíthatók.
+A számok a nyelved elválasztóit használják.
+Az iOS állapotsáv visszatért, a vizsgálatok nem akadnak el az mDNS-en.

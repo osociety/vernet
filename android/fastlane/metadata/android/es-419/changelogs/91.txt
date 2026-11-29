@@ -1,0 +1,8 @@
+Las cámaras se detectan y tienen su propia pestaña.
+Los dispositivos se clasifican por riesgo y muestran sus puertos abiertos.
+Cada escaneo recibe un informe de estado con nota.
+Los hallazgos bajan la puntuación e incluyen pasos para corregirlos.
+La lista incluye filtros Todos, Dispositivos y Cámaras.
+Los ajustes están agrupados y se restablecen con un toque.
+Los números usan los separadores de tu idioma.
+La barra de estado de iOS vuelve y los escaneos ya no se bloquean con mDNS.
