@@ -180,8 +180,16 @@ action, and the score's vulnerabilities dimension before and after a rescan.
 - Integration suites set `globals.testingActive = true` and
   `NotificationService.skipPermissionRequests = true`; never rely on real
   notification delivery.
-- Mock `network_info_plus`, `permission_handler`, `package_info_plus` and local
-  notifications through `TestUtils.configureAndroidChannelMocks()`.
+- Mock `permission_handler`, `package_info_plus` and local notifications
+  through `TestUtils.configureAndroidChannelMocks()`. Its `network_info_plus`
+  channel mock reaches only Android, iOS and macOS: Linux and Windows register
+  a pure-Dart `NetworkInfoPlatform` that never touches the channel. A suite
+  whose subject reads Wi-Fi state (gateway, IP) must also set
+  `NetworkInfoPlatform.instance` to a stub and restore the original in
+  teardown — `integration_test/home_page/home_page.dart` and
+  `integration_test/camera_detection/camera_detection.dart` do. Without it the
+  desktop legs see no gateway, derive an empty scan subnet and fail an
+  assertion that passes on macOS.
 
 ## Commands
 

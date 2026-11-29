@@ -1,6 +1,7 @@
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
+import 'package:network_info_plus_platform_interface/network_info_plus_platform_interface.dart';
 import 'package:network_tools_flutter/network_tools_flutter.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -40,6 +41,29 @@ class _FakeScannerService implements DeviceScannerService {
 
   @override
   Future<int> getCurrentDevicesCount() async => devices.length;
+}
+
+/// The `dev.fluttercommunity.plus/network_info` mock installed by `setUp` only
+/// reaches Android, iOS and macOS: on Linux and Windows network_info_plus
+/// registers a pure-Dart implementation that never touches the channel. Without
+/// a stubbed platform instance those legs report no gateway, the page derives
+/// an empty subnet and the fake scanner records `''` instead of
+/// `192.168.1`.
+class _StubNetworkInfoPlatform extends NetworkInfoPlatform {
+  @override
+  Future<String?> getWifiIP() async => '192.168.1.10';
+
+  @override
+  Future<String?> getWifiBSSID() async => '00:11:22:33:44:55';
+
+  @override
+  Future<String?> getWifiName() async => 'Mock WiFi';
+
+  @override
+  Future<String?> getWifiGatewayIP() async => '192.168.1.1';
+
+  @override
+  Future<String?> getWifiSubmask() async => '255.255.255.0';
 }
 
 const _camera = DeviceData(
@@ -87,6 +111,10 @@ void main() {
     SharedPreferences.setMockInitialValues({});
     appSettings.resetForTesting();
     TestUtils.configureAndroidChannelMocks();
+
+    final originalNetworkInfo = NetworkInfoPlatform.instance;
+    NetworkInfoPlatform.instance = _StubNetworkInfoPlatform();
+    addTearDown(() => NetworkInfoPlatform.instance = originalNetworkInfo);
 
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
         .setMockMethodCallHandler(
