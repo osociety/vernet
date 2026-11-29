@@ -15,6 +15,7 @@ import 'package:vernet/services/device_trust_service.dart';
 import 'package:vernet/services/network_analysis/port_risk_analyzer.dart';
 import 'package:vernet/services/server_monitor_service.dart';
 import 'package:vernet/utils/app_strings.dart';
+import 'package:vernet/utils/localization.dart';
 
 @injectable
 class NetworkScoreService {
@@ -469,7 +470,7 @@ class NetworkScoreService {
       factors.insert(
           0,
           l10n.scoreReliabilityUptime(
-              avgUptime.toStringAsFixed(1), '$monitorCount'));
+              formatDecimal(l10n.localeName, avgUptime), '$monitorCount'));
 
       return DimensionScore(
         name: name,
@@ -520,64 +521,68 @@ class NetworkScoreService {
       // Download speed scoring (max 30 points)
       if (downloadMbps >= 100) {
         score += 30;
-        factors.add(
-            l10n.scoreSpeedDownloadExcellent(downloadMbps.toStringAsFixed(1)));
+        factors.add(l10n.scoreSpeedDownloadExcellent(
+            formatDecimal(l10n.localeName, downloadMbps)));
       } else if (downloadMbps >= 50) {
         score += 25;
-        factors
-            .add(l10n.scoreSpeedDownloadGood(downloadMbps.toStringAsFixed(1)));
+        factors.add(l10n.scoreSpeedDownloadGood(
+            formatDecimal(l10n.localeName, downloadMbps)));
       } else if (downloadMbps >= 25) {
         score += 18;
-        factors.add(
-            l10n.scoreSpeedDownloadModerate(downloadMbps.toStringAsFixed(1)));
+        factors.add(l10n.scoreSpeedDownloadModerate(
+            formatDecimal(l10n.localeName, downloadMbps)));
         factors.add(l10n.scoreSpeedHdTip);
       } else if (downloadMbps >= 10) {
         score += 10;
-        factors
-            .add(l10n.scoreSpeedDownloadSlow(downloadMbps.toStringAsFixed(1)));
+        factors.add(l10n.scoreSpeedDownloadSlow(
+            formatDecimal(l10n.localeName, downloadMbps)));
         factors.add(l10n.scoreSpeedIspTip);
       } else {
         score += 4;
-        factors.add(
-            l10n.scoreSpeedDownloadVerySlow(downloadMbps.toStringAsFixed(1)));
+        factors.add(l10n.scoreSpeedDownloadVerySlow(
+            formatDecimal(l10n.localeName, downloadMbps)));
         factors.add(l10n.scoreSpeedBackgroundTip);
       }
 
       // Upload speed scoring (max 15 points)
       if (uploadMbps >= 20) {
         score += 15;
-        factors
-            .add(l10n.scoreSpeedUploadExcellent(uploadMbps.toStringAsFixed(1)));
+        factors.add(l10n.scoreSpeedUploadExcellent(
+            formatDecimal(l10n.localeName, uploadMbps)));
       } else if (uploadMbps >= 10) {
         score += 12;
-        factors.add(l10n.scoreSpeedUploadGood(uploadMbps.toStringAsFixed(1)));
+        factors.add(l10n
+            .scoreSpeedUploadGood(formatDecimal(l10n.localeName, uploadMbps)));
       } else if (uploadMbps >= 5) {
         score += 8;
-        factors
-            .add(l10n.scoreSpeedUploadModerate(uploadMbps.toStringAsFixed(1)));
+        factors.add(l10n.scoreSpeedUploadModerate(
+            formatDecimal(l10n.localeName, uploadMbps)));
         factors.add(l10n.scoreSpeedVideoCallTip);
       } else {
         score += 3;
-        factors.add(l10n.scoreSpeedUploadSlow(uploadMbps.toStringAsFixed(1)));
+        factors.add(l10n
+            .scoreSpeedUploadSlow(formatDecimal(l10n.localeName, uploadMbps)));
         factors.add(l10n.scoreSpeedUploadLimitTip);
       }
 
       // Latency scoring (max 15 points)
       if (latencyMs < 20) {
         score += 15;
-        factors
-            .add(l10n.scoreSpeedLatencyExcellent(latencyMs.toStringAsFixed(0)));
+        factors.add(l10n.scoreSpeedLatencyExcellent(
+            formatDecimal(l10n.localeName, latencyMs, fractionDigits: 0)));
       } else if (latencyMs < 50) {
         score += 12;
-        factors.add(l10n.scoreSpeedLatencyGood(latencyMs.toStringAsFixed(0)));
+        factors.add(l10n.scoreSpeedLatencyGood(
+            formatDecimal(l10n.localeName, latencyMs, fractionDigits: 0)));
       } else if (latencyMs < 100) {
         score += 8;
-        factors
-            .add(l10n.scoreSpeedLatencyModerate(latencyMs.toStringAsFixed(0)));
+        factors.add(l10n.scoreSpeedLatencyModerate(
+            formatDecimal(l10n.localeName, latencyMs, fractionDigits: 0)));
         factors.add(l10n.scoreSpeedLatencyTip);
       } else {
         score += 3;
-        factors.add(l10n.scoreSpeedLatencyHigh(latencyMs.toStringAsFixed(0)));
+        factors.add(l10n.scoreSpeedLatencyHigh(
+            formatDecimal(l10n.localeName, latencyMs, fractionDigits: 0)));
         factors.add(l10n.scoreSpeedWiredTip);
       }
 
@@ -591,15 +596,15 @@ class NetworkScoreService {
         } else if (pingSnapshot.packetLossPercent < 1) {
           score += 3;
           factors.add(l10n.scoreSpeedLossMinimal(
-              pingSnapshot.packetLossPercent.toStringAsFixed(1)));
+              formatDecimal(l10n.localeName, pingSnapshot.packetLossPercent)));
         } else if (pingSnapshot.packetLossPercent < 5) {
           score += 1;
           factors.add(l10n.scoreSpeedLossSome(
-              pingSnapshot.packetLossPercent.toStringAsFixed(1)));
+              formatDecimal(l10n.localeName, pingSnapshot.packetLossPercent)));
           factors.add(l10n.scoreSpeedWifiTip);
         } else {
           factors.add(l10n.scoreSpeedLossHigh(
-              pingSnapshot.packetLossPercent.toStringAsFixed(1)));
+              formatDecimal(l10n.localeName, pingSnapshot.packetLossPercent)));
           factors.add(l10n.scoreSpeedCongestionTip);
         }
 
@@ -608,19 +613,20 @@ class NetworkScoreService {
           final jitter = pingSnapshot.jitterMs!;
           if (jitter < 5) {
             score += 5;
-            factors.add(l10n.scoreSpeedJitterStable(jitter.toStringAsFixed(1)));
+            factors.add(l10n.scoreSpeedJitterStable(
+                formatDecimal(l10n.localeName, jitter)));
           } else if (jitter < 15) {
             score += 3;
-            factors.add(
-                l10n.scoreSpeedJitterAcceptable(jitter.toStringAsFixed(1)));
+            factors.add(l10n.scoreSpeedJitterAcceptable(
+                formatDecimal(l10n.localeName, jitter)));
           } else if (jitter < 30) {
             score += 1;
-            factors
-                .add(l10n.scoreSpeedJitterVariable(jitter.toStringAsFixed(1)));
+            factors.add(l10n.scoreSpeedJitterVariable(
+                formatDecimal(l10n.localeName, jitter)));
             factors.add(l10n.scoreSpeedJitterVoiceTip);
           } else {
-            factors
-                .add(l10n.scoreSpeedJitterUnstable(jitter.toStringAsFixed(1)));
+            factors.add(l10n.scoreSpeedJitterUnstable(
+                formatDecimal(l10n.localeName, jitter)));
             factors.add(l10n.scoreSpeedJitterWiredTip);
           }
         }
@@ -632,14 +638,14 @@ class NetworkScoreService {
         } else if (snapshot.packetLossPercent! < 1) {
           score += 3;
           factors.add(l10n.scoreSpeedLossMinimalMlab(
-              snapshot.packetLossPercent!.toStringAsFixed(1)));
+              formatDecimal(l10n.localeName, snapshot.packetLossPercent!)));
         } else if (snapshot.packetLossPercent! < 5) {
           score += 1;
           factors.add(l10n.scoreSpeedLossSomeMlab(
-              snapshot.packetLossPercent!.toStringAsFixed(1)));
+              formatDecimal(l10n.localeName, snapshot.packetLossPercent!)));
         } else {
           factors.add(l10n.scoreSpeedLossHighMlab(
-              snapshot.packetLossPercent!.toStringAsFixed(1)));
+              formatDecimal(l10n.localeName, snapshot.packetLossPercent!)));
         }
       } else {
         // No ping data available - show missing points

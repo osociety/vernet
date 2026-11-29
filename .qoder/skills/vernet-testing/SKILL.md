@@ -115,6 +115,10 @@ setUp(() async {
 - For real scan flows, poll `getCurrentScanId()` and
   `ScanRepository.get(id)` until `onGoing == false`, then continue. Print and
   return early when the environment cannot scan so CI does not hang.
+- A suite that injects a fake scanner (camera detection, home page) never
+  executes `DeviceScannerService._scanDevicePorts`. When a change touches the
+  host-scan enrichment, run the live suite with coverage as well:
+  `flutter test integration_test/wifi_test/wifi_test_runner.dart --coverage -d macos`.
 - An early return skips only the current run. When a production fix makes that
   flow run, everything past the guard executes for the first time, and a
   failure there is usually a latent test bug, not a regression from the fix.
