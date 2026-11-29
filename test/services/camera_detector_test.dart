@@ -101,13 +101,88 @@ void main() {
       expect(detection.signals, [CameraSignal.genericWebPort]);
     });
 
-    test('an ordinary web device is not reported', () {
-      expect(
-        CameraDetector.detectDevice(
-          _device(ports: '80,443', type: 'Web Device'),
-        ),
-        isNull,
+    test('a web-only device with no known type is low confidence', () {
+      final detection = CameraDetector.detectDevice(
+        _device(ports: '80,443', type: 'Web Device'),
       );
+
+      expect(detection, isNotNull);
+      expect(detection!.confidence, CameraConfidence.low);
+      expect(detection.signals, [CameraSignal.genericWebPort]);
+    });
+
+    test('an untitled web-only device is low confidence', () {
+      final detection = CameraDetector.detectDevice(_device(ports: '8080'));
+
+      expect(detection, isNotNull);
+      expect(detection!.confidence, CameraConfidence.low);
+    });
+
+    test('a known device class is not reported on a web port alone', () {
+      for (final type in ['Printer', 'NAS', 'Router', 'Server']) {
+        expect(
+          CameraDetector.detectDevice(_device(ports: '80', type: type)),
+          isNull,
+          reason: '$type must not read as a camera',
+        );
+      }
+    });
+
+    test('a camera service port is medium confidence', () {
+      final detection = CameraDetector.detectDevice(
+        _device(ports: '8000', type: 'Unknown Device'),
+      );
+
+      expect(detection, isNotNull);
+      expect(detection!.confidence, CameraConfidence.medium);
+      expect(detection.signals, [CameraSignal.cameraServicePort]);
+    });
+
+    test('the scan probes every port detection scores', () {
+      expect(
+        CameraDetector.probePorts,
+        containsAll(CameraDetector.rtspPorts),
+      );
+      expect(
+        CameraDetector.probePorts,
+        containsAll(CameraDetector.cameraServicePorts),
+      );
+      expect(CameraDetector.probePorts, containsAll(CameraDetector.webPorts));
+    });
+
+    test('short camera words match as whole tokens', () {
+      expect(
+        CameraDetector.detectDevice(_device(host: 'ipc-01', type: 'Unknown')),
+        isNotNull,
+      );
+      expect(
+        CameraDetector.detectDevice(_device(host: 'xvr-2')),
+        isNotNull,
+      );
+      expect(
+        CameraDetector.detectDevice(_device(host: 'front-doorbell')),
+        isNotNull,
+      );
+    });
+
+    test('cheap-camera names and stream ports are recognised', () {
+      for (final host in ['ESP_AB12CD', 'Tuya-Gateway-01', 'v380-2f']) {
+        expect(
+          CameraDetector.detectDevice(_device(host: host)),
+          isNotNull,
+          reason: '$host should read as a camera',
+        );
+      }
+
+      final rtmp = CameraDetector.detectDevice(_device(ports: '1935'));
+      expect(rtmp, isNotNull);
+      expect(rtmp!.confidence, CameraConfidence.medium);
+      expect(rtmp.signals, [CameraSignal.cameraServicePort]);
+
+      final webOnly = CameraDetector.detectDevice(_device(ports: '8081'));
+      expect(webOnly, isNotNull);
+      expect(webOnly!.confidence, CameraConfidence.low);
+      expect(webOnly.signals, [CameraSignal.genericWebPort]);
     });
 
     test('this device and the gateway are skipped', () {

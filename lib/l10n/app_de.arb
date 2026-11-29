@@ -1043,6 +1043,7 @@
   "commonSave": "Speichern",
   "deviceTypePrinter": "Drucker",
   "deviceTypeNas": "NAS",
+  "deviceTypeCamera": "Kamera",
   "settingsValueRequired": "Bitte einen Wert eingeben",
   "settingsNaturalNumber": "Muss eine natürliche Zahl sein",
   "settingsValueNaturalNumber": "Wert muss eine natürliche Zahl sein",

@@ -205,11 +205,21 @@ evidence behind each guess.
 Responsibilities:
 
 -   a dedicated scan from the Wi-Fi panel on the home dashboard, reusing
-    the host scan so vendor, names and open ports are already resolved
+    the host scan so vendor, names and open ports are already resolved;
+    the background port enrichment probes the camera ports as well
+    (`CameraDetector.probePorts`), otherwise a camera that only answers on
+    RTSP or its firmware port looks like a host with no services
 -   offline heuristics only: curated camera-vendor OUIs and vendor-name
     keywords, RTSP ports (554, 8554, 10554), camera service ports
-    (37777, 34567, 8899), camera-like hostnames and brand tokens, and a
-    web-only IoT device as the weakest signal
+    (1935, 8000, 37777, 34567, 8899), camera web ports (80, 443, 5000,
+    5001, 8080, 8081, 8443), camera-like hostnames and brand, P2P-module
+    and chip tokens (`esp`, `tuya`, `v380`, `yoosee`, `tutk`, `kalay`), and
+    a device that only exposes a web interface and could not be typed as
+    any known class as the weakest signal
+-   the host scan types a device with an RTSP or camera service port as
+    `Camera`, which the device list and detail page translate like the
+    other inferred types; when the network reported no name, the inferred
+    type replaces the scan's `Generic Device` placeholder as the name
 -   confidence from weighted signals — high at 4, medium at 2, low below
     that — so a vendor match alone outranks a generic web port, and a
     device matched only by its web interface never reads as certain

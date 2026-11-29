@@ -4807,6 +4807,10 @@
   "@deviceTypeNas": {
     "description": "Device type the scanner infers from FTP plus SMB ports."
   },
+  "deviceTypeCamera": "Camera",
+  "@deviceTypeCamera": {
+    "description": "Device type the scanner infers from RTSP or camera service ports."
+  },
   "settingsValueRequired": "Please enter a value",
   "@settingsValueRequired": {
     "description": "Form error shown when a settings field is left empty."

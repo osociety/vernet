@@ -74,6 +74,28 @@ void main() {
     expect(find.text(l10n.cameraDetectionResultsOne), findsOneWidget);
   });
 
+  testWidgets('an unnamed host is still listed when a camera port is open',
+      (tester) async {
+    final l10n = l10nEn();
+    const unnamed = DeviceData(
+      id: 2,
+      scanId: 1,
+      internetAddress: '192.168.1.60',
+      currentDeviceIp: '192.168.1.10',
+      gatewayIp: '192.168.1.1',
+      hostMake: 'Generic Device',
+      deviceType: 'Camera',
+      openPorts: '554,80',
+    );
+
+    await tester.pumpWidget(_page(_starter([unnamed])));
+    await tester.pumpAndSettle();
+
+    expect(find.text(l10n.deviceTypeCamera), findsOneWidget);
+    expect(find.text(l10n.cameraConfidenceMedium), findsOneWidget);
+    expect(find.text(l10n.cameraSignalRtsp), findsOneWidget);
+  });
+
   testWidgets('shows progress and live count while the scan runs',
       (tester) async {
     final l10n = l10nEn();

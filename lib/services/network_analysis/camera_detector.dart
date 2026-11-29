@@ -170,26 +170,85 @@ class CameraDetector {
       'Tapo',
       nameKeywords: ['tapo'],
     ),
+    CameraVendorSignature(
+      'Imou',
+      nameKeywords: ['imou'],
+    ),
+    CameraVendorSignature(
+      'Tiandy',
+      nameKeywords: ['tiandy'],
+    ),
+    CameraVendorSignature(
+      'Xiongmai',
+      nameKeywords: ['xiongmai', 'xmeye'],
+    ),
+    CameraVendorSignature(
+      'Eufy',
+      nameKeywords: ['eufy'],
+    ),
   ];
 
   /// Ports that carry a video stream from a camera or recorder.
   static const Set<int> rtspPorts = {554, 8554, 10554};
 
   /// Ports used by camera and recorder firmware outside the RTSP stream.
-  static const Set<int> cameraServicePorts = {37777, 34567, 8899};
+  ///
+  /// 8000 is the Hikvision/Reolink service port and is the most common way a
+  /// camera answers when RTSP is closed; 1935 is RTMP push on streaming
+  /// cameras.
+  static const Set<int> cameraServicePorts = {1935, 8000, 37777, 34567, 8899};
 
   /// Web ports a camera exposes for its own configuration page.
-  static const Set<int> webPorts = {80, 443, 8080, 8443};
+  ///
+  /// 5000/5001 and 8081 are common on camera firmware and NAS-backed
+  /// recorders.
+  static const Set<int> webPorts = {
+    80,
+    443,
+    5000,
+    5001,
+    8080,
+    8081,
+    8443,
+  };
+
+  /// Every port the host scan has to probe for [detect] to see a camera.
+  ///
+  /// The scan's own list is generic, so a camera that only answers on RTSP or
+  /// its firmware port used to look like a host with no services at all.
+  static const List<int> probePorts = [
+    80,
+    443,
+    554,
+    1935,
+    5000,
+    5001,
+    8000,
+    8080,
+    8081,
+    8443,
+    8554,
+    8899,
+    10554,
+    34567,
+    37777,
+  ];
 
   /// Fragments that only appear in camera or recorder names.
   static const List<String> cameraNameKeywords = [
     'camera',
     'ipcam',
+    'ipcamera',
+    'ip-cam',
+    'ip_cam',
+    'netcam',
     'webcam',
+    'mjpg',
     'hikvision',
     'dahua',
     'reolink',
     'ezviz',
+    'imou',
     'amcrest',
     'foscam',
     'uniview',
@@ -200,17 +259,33 @@ class CameraDetector {
     'onvif',
     'rtsp',
     'tapo',
+    'cctv',
+    'surveillance',
+    'netsurveillance',
+    'doorbell',
+    'doorcam',
+    'ptz',
+    // P2P modules and apps cheap cameras ship with.
+    'v380',
+    'yoosee',
+    'tutk',
+    'kalay',
   ];
 
   /// Short brand or device words, matched as whole tokens so that a hostname
   /// such as `carlos` does not read as an Arlo camera.
   static const Set<String> cameraNameTokens = {
     'cam',
+    'ipc',
     'nvr',
     'dvr',
+    'xvr',
     'arlo',
     'ring',
     'nest',
+    // Chip and cloud modules cameras are frequently named after.
+    'esp',
+    'tuya',
   };
 
   static final RegExp _nameSeparators = RegExp('[^a-z0-9]+');
@@ -260,7 +335,7 @@ class CameraDetector {
       if (ports.any(cameraServicePorts.contains))
         CameraSignal.cameraServicePort,
       if (matchesCameraName(device)) CameraSignal.cameraName,
-      if (looksLikeWebOnlyIot(device, ports)) CameraSignal.genericWebPort,
+      if (looksLikeGenericWebDevice(device, ports)) CameraSignal.genericWebPort,
     ];
     if (signals.isEmpty) return null;
 
@@ -313,11 +388,23 @@ class CameraDetector {
     return false;
   }
 
-  /// A web-only device the scan typed as IoT: a possible camera with no
-  /// stronger evidence, which is why it never scores above low confidence.
-  static bool looksLikeWebOnlyIot(DeviceData device, Set<int> ports) {
-    if (!ports.any(webPorts.contains)) return false;
-    return (device.deviceType ?? '').toLowerCase().contains('iot');
+  /// Device types the scan assigns when the ports prove nothing beyond a web
+  /// interface. A camera with a placeholder hostname and one admin page is
+  /// indistinguishable from a smart plug until it answers on another port, so
+  /// it is reported as the weakest suspect rather than dropped.
+  static const Set<String> _genericDeviceTypes = {
+    'unknown device',
+    'iot device',
+    'web device',
+  };
+
+  /// A device that exposes only a web interface and was not typed as a known
+  /// class: a possible camera with no stronger evidence, which is why it never
+  /// scores above low confidence.
+  static bool looksLikeGenericWebDevice(DeviceData device, Set<int> ports) {
+    if (ports.isEmpty || !ports.every(webPorts.contains)) return false;
+    final type = (device.deviceType ?? '').trim().toLowerCase();
+    return type.isEmpty || _genericDeviceTypes.contains(type);
   }
 
   static CameraConfidence _confidenceFor(int score) {
