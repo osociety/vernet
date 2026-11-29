@@ -17,5 +17,11 @@ Søg en enhed for åbne porte og se hvilke tjenester der kan nås – nyttigt fo
 🌐 Hvad ligger bag denne adresse?
 Brug de indbyggede DNS-værktøjer til at slå domænenavne op, løse IP-adresser og følge hvordan adresser kortlægges på internettet.
 
+🎥 Er der kameraer på mit netværk?
+Vernet markerer enheder, der ligner kameraer, og giver dem deres egen fane, så du kan se, hvad der muligvis overvåger dig, før du stoler på dem.
+
+🛡️ Er mit netværk sikkert?
+Hver enhed får en risikovurdering som lav, mellem eller høj, og risikable åbne porte vises som fund. Hvert scan giver en netværkssundhedsrapport med karakter, fund tæller med i din score, og hvert fund indeholder nummererede løsningstrin.
+
 ✅ Gratis og open source
 Vernet er gratis og open source på GitHub: https://github.com/osociety/vernet

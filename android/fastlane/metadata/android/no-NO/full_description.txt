@@ -17,6 +17,12 @@ Søk etter åpne porter på en enhet og se hvilke tjenester som kan nås — nyt
 🌐 Hva ligger bak denne adressen?
 Bruk de innebygde DNS-verktøyene til å slå opp domenenavn, løse IP-adresser og følge hvordan adresser er kartlagt på internett.
 
+🎥 Er det kameraer på nettverket mitt?
+Vernet merker enheter som ligner kameraer, og gir dem sin egen fane, slik at du kan se hva som muligens overvåker deg før du stoler på dem.
+
+🛡️ Er nettverket mitt sikkert?
+Hver enhet får en risikovurdering som lav, middels eller høy, og risikable åpne porter listes som funn. Hver skanning gir en nettverkshelserapport med karakter, funn teller i poengsummen, og hvert funn inneholder nummererte utbedringstrinn.
+
 ✅ Gratis og åpen kildekode
 Vernet er gratis og åpen kildekode på GitHub: https://github.com/osociety/vernet
 Denne versjonen kan inneholde annonser. For en annonsefri opplevelse får du Vernet på F-Droid.

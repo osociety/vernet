@@ -17,5 +17,11 @@ Escanea un dispositivo buscando puertos abiertos para ver qué servicios son acc
 🌐 ¿Qué hay detrás de esta dirección?
 Usa las herramientas DNS integradas para buscar nombres de dominio, resolver IPs y seguir cómo se mapean las direcciones en internet.
 
+🎥 ¿Hay cámaras en mi red?
+Vernet marca los dispositivos que parecen cámaras y les da su propia pestaña, para que revises lo que podría estar mirándote antes de confiar en ellos.
+
+🛡️ ¿Qué tan segura es mi red?
+Cada dispositivo recibe una calificación de riesgo baja, media o alta, y los puertos abiertos de riesgo se listan como hallazgos. Cada escaneo genera un informe de estado de la red con nota, los hallazgos cuentan para tu puntuación y cada uno incluye pasos de corrección numerados.
+
 ✅ Gratis y de código abierto
 Vernet es gratuito y de código abierto en GitHub: https://github.com/osociety/vernet

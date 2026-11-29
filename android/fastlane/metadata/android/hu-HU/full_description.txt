@@ -17,6 +17,12 @@ Eszköz szkennelésével nyitott portokat keres, és látja, mely szolgáltatás
 🌐 Mi áll e cím mögött?
 A beépített DNS-eszközökkel domain neveket kereshet, IP-címeket oldhat meg, és követheti, hogyan vannak a címek az interneten leképezve.
 
+🎥 Vannak kamerák a hálózatomon?
+A Vernet megjelöli a kameráknak tűnő eszközöket, és saját fület ad nekik, hogy átnézhesd, mi figyelhet meg, mielőtt megbízol bennük.
+
+🛡️ Biztonságos a hálózatom?
+Minden eszköz alacsony, közepes vagy magas kockázati besorolást kap, a kockázatos nyitott portok pedig leletként jelennek meg. Minden vizsgálat hálózati állapotjelentést és osztályzatot ad, a leletek beleszámítanak a pontszámba, és mindegyik számozott javítási lépéseket tartalmaz.
+
 ✅ Ingyenes és nyílt forráskódú
 A Vernet ingyenes és nyílt forráskódú a GitHubon: https://github.com/osociety/vernet
 Ez a build tartalmazhat hirdetéseket. Hirdetésmentes élményért szerezze be a Vernettet az F-Droidról.

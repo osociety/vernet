@@ -17,6 +17,12 @@ Analysez un appareil à la recherche de ports ouverts pour voir quels services s
 🌐 Que se cache derrière cette adresse ?
 Utilisez les outils DNS intégrés pour rechercher des noms de domaine, résoudre des adresses IP et suivre la façon dont les adresses sont mappées sur internet.
 
+🎥 Y a-t-il des caméras sur mon réseau ?
+Vernet signale les appareils qui ressemblent à des caméras et leur donne un onglet dédié, pour que vous puissiez vérifier ce qui pourrait vous observer avant de leur faire confiance.
+
+🛡️ Mon réseau est-il sécurisé ?
+Chaque appareil reçoit une évaluation de risque faible, moyenne ou élevée, et les ports ouverts risqués sont listés comme constats. Chaque analyse produit un rapport de santé du réseau avec une note, les constats comptent dans votre score et chacun inclut des étapes de correction numérotées.
+
 ✅ Gratuit et open source
 Vernet est gratuit et open source sur GitHub : https://github.com/osociety/vernet
 Cette version peut contenir des annonces. Pour une expérience sans annonces, obtenez Vernet sur F-Droid.

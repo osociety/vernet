@@ -17,5 +17,11 @@ Scan een apparaat op open poorten om te zien welke diensten bereikbaar zijn — 
 🌐 Wat zit er achter dit adres?
 Gebruik de ingebouwde DNS-tools om domeinnamen op te zoeken, IP's op te lossen en te volgen hoe adressen op internet worden vertaald.
 
+🎥 Staan er camera's in mijn netwerk?
+Vernet markeert apparaten die op camera's lijken en geeft ze een eigen tabblad, zodat je kunt nakijken wat je mogelijk observeert voordat je ze vertrouwt.
+
+🛡️ Is mijn netwerk veilig?
+Elk apparaat krijgt een risicobeoordeling laag, gemiddeld of hoog, en riskante open poorten worden als bevindingen vermeld. Elke scan levert een netwerkgezondheidsrapport met cijfer op, bevindingen tellen mee voor je score en elke bevinding bevat genummerde oplossingsstappen.
+
 ✅ Gratis & open source
 Vernet is gratis en open source op GitHub: https://github.com/osociety/vernet
