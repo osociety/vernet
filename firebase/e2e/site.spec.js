@@ -118,6 +118,15 @@ async function sameOriginReferences(page) {
   return resolved;
 }
 
+// Every navigation asks GitHub for the release list and the repo totals, and
+// the unauthenticated budget is sixty calls an hour for the machine's whole IP.
+// One run of this suite asks for more than that, which empties the live site's
+// release history until the window resets, so the default is no network. Tests
+// that read real data unroute this and answer the calls themselves.
+test.beforeEach(async ({ page }) => {
+  await page.route('**api.github.com/**', (route) => route.abort());
+});
+
 test('SITE_URL points at a Firebase-hosted site', async () => {
   // CI's job sets this from the preview channel it is about to promote, which is
   // what makes a red suite block the deployment. Locally it points at a loopback
@@ -338,6 +347,8 @@ test('release history lists the newest stable builds with their artifacts', asyn
     return;
   }
 
+  // The probe answered, so this test spends its calls on the real list.
+  await page.unroute('**api.github.com/**');
   await page.goto('/');
   const rows = page.locator('.release-row');
   await expect(rows, 'release history did not render').toHaveCount(10, { timeout: 30_000 });
@@ -1305,10 +1316,62 @@ test('the page still offers downloads when the GitHub API is unreachable', async
   expect(hrefs.length, 'no platform download links rendered').toBeGreaterThan(4);
   expect(hrefs, `every key must keep its ${latest} fallback`).toEqual(hrefs.map(() => latest));
   await expect(page.locator('#release-list .release-row'), 'a phantom release row').toHaveCount(0);
+  // An empty run of nothing reads as a broken section, so the failure has to say
+  // what happened and where the list still is.
+  await expect(
+    page.locator('#release-list .release-empty'),
+    'the empty release list gave no explanation',
+  ).toContainText('Every build is on GitHub');
   await expect(page.locator('.release-note a')).toHaveAttribute('href', latest.replace('/latest', ''));
   await expect(page.locator('.hero .cta-row a').first()).toBeVisible();
 
   expect(errors, 'the failed lookups raised uncaught errors:\n' + errors.join('\n')).toEqual([]);
+});
+
+test('release history survives a reload after the GitHub API goes quiet', async ({ page }) => {
+  const tag = 'v9.9.9+999';
+  const release = {
+    tag_name: tag,
+    prerelease: false,
+    draft: false,
+    published_at: '2026-11-01T00:00:00Z',
+    html_url: `https://github.com/osociety/vernet/releases/tag/${tag}`,
+    assets: [
+      {
+        name: `Vernet-${tag}-linux-x64.zip`,
+        download_count: 7,
+        size: 1048576,
+        browser_download_url:
+          `https://github.com/osociety/vernet/releases/download/${tag}/Vernet-${tag}-linux-x64.zip`,
+      },
+    ],
+  };
+  await page.route('**api.github.com/**', (route) =>
+    route.fulfill({
+      contentType: 'application/json',
+      body: JSON.stringify(
+        route.request().url().includes('/releases')
+          ? [release]
+          : { stargazers_count: 1234, forks_count: 56 },
+      ),
+    }),
+  );
+  await page.goto('/');
+  await expect(page.locator('#release-list .release-row')).toHaveCount(1);
+
+  // The quota is spent now. The reload gets no live answer, so the copy this
+  // browser kept stands in and the rows stay whole.
+  await page.unroute('**api.github.com/**');
+  await page.route('**api.github.com/**', (route) => route.abort());
+  await page.reload();
+  const rows = page.locator('#release-list .release-row');
+  await expect(rows, 'a reload without the API lost the release list').toHaveCount(1);
+  await expect(rows.locator('.release-version')).toHaveText(tag);
+  await expect(rows.locator('.release-page')).toHaveAttribute('href', release.html_url);
+  await expect(
+    page.locator('#release-list .release-empty'),
+    'a replayed list also claimed it could not load',
+  ).toHaveCount(0);
 });
 
 test('the stats band is wired for exactly the three numbers it publishes', async ({
