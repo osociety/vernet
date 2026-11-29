@@ -389,6 +389,25 @@ bar of its own.
     list keeps one column. Cupertino clamps `leading` to a square, so a wide
     leading such as a port number passes `leadingSize`.
 
+## Localization
+
+All user-facing text ships from `lib/l10n/app_<locale>.arb` through gen-l10n.
+Widgets read it with `context.l10n`; services, blocs and notifications, which
+have no `BuildContext`, read the same bundles through `appStrings()` in
+`lib/utils/app_strings.dart`. Both live in `lib/utils/localization.dart`.
+
+Numbers a user reads go through `formatDecimal` and `formatDecimalRange` in
+that file, not `toStringAsFixed`. They change only the decimal mark for the
+active locale, keep the call site's digit count, units and spacing, and
+deliberately skip digit grouping so English output stays byte-identical.
+
+Machine-facing values — IP addresses, CIDR notation, MAC addresses, database
+columns, JSON payloads and logs — never reach a number formatter, or a German
+device would render `192.168.1.5` as `192,168,1,5`.
+`test/utils/localization_test.dart` pins the separators, and the German render
+cases on the home dashboard and the subnet calculator prove addresses survive
+a localized screen.
+
 ------------------------------------------------------------------------
 
 # State Management
@@ -591,6 +610,9 @@ Networking functionality → services/
 Data structures → models/
 
 Helper utilities → utils/
+
+User-visible numbers → `formatDecimal` in `lib/utils/localization.dart`;
+IP addresses, CIDRs, MAC addresses, JSON and logs stay unformatted.
 
 Avoid placing network logic inside UI code.
 
