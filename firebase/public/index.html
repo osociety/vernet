@@ -4,12 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Vernet - Know your network</title>
-<meta name="description" content="Score network health and device risk, flag devices that may be cameras, discover devices, review scan history, monitor servers, calculate IPv4 and IPv6 subnets, and run speed, port, ping and DNS checks with Vernet.">
+<meta name="description" content="Find hidden cameras and rate device risk, score network health, discover devices, review scan history, monitor servers, calculate IPv4 and IPv6 subnets, and run speed, port, ping and DNS checks with Vernet.">
 <link rel="canonical" href="https://vernet-app.web.app/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Vernet">
 <meta property="og:title" content="Vernet - Know your network">
-<meta property="og:description" content="Score network health and device risk, flag devices that may be cameras, discover devices, review scan history, monitor servers, calculate IPv4 and IPv6 subnets, and run speed, port, ping and DNS checks with Vernet.">
+<meta property="og:description" content="Find hidden cameras and rate device risk, score network health, discover devices, review scan history, monitor servers, calculate IPv4 and IPv6 subnets, and run speed, port, ping and DNS checks with Vernet.">
 <meta property="og:url" content="https://vernet-app.web.app/">
 <meta property="og:image" content="https://vernet-app.web.app/images/og-preview.png">
 <meta property="og:image:secure_url" content="https://vernet-app.web.app/images/og-preview.png">
@@ -19,7 +19,7 @@
 <meta property="og:image:alt" content="Vernet helps you discover devices, test network speed, and stay in control.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Vernet - Know your network">
-<meta name="twitter:description" content="Score network health and device risk, flag devices that may be cameras, discover devices, review scan history, monitor servers, calculate IPv4 and IPv6 subnets, and run speed, port, ping and DNS checks with Vernet.">
+<meta name="twitter:description" content="Find hidden cameras and rate device risk, score network health, discover devices, review scan history, monitor servers, calculate IPv4 and IPv6 subnets, and run speed, port, ping and DNS checks with Vernet.">
 <meta name="twitter:image" content="https://vernet-app.web.app/images/og-preview.png">
 <meta name="twitter:image:alt" content="Vernet helps you discover devices, test network speed, and stay in control.">
 <link rel="ard" href="/.well-known/ard.json">
@@ -286,6 +286,40 @@
   .oss p.oss-links { margin: 22px auto 0; font-size: 0.85rem; }
   .oss-links a { color: var(--purple-accent-2); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
   .oss-links a:hover { color: var(--purple-accent); }
+
+  /* Camera detection spotlight: the feature the page leads with, so it gets a
+     card of its own between the hero and the generic feature list. */
+  .spotlight {
+    display: grid; grid-template-columns: minmax(0, 1fr) 200px; gap: 32px;
+    align-items: center;
+    border-radius: 24px; padding: 48px;
+    background: linear-gradient(135deg, rgba(160,107,255,0.16), rgba(85,23,140,0.28));
+    border: 1px solid rgba(160,107,255,0.35);
+  }
+  .spotlight .eyebrow { margin-bottom: 14px; }
+  .spotlight h2 {
+    font-size: clamp(1.6rem, 3.2vw, 2.2rem); margin: 0 0 14px;
+    letter-spacing: -0.02em;
+  }
+  .spotlight p { color: var(--ink-dim); line-height: 1.65; margin: 0; max-width: 620px; }
+  .spotlight .checklist { margin-top: 18px; }
+  .spotlight .cta-row { justify-content: flex-start; margin: 24px 0 0; }
+  .spotlight-badge {
+    display: flex; align-items: center; justify-content: center;
+    width: 200px; height: 200px; border-radius: 50%;
+    color: var(--purple-accent-2);
+    background: radial-gradient(circle at 35% 30%, rgba(160,107,255,0.35), rgba(16,10,26,0.2) 70%);
+    border: 1px solid rgba(160,107,255,0.35);
+    box-shadow: 0 24px 48px -24px rgba(0,0,0,0.6);
+  }
+  .spotlight-badge svg {
+    width: 88px; height: 88px; fill: none; stroke: currentColor;
+    stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round;
+  }
+  @media (max-width: 780px) {
+    .spotlight { grid-template-columns: minmax(0, 1fr); padding: 32px 24px; }
+    .spotlight-badge { display: none; }
+  }
 
   footer {
     border-top: 1px solid var(--card-border); padding: 40px 0; text-align: center;
@@ -704,7 +738,7 @@
   <div class="wrap">
     <span class="eyebrow">Free &amp; open source</span>
     <h1>See what's really<br class="desktop-break"> happening on <span>your network</span></h1>
-    <p class="sub">Score your network's health, discover devices and inspect their details, flag devices that may be cameras and rate every device's risk, review past scans, monitor servers, wake compatible devices, calculate IPv4 and IPv6 subnets, and run speed, port, ping, and DNS checks in one network utility.</p>
+    <p class="sub">Find devices that may be hidden cameras and rate every device's risk, with a network health score, device details, past scans, server monitoring, Wake-on-LAN, IPv4 and IPv6 subnets, and speed, port, ping, and DNS checks in one utility.</p>
     <div class="cta-row">
       <a href="https://play.google.com/store/apps/details?id=org.fsociety.vernet.store" class="btn">Get it on Google Play</a>
       <a href="https://f-droid.org/packages/org.fsociety.vernet" class="btn ghost">Get it on F-Droid</a>
@@ -749,6 +783,30 @@
   </div>
 </section>
 
+<section id="cameras">
+  <div class="wrap">
+    <div class="spotlight">
+      <div>
+        <span class="eyebrow">Hidden camera detection</span>
+        <h2>Find the cameras that don't announce themselves</h2>
+        <p>A camera on your Wi-Fi rarely looks like a camera in a device list. Vernet scans for the ones that behave like it — camera vendors, streaming and service ports, and telltale hostnames — and puts every match in a tab of its own, with the evidence behind it.</p>
+        <ul class="checklist">
+          <li>Every match shows the vendor, ports and name that flagged it.</li>
+          <li>Mark a false match once and it stays out of future lists.</li>
+          <li>Numbered steps show how to block a camera from your router.</li>
+          <li>Vernet never connects to a video stream, so your scan stays passive.</li>
+        </ul>
+        <div class="cta-row">
+          <a href="#download" class="btn">Scan your network</a>
+        </div>
+      </div>
+      <div class="spotlight-badge" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M3 8h3l2-3h8l2 3h3v11H3V8Z"/><circle cx="12" cy="13.5" r="3.5"/><path d="M17 11h.01"/></svg>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section id="features">
   <div class="wrap">
     <div class="section-head">
@@ -758,6 +816,11 @@
     </div>
     <div class="feature-carousel" id="feature-carousel" role="region" aria-roledescription="carousel" aria-label="Vernet features" tabindex="0">
       <div class="card">
+        <div class="icon"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 8h3l2-3h8l2 3h3v11H3V8Z"/><circle cx="12" cy="13.5" r="3.5"/></svg></div>
+        <h3>Hidden camera detection</h3>
+        <p>Scan for devices that look like cameras from vendor, ports and name — every match gets its own tab, and the scan never touches a video stream.</p>
+      </div>
+      <div class="card">
         <div class="icon"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12.55a11 11 0 0 1 14.08 0M1.42 9a16 16 0 0 1 21.16 0M8.53 16.11a6 6 0 0 1 6.95 0M12 20h.01"/></svg></div>
         <h3>Wi-Fi details</h3>
         <p>See your Wi-Fi name, BSSID, local address, gateway, and subnet at a glance.</p>
@@ -766,11 +829,6 @@
         <div class="icon"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></div>
         <h3>Find devices</h3>
         <p>Scan your network to find connected devices, and optionally start a scan whenever the app opens.</p>
-      </div>
-      <div class="card">
-        <div class="icon"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 8h3l2-3h8l2 3h3v11H3V8Z"/><circle cx="12" cy="13.5" r="3.5"/></svg></div>
-        <h3>Camera detection</h3>
-        <p>Scan for devices that look like cameras from their vendor, open ports and name, mark anything that is not a camera, and never connect to a video stream.</p>
       </div>
       <div class="card">
         <div class="icon"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 9h6m-6 3h6m-6 3h4"/></svg></div>
