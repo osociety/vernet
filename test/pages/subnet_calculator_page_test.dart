@@ -49,6 +49,18 @@ void main() {
     expect(find.text(l10n.subnetCalcBroadcastAddress), findsNothing);
   });
 
+  testWidgets('a German locale never reformats the address or the CIDR',
+      (tester) async {
+    await calculate(tester, '192.168.1.42/24', locale: const Locale('de'));
+
+    // Labels translate; the dotted quads and the prefix length are machine
+    // values and must not pick up a decimal comma or grouping.
+    expect(find.text('192.168.1.0/24'), findsOneWidget);
+    expect(find.text('192.168.1.0'), findsOneWidget);
+    expect(find.text('255.255.255.0'), findsOneWidget);
+    expect(find.text('256'), findsOneWidget);
+  });
+
   testWidgets('reports a rejected address in the active locale',
       (tester) async {
     LocaleProvider.active = const Locale('de');

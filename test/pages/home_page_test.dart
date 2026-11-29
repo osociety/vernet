@@ -98,6 +98,7 @@ void main() {
   Future<void> pumpHomePage(
     WidgetTester tester, {
     required Size size,
+    Locale locale = const Locale('en'),
     NetworkConnectivityService? connectivityService,
     Future<WifiInfo?> Function({bool force})? wifiInfoLoader,
   }) async {
@@ -115,6 +116,7 @@ void main() {
       ChangeNotifierProvider<DarkThemeProvider>(
         create: (_) => DarkThemeProvider(),
         child: MaterialApp(
+          locale: locale,
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           home: HomePage(
@@ -619,6 +621,27 @@ void main() {
       expect(find.text('250.4 Mbps'), findsOneWidget);
       expect(find.text('42.1 Mbps'), findsOneWidget);
       expect(find.byType(ImageFiltered), findsNothing);
+    });
+
+    testWidgets('German speeds use a comma and leave addresses untouched',
+        (tester) async {
+      seedSpeedSnapshot(
+        timestamp: DateTime.now().subtract(const Duration(minutes: 5)),
+      );
+
+      await pumpHomePage(
+        tester,
+        size: const Size(900, 800),
+        locale: const Locale('de'),
+      );
+
+      expect(find.text('250,4 Mbps'), findsOneWidget);
+      expect(find.text('42,1 Mbps'), findsOneWidget);
+      expect(find.text('12 ms'), findsOneWidget);
+      // Decimals are the only thing the formatter may touch; an IP or MAC that
+      // picked up separators would be a broken address, not a translation.
+      expect(find.text('192.168.1.10'), findsWidgets);
+      expect(find.text('00:11:22:33:44:55'), findsOneWidget);
     });
   });
 

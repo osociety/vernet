@@ -556,7 +556,7 @@ class _WifiDetailState extends State<HomePage> {
                     ),
                     const SizedBox(width: 8),
                     Text(
-                      '${speedData.downloadMbps.toStringAsFixed(1)} Mbps',
+                      '${formatDecimal(l10n.localeName, speedData.downloadMbps)} Mbps',
                       style: Theme.of(context).textTheme.titleLarge?.copyWith(
                             fontWeight: FontWeight.w700,
                             color: colors.primary,
@@ -587,7 +587,7 @@ class _WifiDetailState extends State<HomePage> {
                     ),
                     const SizedBox(width: 8),
                     Text(
-                      '${speedData.uploadMbps.toStringAsFixed(1)} Mbps',
+                      '${formatDecimal(l10n.localeName, speedData.uploadMbps)} Mbps',
                       style: Theme.of(context).textTheme.titleLarge?.copyWith(
                             fontWeight: FontWeight.w700,
                             color: colors.tertiary,
@@ -618,7 +618,7 @@ class _WifiDetailState extends State<HomePage> {
                     ),
                     const SizedBox(width: 8),
                     Text(
-                      '${speedData.latencyMs.toStringAsFixed(0)} ms',
+                      '${formatDecimal(l10n.localeName, speedData.latencyMs, fractionDigits: 0)} ms',
                       style: Theme.of(context).textTheme.titleLarge?.copyWith(
                             fontWeight: FontWeight.w700,
                             color:

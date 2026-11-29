@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:dart_ping/dart_ping.dart';
 import 'package:flutter/material.dart';
 import 'package:vernet/injection.dart';
+import 'package:vernet/l10n/app_localizations.dart';
 import 'package:vernet/main.dart';
 import 'package:vernet/pages/base_page.dart';
 import 'package:vernet/pages/network_score/bloc/network_score_bloc.dart';
@@ -178,7 +179,7 @@ class _PingPageState extends BasePage<PingPage> {
         if (packet is PingResponse) {
           leading = packet.seq != null ? '${packet.seq}' : null;
           title = packet.ip ?? '';
-          trailing = _getTime(packet.time);
+          trailing = _getTime(context.l10n, packet.time);
         } else if (packet is PingError) {
           leading = packet.seq != null ? '${packet.seq}' : null;
           title = packet.message ?? packet.error.name;
@@ -219,27 +220,27 @@ class _PingPageState extends BasePage<PingPage> {
         ),
         Text(
           key: WidgetKey.pingSummaryPacketLoss.key,
-          l10n.pingSummaryPacketLoss(_getPacketLoss()),
+          l10n.pingSummaryPacketLoss(_getPacketLoss(l10n)),
         ),
         Text(
           key: WidgetKey.pingSummaryTotalTime.key,
-          l10n.pingSummaryTotalTime(_getTime(_totalTime)),
+          l10n.pingSummaryTotalTime(_getTime(l10n, _totalTime)),
         ),
         Text(
           key: WidgetKey.pingSummaryMin.key,
-          l10n.pingSummaryMin(_getTime(stats?.min)),
+          l10n.pingSummaryMin(_getTime(l10n, stats?.min)),
         ),
         Text(
           key: WidgetKey.pingSummaryAvg.key,
-          l10n.pingSummaryAvg(_getTime(stats?.avg)),
+          l10n.pingSummaryAvg(_getTime(l10n, stats?.avg)),
         ),
         Text(
           key: WidgetKey.pingSummaryMax.key,
-          l10n.pingSummaryMax(_getTime(stats?.max)),
+          l10n.pingSummaryMax(_getTime(l10n, stats?.max)),
         ),
         Text(
           key: WidgetKey.pingSummaryStdDev.key,
-          l10n.pingSummaryStdDev(_getTime(stats?.stddev)),
+          l10n.pingSummaryStdDev(_getTime(l10n, stats?.stddev)),
         ),
       ],
     );
@@ -256,18 +257,27 @@ class _PingPageState extends BasePage<PingPage> {
     return null;
   }
 
-  String _getPacketLoss() {
+  String _getPacketLoss(AppLocalizations l10n) {
     if (_pingSummary != null) {
       final loss = _pingSummary!.packetLoss;
-      return '${loss.toStringAsFixed(loss.truncateToDouble() == loss ? 0 : 1)}%';
+      return '${formatDecimal(
+        l10n.localeName,
+        loss,
+        fractionDigits: loss.truncateToDouble() == loss ? 0 : 1,
+      )}%';
     }
     return '--';
   }
 
-  String _getTime(Duration? time) {
+  String _getTime(AppLocalizations l10n, Duration? time) {
     if (time != null) {
       final ms = time.inMicroseconds / Duration.millisecondsPerSecond;
-      return '$ms ms';
+      return '${formatDecimalRange(
+        l10n.localeName,
+        ms,
+        minFractionDigits: 1,
+        maxFractionDigits: 3,
+      )} ms';
     }
     return '--';
   }
