@@ -3,10 +3,10 @@
 //     dart run scripts/localise/localise.dart [--since <git-ref>] [--out <dir>]
 //
 // Adding an English string already blocks CI: `test/l10n/arb_parity_test.dart`
-// fails until every locale carries the key, and the label gates
-// (`german_label_test.dart`, `hindi_label_test.dart`, `spanish_label_test.dart`)
-// fail a value copied from English. This script makes the translation
-// that follows a fill-in-the-blanks job instead of a hunt through that diff.
+// fails until every locale carries the key, and the per-locale label gates
+// (`test/l10n/<language>_label_test.dart`) fail a value copied from English. This
+// script makes the translation that follows a fill-in-the-blanks job instead of a
+// hunt through that diff.
 //
 // It diffs `lib/l10n/app_en.arb` against the template at a git ref — the latest
 // release tag unless `--since` names another — and writes, for every locale

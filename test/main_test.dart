@@ -117,9 +117,10 @@ void main() {
     // gen-l10n orders supportedLocales by ARB filename, so German is first and
     // Flutter's own fallback would render a Russian or Polish system in German
     // while appStrings() handed out English. The entry point resolves it now.
-    testWidgets('an unsupported system language renders English, not German',
+    testWidgets(
+        'an unsupported system language renders English, not the first bundle',
         (tester) async {
-      tester.platformDispatcher.localesTestValue = const [Locale('ru')];
+      tester.platformDispatcher.localesTestValue = const [Locale('ko')];
       addTearDown(tester.platformDispatcher.clearLocalesTestValue);
 
       await tester.pumpWidget(const MyApp(null));
