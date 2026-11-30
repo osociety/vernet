@@ -1,6 +1,6 @@
 ---
 name: translate-vernet-copy
-description: "Translate and maintain Vernet's localized copy: draft and merge app ARB strings with scripts/localise, fix arb_parity_test or german_label_test failures, add a UI locale, and review or update localized store listing text under android/fastlane/metadata and msstore. Use when adding or changing English user-facing copy, when German is missing or still English, when a language picker entry is needed, or when localized store text changes."
+description: "Translate and maintain Vernet's localized copy: draft and merge app ARB strings with scripts/localise, fix arb_parity_test, german_label_test or hindi_label_test failures, add a UI locale, and review or update localized store listing text under android/fastlane/metadata and msstore. Use when adding or changing English user-facing copy, when a locale value is missing or still English, when a language picker entry is needed, or when localized store text changes."
 argument-hint: "New or changed English string, target locale, or failing localization test"
 ---
 
@@ -18,10 +18,11 @@ The decision behind this workflow and the locale policy are recorded in
 
 - English is the only authored language. Every locale ARB mirrors the template's
   key set exactly; `test/l10n/arb_parity_test.dart` fails otherwise.
-- Never ship English as a translation. German values identical to English fail
-  `test/l10n/german_label_test.dart` unless listed in its
-  `kGermanKeepsTheEnglish` allowlist, and adding to that list is a copy
-  decision, not a test fix.
+- Never ship English as a translation. A German or Hindi value identical to
+  English fails `test/l10n/german_label_test.dart` or
+  `test/l10n/hindi_label_test.dart` unless listed in that test's allowlist
+  (`kGermanKeepsTheEnglish`, `kHindiKeepsTheEnglish`), and adding to one is a
+  copy decision, not a test fix.
 - `lib/l10n/drafts/` holds scratch drafts only. It is gitignored, gen-l10n never
   reads it, and nothing in it can ship.
 
@@ -58,15 +59,26 @@ identical to English, add it to `kGermanKeepsTheEnglish` with a reason and
 remove it again if the entry is later translated. Do not copy the whole English
 value to avoid a translation — the test exists to stop exactly that.
 
-## Fixing the two gates
+## Hindi copy conventions
+
+Use the neutral imperative (`चुनें`, `दर्ज करें`, `जाँचें`) rather than a
+pronoun-bearing register, and end sentences with the Devanagari danda `।`. Keep
+protocol, unit and product tokens in Latin script (SSH, ICMP, mDNS, VLAN, dBm,
+ms, Mbps, Wi-Fi, M-Lab) and keep the app name as `Vernet`; a value that is
+nothing but such tokens stays identical to English and belongs in
+`kHindiKeepsTheEnglish` with a reason. Devanagari month abbreviations are used
+for the `monthShort*` keys.
+
+## Fixing the gates
 
 - `arb_parity_test` — the locale is missing a template key or carries an extra
   one. Add or remove it in the locale file; a removed English key must go from
   every locale.
 - `german_label_test` — a German value equals its English source and is not
   allowlisted. Translate it, or justify an allowlist entry as above.
+- `hindi_label_test` — the same gate for Hindi, with `kHindiKeepsTheEnglish`.
 - `hardcoded_string_test` — copy renders from `lib/` instead of the ARBs. Move
-  it into `app_en.arb` and `app_de.arb` and read it through `l10n`.
+  it into `app_en.arb` and every shipped locale ARB, and read it through `l10n`.
 
 ## Adding a UI locale
 
@@ -75,10 +87,13 @@ value to avoid a translation — the test exists to stop exactly that.
    up with no other wiring.
 2. Add the language's display name to `kLanguageNames` in
    `lib/utils/localization.dart`; otherwise the picker shows the raw tag.
-3. `resolveSystemLocale` matches by `languageCode`, so a regional ARB such as
+3. Add the label gate: mirror `test/l10n/german_label_test.dart` as
+   `test/l10n/<language>_label_test.dart` with its own allowlist, so an
+   untranslated value cannot ship in that locale.
+4. `resolveSystemLocale` matches by `languageCode`, so a regional ARB such as
    `app_pt-BR.arb` also serves `pt` devices. Check the picker on the settings
    page and the first-run language page.
-4. A language the maintainer does not speak needs a native speaker's review in
+5. A language the maintainer does not speak needs a native speaker's review in
    the PR before merge. Do not add a locale to meet a checklist; the policy in
    the ADR lists the target order.
 
@@ -110,7 +125,8 @@ artifact. The job is `workflow_dispatch` only; nothing runs on push.
 
 ## Verify before reporting
 
-- `flutter test test/l10n/` (parity, German labels, hardcoded copy, render)
+- `flutter test test/l10n/` (parity, German and Hindi labels, hardcoded copy,
+  render)
 - `flutter analyze`
 - `dart format --set-exit-if-changed` on the touched Dart files
 - A German render pass at phone and desktop widths when the text length changes

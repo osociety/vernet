@@ -62,10 +62,10 @@ machine-translation API, no new dependency in the build path.
 
 ## Locale policy
 
-**App (UI).** English and German ship today. The target list, in priority order,
-is `en`, `hi`, `es`, `pt-BR`, `de`. A locale joins the app only when every
-template key has a reviewed translation; adding the ARB file alone is not
-enough.
+**App (UI).** English, German and Hindi ship today. The remaining target order
+is `es`, then `pt-BR`. A locale joins the app only when every template key has a
+reviewed translation and its label gate is in place; adding the ARB file alone
+is not enough.
 
 **Store listings.** Wider coverage is intended, not the short UI list. Google
 Play publishes the 29 locales in `android/fastlane/metadata/android/`, and the
@@ -82,8 +82,9 @@ why, so neither gets filed as work.
 ## Consequences
 
 - Adding an English string touches the template and every shipped locale. CI
-  fails until both sides agree and German is really German; the script turns the
-  locale files into a fill-in job instead of a key hunt.
+  fails until both sides agree, German is really German and Hindi is really
+  Hindi; the script turns the locale files into a fill-in job instead of a key
+  hunt.
 - A release can lag the newest English by one string set. The drafts state
   exactly which keys are behind and which of them are still placeholders.
 - There is no translation memory and no editor. Re-translating a revert repeats
