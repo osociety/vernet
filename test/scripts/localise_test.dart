@@ -154,7 +154,7 @@ void main() {
         template: const {'greeting': 'Hello'},
       );
 
-      expect(path, endsWith('drafts${Platform.pathSeparator}app_de.arb'));
+      expect(path.replaceAll('\\', '/'), endsWith('drafts/app_de.arb'));
       expect(File(path).readAsStringSync(), endsWith('}\n'));
       expect(readJson(path)['@@locale'], 'de');
       expect(readDraft(readJson(path))['greeting']!.needsReview, isTrue);
