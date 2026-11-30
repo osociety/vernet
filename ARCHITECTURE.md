@@ -402,6 +402,16 @@ Widgets read it with `context.l10n`; services, blocs and notifications, which
 have no `BuildContext`, read the same bundles through `appStrings()` in
 `lib/utils/app_strings.dart`. Both live in `lib/utils/localization.dart`.
 
+New copy enters as an English key in `app_en.arb`. Every shipped locale must
+then carry the same key set (`test/l10n/arb_parity_test.dart`), and German copy
+still equal to English fails `test/l10n/german_label_test.dart`, so a locale with
+an untranslated string cannot ship. `dart run scripts/localise/localise.dart`
+diffs the template against the latest release tag and writes per-locale drafts
+under `lib/l10n/drafts/` — gitignored, never compiled, and merged into the ARB
+files by a translator; `.github/workflows/localise.yml` runs it on demand. The
+locale policy and the reasoning behind the scripted workflow are in
+`docs/adr/0001-translation-generation-workflow.md`.
+
 Numbers a user reads go through `formatDecimal` and `formatDecimalRange` in
 that file, not `toStringAsFixed`. They change only the decimal mark for the
 active locale, keep the call site's digit count, units and spacing, and

@@ -1,0 +1,79 @@
+name: Localisation drafts
+
+# Drafts are a starting point for a human translator, so they are generated on
+# demand only. A push gains nothing: `test/l10n/arb_parity_test.dart` already
+# fails a locale that is missing a template key, and `german_label_test.dart`
+# fails German copy left in English, so a draft nobody downloads would just age.
+# The decision this serves is in `docs/adr/0001-translation-generation-workflow.md`.
+
+on:
+  workflow_dispatch:
+    inputs:
+      since:
+        description: Git ref to diff lib/l10n/app_en.arb against
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: localisation-drafts-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  drafts:
+    name: Generate translation drafts
+    timeout-minutes: 20
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4.2.2
+        with:
+          # The default baseline is a release tag, so the clone needs the tags
+          # and the commits behind them.
+          fetch-depth: 0
+
+      - name: Bootstrap Flutter
+        uses: ./.github/actions/flutter-bootstrap
+
+      - name: Generate drafts
+        env:
+          SINCE: ${{ inputs.since }}
+        run: |
+          set -euo pipefail
+
+          # Branch rather than build an args array: an empty array expanded
+          # under `set -u` fails on older bash, and the default baseline is the
+          # common case.
+          if [[ -n "$SINCE" ]]; then
+            dart run scripts/localise/localise.dart --since "$SINCE" \
+              --out "$RUNNER_TEMP/localisation-drafts"
+          else
+            dart run scripts/localise/localise.dart \
+              --out "$RUNNER_TEMP/localisation-drafts"
+          fi
+
+      - name: Show drafts
+        if: always()
+        run: |
+          set -euo pipefail
+
+          drafts="$RUNNER_TEMP/localisation-drafts"
+          [[ -d "$drafts" ]] || exit 0
+          for file in "$drafts"/*.arb; do
+            [[ -e "$file" ]] || continue
+            {
+              echo "### $(basename "$file")"
+              echo '```json'
+              cat "$file"
+              echo '```'
+            } >> "$GITHUB_STEP_SUMMARY"
+          done
+
+      - name: Upload drafts
+        uses: actions/upload-artifact@v4.6.2
+        with:
+          name: localisation-drafts
+          path: ${{ runner.temp }}/localisation-drafts
+          if-no-files-found: warn
