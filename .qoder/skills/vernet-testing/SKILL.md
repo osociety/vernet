@@ -92,7 +92,11 @@ setUp(() async {
 - Seed deterministic data through `getIt<ScanRepository>()` and
   `getIt<DeviceRepository>()`; pre-set ids so device rows link to scans.
 - Wait for widgets with `TestUtils.waitForWidget` / `waitForAnyWidget`, not
-  fixed sleeps.
+  fixed sleeps. A control disabled until an async read completes still matches
+  its finder, so tapping it silently does nothing: wait for its enabled state
+  with a `byWidgetPredicate` on `onPressed`, not a guessed number of pumps. On
+  macOS the dashboard's Wi-Fi read runs `system_profiler` and routinely
+  outlasts a second.
 - Enter text with `TestUtils.enterTextByKey`, never a bare `tester.enterText`.
   The latter injects a fake `TextInputClient.updateEditingState`; on a device
   the real IME is attached to the same field and can answer afterwards with its
