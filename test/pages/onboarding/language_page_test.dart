@@ -125,9 +125,17 @@ void main() {
       expect(find.text('Weiter'), findsOneWidget);
       expect(find.text('Which language should Vernet use?'), findsNothing);
 
+      // The list now scrolls past the fold, so bring the row into view before
+      // tapping it.
+      await tester.ensureVisible(find.text('English'));
+      await tester.pumpAndSettle();
       await tester.tap(find.text('English'));
       await tester.pumpAndSettle();
 
+      // Scrolling to the English row recycled the header, so scroll back before
+      // reading the prompt.
+      await tester.drag(find.byType(ListView), const Offset(0, 600));
+      await tester.pumpAndSettle();
       expect(find.text('Which language should Vernet use?'), findsOneWidget);
       // The preview must not leak into the persisted preference.
       expect(localeProvider.locale, isNull);
