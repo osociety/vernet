@@ -49,8 +49,8 @@ machine-translation API, no new dependency in the build path.
    the parity tests do not see it, and a draft therefore cannot ship. The
    translator merges reviewed values into `app_<locale>.arb` and deletes the
    draft; `test/l10n/arb_parity_test.dart` and the per-locale label gates
-   (`german_label_test.dart`, `hindi_label_test.dart`, `spanish_label_test.dart`)
-   are the gates that keep an untranslated value out of the app.
+   (`test/l10n/<language>_label_test.dart`, one per shipped locale) are the
+   gates that keep an untranslated value out of the app.
 4. `.github/workflows/localise.yml` runs the same script on demand
    (`workflow_dispatch`) and puts the drafts in the step summary and a workflow
    artifact. Nothing runs on push: the tests already fail a lagging locale, so a
@@ -63,10 +63,20 @@ machine-translation API, no new dependency in the build path.
 
 ## Locale policy
 
-**App (UI).** English, German, Hindi and Spanish ship today. The remaining
-target order is `pt-BR`. A locale joins the app only when every template key has
-a reviewed translation and its label gate is in place; adding the ARB file alone
-is not enough.
+**App (UI).** English, German, Hindi and Spanish are established. The current
+tranche adds Brazilian Portuguese (`pt`), Chinese Simplified (`zh`), French
+(`fr`), Arabic (`ar`), Bengali (`bn`), Russian (`ru`), Urdu (`ur`), Indonesian
+(`id`), Japanese (`ja`) and Marathi (`mr`), in that order of speaker count. A
+locale joins the app only when every template key has a reviewed translation and
+its label gate is in place; adding the ARB file alone is not enough. Each of
+these ten merges only after a native speaker has reviewed its copy, per
+`§ Review`; until then the batch stays a draft PR.
+
+Arabic and Urdu render right to left. Neither the ARB files nor the widget tree
+need mirroring — Flutter derives text direction from
+`GlobalWidgetsLocalizations` — and `locale_render_test.dart` pins the Arabic
+direction. No custom fonts are bundled: CJK, Arabic, Bengali and Devanagari
+copy renders with the platform's system fonts.
 
 **Store listings.** Wider coverage is intended, not the short UI list. Google
 Play publishes the 29 locales in `android/fastlane/metadata/android/`, and the
@@ -83,8 +93,8 @@ why, so neither gets filed as work.
 ## Consequences
 
 - Adding an English string touches the template and every shipped locale. CI
-  fails until both sides agree, German is really German, Hindi is really Hindi
-  and Spanish is really Spanish; the script turns the locale files into a
+  fails until both sides agree, and each locale's label gate fails a value that
+  is still its English source; the script turns the locale files into a
   fill-in job instead of a key hunt.
 - A release can lag the newest English by one string set. The drafts state
   exactly which keys are behind and which of them are still placeholders.

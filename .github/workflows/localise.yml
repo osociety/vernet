@@ -2,8 +2,8 @@ name: Localisation drafts
 
 # Drafts are a starting point for a human translator, so they are generated on
 # demand only. A push gains nothing: `test/l10n/arb_parity_test.dart` already
-# fails a locale that is missing a template key, and `german_label_test.dart`
-# fails German copy left in English, so a draft nobody downloads would just age.
+# fails a locale that is missing a template key, and each locale's label gate
+# fails copy left in English, so a draft nobody downloads would just age.
 # The decision this serves is in `docs/adr/0001-translation-generation-workflow.md`.
 
 on:
