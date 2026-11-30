@@ -50,6 +50,7 @@ NumberFormat _decimalFormat(String localeName, int min, int max) =>
 /// active can still find their own.
 const Map<String, String> kLanguageNames = {
   'en': 'English',
+  'es': 'Español',
   'de': 'Deutsch',
   'hi': 'हिन्दी',
 };

@@ -1,6 +1,6 @@
 ---
 name: translate-vernet-copy
-description: "Translate and maintain Vernet's localized copy: draft and merge app ARB strings with scripts/localise, fix arb_parity_test, german_label_test or hindi_label_test failures, add a UI locale, and review or update localized store listing text under android/fastlane/metadata and msstore. Use when adding or changing English user-facing copy, when a locale value is missing or still English, when a language picker entry is needed, or when localized store text changes."
+description: "Translate and maintain Vernet's localized copy: draft and merge app ARB strings with scripts/localise, fix arb_parity_test, german_label_test, hindi_label_test or spanish_label_test failures, add a UI locale, and review or update localized store listing text under android/fastlane/metadata and msstore. Use when adding or changing English user-facing copy, when a locale value is missing or still English, when a language picker entry is needed, or when localized store text changes."
 argument-hint: "New or changed English string, target locale, or failing localization test"
 ---
 
@@ -18,11 +18,12 @@ The decision behind this workflow and the locale policy are recorded in
 
 - English is the only authored language. Every locale ARB mirrors the template's
   key set exactly; `test/l10n/arb_parity_test.dart` fails otherwise.
-- Never ship English as a translation. A German or Hindi value identical to
-  English fails `test/l10n/german_label_test.dart` or
-  `test/l10n/hindi_label_test.dart` unless listed in that test's allowlist
-  (`kGermanKeepsTheEnglish`, `kHindiKeepsTheEnglish`), and adding to one is a
-  copy decision, not a test fix.
+- Never ship English as a translation. A German, Hindi or Spanish value identical
+  to English fails that locale's label test — `german_label_test.dart`,
+  `hindi_label_test.dart` or `spanish_label_test.dart` — unless listed in its
+  allowlist (`kGermanKeepsTheEnglish`, `kHindiKeepsTheEnglish`,
+  `kSpanishKeepsTheEnglish`), and adding to one is a copy decision, not a test
+  fix.
 - `lib/l10n/drafts/` holds scratch drafts only. It is gitignored, gen-l10n never
   reads it, and nothing in it can ship.
 
@@ -69,6 +70,20 @@ nothing but such tokens stays identical to English and belongs in
 `kHindiKeepsTheEnglish` with a reason. Devanagari month abbreviations are used
 for the `monthShort*` keys.
 
+## Spanish copy conventions
+
+Stay in the informal `tú` register the shipped Play listing already uses
+("Conoce tu red", "Consulta todos los dispositivos") and write commands as
+sentences in the imperative. Prefer neutral international vocabulary over any
+regional term — "dispositivo", "red", "router", "puerta de enlace", "subred",
+"máscara de subred" — so both `es-ES` and `es-419` readers understand it. Keep
+protocol, unit and product tokens as English writes them (SSH, HTTP, HTTPS,
+ICMP, mDNS, VLAN, RTSP, dBm, ms, Mbps, Wi-Fi, M-Lab, Vernet); a value that is
+nothing but such tokens stays identical to English and belongs in
+`kSpanishKeepsTheEnglish` with a reason. Month abbreviations are lowercase and
+unpunctuated (`ene`, `feb`, `mar` …). Numbers keep the locale decimal mark via
+`formatDecimal`; never hardcode separators.
+
 ## Fixing the gates
 
 - `arb_parity_test` — the locale is missing a template key or carries an extra
@@ -77,6 +92,8 @@ for the `monthShort*` keys.
 - `german_label_test` — a German value equals its English source and is not
   allowlisted. Translate it, or justify an allowlist entry as above.
 - `hindi_label_test` — the same gate for Hindi, with `kHindiKeepsTheEnglish`.
+- `spanish_label_test` — the same gate for Spanish, with
+  `kSpanishKeepsTheEnglish`.
 - `hardcoded_string_test` — copy renders from `lib/` instead of the ARBs. Move
   it into `app_en.arb` and every shipped locale ARB, and read it through `l10n`.
 
@@ -125,8 +142,8 @@ artifact. The job is `workflow_dispatch` only; nothing runs on push.
 
 ## Verify before reporting
 
-- `flutter test test/l10n/` (parity, German and Hindi labels, hardcoded copy,
-  render)
+- `flutter test test/l10n/` (parity, German, Hindi and Spanish labels, hardcoded
+  copy, render)
 - `flutter analyze`
 - `dart format --set-exit-if-changed` on the touched Dart files
 - A German render pass at phone and desktop widths when the text length changes
