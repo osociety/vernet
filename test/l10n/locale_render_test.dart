@@ -24,6 +24,19 @@ void main() {
     );
   });
 
+  testWidgets('a Hindi locale reaches the widget tree', (tester) async {
+    await tester.pumpWidget(
+      wrapWithLocalizations(
+        locale: const Locale('hi'),
+        child: Builder(
+          builder: (context) => Text(context.l10n.hostScanPageTitle),
+        ),
+      ),
+    );
+
+    expect(find.text('डिवाइस खोजें'), findsOneWidget);
+  });
+
   testWidgets('English is what a device with no override renders',
       (tester) async {
     await tester.pumpWidget(

@@ -48,7 +48,11 @@ NumberFormat _decimalFormat(String localeName, int min, int max) =>
 /// Names each language calls itself, keyed by the BCP 47 tag gen-l10n emits for
 /// the ARB file. Endonyms stay untranslated so a user who has the wrong language
 /// active can still find their own.
-const Map<String, String> kLanguageNames = {'en': 'English', 'de': 'Deutsch'};
+const Map<String, String> kLanguageNames = {
+  'en': 'English',
+  'de': 'Deutsch',
+  'hi': 'हिन्दी',
+};
 
 String languageName(Locale locale) =>
     kLanguageNames[locale.toLanguageTag()] ?? locale.toLanguageTag();
