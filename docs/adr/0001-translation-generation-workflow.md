@@ -48,7 +48,8 @@ machine-translation API, no new dependency in the build path.
 3. Drafts are gitignored scratch files. gen-l10n does not read the directory,
    the parity tests do not see it, and a draft therefore cannot ship. The
    translator merges reviewed values into `app_<locale>.arb` and deletes the
-   draft; `test/l10n/arb_parity_test.dart` and `test/l10n/german_label_test.dart`
+   draft; `test/l10n/arb_parity_test.dart` and the per-locale label gates
+   (`german_label_test.dart`, `hindi_label_test.dart`, `spanish_label_test.dart`)
    are the gates that keep an untranslated value out of the app.
 4. `.github/workflows/localise.yml` runs the same script on demand
    (`workflow_dispatch`) and puts the drafts in the step summary and a workflow
@@ -62,9 +63,9 @@ machine-translation API, no new dependency in the build path.
 
 ## Locale policy
 
-**App (UI).** English, German and Hindi ship today. The remaining target order
-is `es`, then `pt-BR`. A locale joins the app only when every template key has a
-reviewed translation and its label gate is in place; adding the ARB file alone
+**App (UI).** English, German, Hindi and Spanish ship today. The remaining
+target order is `pt-BR`. A locale joins the app only when every template key has
+a reviewed translation and its label gate is in place; adding the ARB file alone
 is not enough.
 
 **Store listings.** Wider coverage is intended, not the short UI list. Google
@@ -82,9 +83,9 @@ why, so neither gets filed as work.
 ## Consequences
 
 - Adding an English string touches the template and every shipped locale. CI
-  fails until both sides agree, German is really German and Hindi is really
-  Hindi; the script turns the locale files into a fill-in job instead of a key
-  hunt.
+  fails until both sides agree, German is really German, Hindi is really Hindi
+  and Spanish is really Spanish; the script turns the locale files into a
+  fill-in job instead of a key hunt.
 - A release can lag the newest English by one string set. The drafts state
   exactly which keys are behind and which of them are still placeholders.
 - There is no translation memory and no editor. Re-translating a revert repeats

@@ -37,6 +37,19 @@ void main() {
     expect(find.text('डिवाइस खोजें'), findsOneWidget);
   });
 
+  testWidgets('a Spanish locale reaches the widget tree', (tester) async {
+    await tester.pumpWidget(
+      wrapWithLocalizations(
+        locale: const Locale('es'),
+        child: Builder(
+          builder: (context) => Text(context.l10n.hostScanPageTitle),
+        ),
+      ),
+    );
+
+    expect(find.text('Buscar dispositivos'), findsOneWidget);
+  });
+
   testWidgets('English is what a device with no override renders',
       (tester) async {
     await tester.pumpWidget(

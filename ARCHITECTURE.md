@@ -403,10 +403,11 @@ have no `BuildContext`, read the same bundles through `appStrings()` in
 `lib/utils/app_strings.dart`. Both live in `lib/utils/localization.dart`.
 
 New copy enters as an English key in `app_en.arb`. Every shipped locale must
-then carry the same key set (`test/l10n/arb_parity_test.dart`), and a German or
-Hindi value still equal to English fails `test/l10n/german_label_test.dart` or
-`test/l10n/hindi_label_test.dart` unless the term is allowlisted there, so a
-locale with an untranslated string cannot ship. `dart run scripts/localise/localise.dart`
+then carry the same key set (`test/l10n/arb_parity_test.dart`), and a German,
+Hindi or Spanish value still equal to English fails that locale's label test
+(`german_label_test.dart`, `hindi_label_test.dart`, `spanish_label_test.dart`)
+unless the term is allowlisted there, so a locale with an untranslated string
+cannot ship. `dart run scripts/localise/localise.dart`
 diffs the template against the latest release tag and writes per-locale drafts
 under `lib/l10n/drafts/` — gitignored, never compiled, and merged into the ARB
 files by a translator; `.github/workflows/localise.yml` runs it on demand. The
