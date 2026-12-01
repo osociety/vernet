@@ -17,7 +17,13 @@ jobs:
     timeout-minutes: 25
     strategy:
       matrix:
-        os: [ubuntu, macos, windows]
+        # Pull requests and merge-queue batches run one leg, because the batch
+        # only re-runs what already gated the pull request. A push to main, or
+        # a manual run of this workflow, still pays for all three so the
+        # platform-specific tests gate the default branch. This file is only
+        # reached through workflow_call, and a called workflow gets the caller's
+        # github context, so event_name is the pipeline's own event.
+        os: ${{ fromJSON(contains(fromJSON('["pull_request","merge_group"]'), github.event_name) && '["ubuntu"]' || '["ubuntu","macos","windows"]') }}
     runs-on: ${{ matrix.os }}-latest
     steps:
       - name: Checkout
