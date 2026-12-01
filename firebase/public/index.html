@@ -25,6 +25,14 @@
 <link rel="ard" href="/.well-known/ard.json">
 <link rel="ai-catalog" href="/.well-known/ai-catalog.json">
 <meta name="theme-color" content="#f4f6f1">
+<script>
+  // Ambient and entrance motion hang off this class. It is set before the first
+  // paint so revealed blocks never flash from visible to hidden, and a reader
+  // who asked for reduced motion never gets it at all.
+  if (window.matchMedia && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.documentElement.classList.add('motion');
+  }
+</script>
 <link rel="icon" type="image/png" href="/favicon-64.png">
 <link rel="apple-touch-icon" href="/favicon.png">
 <style>
@@ -659,6 +667,118 @@
     .release-head { padding: 16px; }
     .release-assets { padding: 8px 16px 12px; }
   }
+
+  /* Motion: ambient drift, entrance reveals and hover polish. Every rule that
+     moves sits behind the `motion` class set in <head>, so a reduced-motion
+     reader gets the plain static page, and the media block below is a second
+     guard for a preference changed after load. */
+  .motion .hero { isolation: isolate; }
+  .motion .hero::before,
+  .motion .hero::after {
+    content: ""; position: absolute; z-index: -1; width: 44rem; height: 44rem;
+    border-radius: 50%; pointer-events: none;
+  }
+  .motion .hero::before {
+    top: -20rem; left: -14rem;
+    background: radial-gradient(circle, rgba(160,107,255,0.22), transparent 62%);
+    animation: hero-drift 19s ease-in-out infinite alternate;
+  }
+  .motion .hero::after {
+    top: -16rem; right: -16rem;
+    background: radial-gradient(circle, rgba(115,219,191,0.13), transparent 60%);
+    animation: hero-drift 25s ease-in-out infinite alternate-reverse;
+  }
+  @keyframes hero-drift {
+    from { transform: translate3d(-2rem, 0, 0) scale(1); }
+    to { transform: translate3d(3rem, 2.5rem, 0) scale(1.08); }
+  }
+  .motion .hero .wrap > * { animation: rise-in 0.7s cubic-bezier(0.2, 0.8, 0.25, 1) backwards; }
+  .motion .hero .wrap > :nth-child(2) { animation-delay: 0.06s; }
+  .motion .hero .wrap > :nth-child(3) { animation-delay: 0.12s; }
+  .motion .hero .wrap > :nth-child(4) { animation-delay: 0.18s; }
+  .motion .hero .wrap > :nth-child(5) { animation-delay: 0.24s; }
+  .motion .hero .wrap > :nth-child(6) { animation-delay: 0.3s; }
+  .motion .hero .wrap > :nth-child(7) { animation-delay: 0.36s; }
+  @keyframes rise-in { from { opacity: 0; transform: translateY(18px); } }
+  .motion .android-phone { --float: -9px; animation: float-soft 7s ease-in-out infinite; }
+  .motion .screens .desktop-preview { --float: -6px; animation: float-soft 9s ease-in-out infinite; }
+  @keyframes float-soft { 50% { translate: 0 var(--float); } }
+
+  /* Blocks below the fold start held back and slide in when the reader reaches
+     them; the observer in the page script adds `is-inview` to release them. */
+  .motion .section-head,
+  .motion .showcase > *,
+  .motion .feature-carousel,
+  .motion .platform-card,
+  .motion .oss,
+  .motion .video-container,
+  .motion footer .wrap {
+    opacity: 0;
+    transform: translateY(26px);
+    transition: opacity 0.65s ease, transform 0.65s cubic-bezier(0.2, 0.8, 0.25, 1);
+    transition-delay: var(--reveal-delay, 0s);
+  }
+  .motion .showcase > :nth-child(2) { --reveal-delay: 0.1s; }
+  .motion .feature-carousel + .feature-carousel { --reveal-delay: 0.1s; }
+  .motion .platform-card:nth-child(2) { --reveal-delay: 0.06s; }
+  .motion .platform-card:nth-child(3) { --reveal-delay: 0.12s; }
+  .motion .platform-card:nth-child(4) { --reveal-delay: 0.18s; }
+  .motion .platform-card:nth-child(5) { --reveal-delay: 0.24s; }
+  .motion .platform-card:nth-child(6) { --reveal-delay: 0.3s; }
+  .motion .section-head.is-inview,
+  .motion .showcase.is-inview > *,
+  .motion .feature-carousel.is-inview,
+  .motion .platform-card.is-inview,
+  .motion .oss.is-inview,
+  .motion .video-container.is-inview,
+  .motion footer .wrap.is-inview {
+    opacity: 1;
+    transform: none;
+  }
+
+  .motion .card .icon { transition: transform 0.25s ease; }
+  .motion .card:hover .icon,
+  .motion .card:focus-within .icon { transform: translateY(-2px) scale(1.06); }
+  .motion .store-pill { transition: border-color 0.16s ease, color 0.16s ease, transform 0.16s ease; }
+  .motion .store-pill:hover { transform: translateY(-1px); }
+  .motion .btn { position: relative; overflow: hidden; }
+  .motion .btn::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(105deg, transparent 40%, rgba(255,255,255,0.24) 50%, transparent 60%);
+    transform: translateX(-130%);
+    transition: transform 0.55s ease;
+  }
+  .motion .btn:hover::after,
+  .motion .btn:focus-visible::after { transform: translateX(130%); }
+  .motion .oss {
+    background-image: linear-gradient(135deg, rgba(160,107,255,0.16), rgba(85,23,140,0.26) 48%, rgba(115,219,191,0.10) 82%);
+    background-size: 220% 220%;
+    animation: oss-glow 16s ease-in-out infinite alternate;
+  }
+  @keyframes oss-glow { to { background-position: 100% 65%; } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .motion .hero { isolation: auto; }
+    .motion .hero::before,
+    .motion .hero::after,
+    .motion .android-phone,
+    .motion .screens .desktop-preview,
+    .motion .oss,
+    .motion .hero .wrap > * { animation: none; }
+    .motion .section-head,
+    .motion .showcase > *,
+    .motion .feature-carousel,
+    .motion .platform-card,
+    .motion .oss,
+    .motion .video-container,
+    .motion footer .wrap { opacity: 1; transform: none; transition: none; }
+    .motion .card .icon,
+    .motion .store-pill { transition: none; }
+    .motion .card:hover .icon,
+    .motion .card:focus-within .icon,
+    .motion .store-pill:hover { transform: none; }
+    .motion .btn::after { display: none; }
+  }
 </style>
 </head>
 <body>
@@ -985,6 +1105,42 @@
     <p class="trademark-note">Apple, iOS, macOS, Android, Google Play, F-Droid, Microsoft, Windows, and Linux names and logos are trademarks or registered trademarks of their respective owners. Their use here is for identification only and does not imply endorsement or affiliation.</p>
   </div>
 </footer>
+
+<script>
+  // Reveal on scroll: the blocks below the fold slide in as the reader reaches
+  // them. Without the `motion` class (reduced motion, scripting off or this
+  // script failing) the hidden pre-state in CSS never applies, so content stays
+  // readable; here we only add the `is-inview` that releases it.
+  (() => {
+    const targets = [
+      ...document.querySelectorAll(
+        '.section-head, .showcase, .feature-carousel, .platform-card, .oss, .video-container, footer .wrap'
+      )
+    ];
+    if (!targets.length) return;
+    const reveal = target => target.classList.add('is-inview');
+
+    if (!('IntersectionObserver' in window)) {
+      targets.forEach(reveal);
+      return;
+    }
+
+    const watcher = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        reveal(entry.target);
+        watcher.unobserve(entry.target);
+      }
+    }, { threshold: 0.15 });
+    targets.forEach(target => watcher.observe(target));
+
+    // A preference changed after load must not leave anything held back.
+    window.matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', event => {
+      document.documentElement.classList.toggle('motion', !event.matches);
+      if (!event.matches) targets.forEach(reveal);
+    });
+  })();
+</script>
 
 <script>
   // Two rows of feature cards glide past each other. Each row repeats its cards

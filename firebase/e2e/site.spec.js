@@ -1777,12 +1777,18 @@ test('reduced motion switches off the decorative animation', async ({ page }) =>
   const motion = await page.evaluate(() => {
     document.getElementById('repo-stats').hidden = false;
     const stat = document.querySelector('.stat');
+    const head = getComputedStyle(document.querySelector('#download .section-head'));
     return {
       rise: getComputedStyle(stat).animationName,
       duration: getComputedStyle(stat).transitionDuration,
       sheen: getComputedStyle(document.querySelector('.stats'), '::before').animationName,
       carousel: getComputedStyle(document.getElementById('feature-carousel')).scrollBehavior,
       htmlSmooth: getComputedStyle(document.documentElement).scrollBehavior,
+      armed: document.documentElement.classList.contains('motion'),
+      revealOpacity: head.opacity,
+      revealTransform: head.transform,
+      heroGlow: getComputedStyle(document.querySelector('.hero'), '::before').animationName,
+      heroTitle: getComputedStyle(document.querySelector('.hero h1')).animationName,
     };
   });
 
@@ -1793,6 +1799,37 @@ test('reduced motion switches off the decorative animation', async ({ page }) =>
     `the hover lift still animates over ${motion.duration}`,
   ).toBe(0);
   expect(motion.carousel, 'the carousel still smooth-scrolls').toBe('auto');
+  expect(motion.armed, 'reduced motion still armed the entrance machinery').toBe(false);
+  expect(motion.revealOpacity, 'a section is still held transparent').toBe('1');
+  expect(motion.revealTransform, 'a section is still held shifted down').toBe('none');
+  expect(motion.heroGlow, 'the hero glow still drifts').toBe('none');
+  expect(motion.heroTitle, 'the hero still animates in').toBe('none');
+});
+
+test('blocks below the fold slide in when the reader reaches them', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto('/');
+  const head = page.locator('#download .section-head');
+  const held = await head.evaluate((el) => ({
+    armed: document.documentElement.classList.contains('motion'),
+    revealed: el.classList.contains('is-inview'),
+    opacity: getComputedStyle(el).opacity,
+    hero: getComputedStyle(document.querySelector('.hero h1')).animationName,
+  }));
+  expect(held.armed, 'the motion class is missing, so nothing would animate').toBe(true);
+  expect(held.revealed, 'a below-the-fold block revealed while still off screen').toBe(false);
+  expect(parseFloat(held.opacity), 'the hidden pre-state never painted').toBe(0);
+  expect(held.hero, 'the hero never animated in').not.toBe('none');
+
+  await head.scrollIntoViewIfNeeded();
+  await expect(head, 'scrolling to the block never released it').toHaveClass(/is-inview/);
+  await expect
+    .poll(() => head.evaluate((el) => getComputedStyle(el).opacity))
+    .toBe('1');
+  expect(
+    await head.evaluate((el) => getComputedStyle(el).transform),
+    'the block never finished its slide',
+  ).toBe('none');
 });
 
 test('the layout never overflows sideways at any width', async ({ page }) => {
