@@ -6,6 +6,11 @@ on:
   pull_request:
     branches: [main]
     types: [opened, synchronize, reopened, ready_for_review]
+  # The three unit legs are the only required checks on main (ruleset
+  # 3279311), so the merge queue must run them too: without this trigger the
+  # queue evaluates a merge-group commit against no checks, waits out
+  # check_response_timeout_minutes and ejects every entry.
+  merge_group:
   workflow_call:
 
 permissions:
