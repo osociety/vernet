@@ -191,28 +191,14 @@
   .section-head h2 { font-size: clamp(1.7rem, 3.5vw, 2.3rem); margin: 0 0 14px; letter-spacing: -0.02em; }
   .section-head p { color: var(--ink-dim); font-size: 1.02rem; line-height: 1.6; margin: 0; }
 
-  .carousel-toolbar {
-    display: flex; align-items: center; justify-content: center;
-    margin-top: 12px;
-  }
-  .carousel-controls { display: flex; gap: 8px; flex-shrink: 0; }
-  .carousel-controls button {
-    display: grid; place-items: center; width: 40px; height: 40px;
-    padding: 0; border: 1px solid var(--card-border); border-radius: 6px;
-    background: var(--card); color: var(--ink); cursor: pointer;
-    transition: border-color 0.16s ease, background 0.16s ease, opacity 0.16s ease;
-  }
-  .carousel-controls button:hover:not(:disabled) { border-color: var(--purple-accent); background: rgba(160,107,255,0.1); }
-  .carousel-controls button:focus-visible { outline: 2px solid var(--purple-accent-2); outline-offset: 3px; }
-  .carousel-controls button:disabled { cursor: default; opacity: 0.4; }
-  .carousel-controls svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
   .feature-carousel {
     display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 40px) / 3); gap: 20px;
     overflow-x: auto; overscroll-behavior-inline: contain; padding: 4px 4px 16px;
-    scroll-padding-inline: 4px; scroll-snap-type: x mandatory; scrollbar-width: thin;
-    scrollbar-color: rgba(201,166,255,0.45) transparent;
+    scrollbar-width: none;
   }
-  .feature-carousel > .card { min-height: 230px; height: 100%; scroll-snap-align: start; }
+  .feature-carousel::-webkit-scrollbar { display: none; }
+  .feature-carousel > .card { min-height: 230px; height: 100%; }
+  .feature-carousel + .feature-carousel { margin-top: 20px; }
   @media (max-width: 820px) {
     .feature-carousel { grid-auto-columns: calc((100% - 20px) / 2); }
   }
@@ -222,7 +208,11 @@
     .card .icon svg { width: 60px; height: 60px; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .feature-carousel { scroll-behavior: auto; }
+    .feature-carousel {
+      scroll-behavior: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 4px;
+      scrollbar-width: thin; scrollbar-color: rgba(201,166,255,0.45) transparent;
+    }
+    .feature-carousel > .card { scroll-snap-align: start; }
   }
 
   .card {
@@ -794,6 +784,8 @@
         <h3>Wake on LAN</h3>
         <p>Send a Wake-on-LAN request to wake compatible devices on your network.</p>
       </div>
+    </div>
+    <div class="feature-carousel" id="feature-carousel-2" role="region" aria-roledescription="carousel" aria-label="More Vernet features" tabindex="0">
       <div class="card">
         <div class="icon"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="5" rx="1"/><rect x="2" y="17" width="8" height="5" rx="1"/><rect x="14" y="17" width="8" height="5" rx="1"/><path d="M12 7v5M6 17v-3h12v3"/></svg></div>
         <h3>Switch discovery</h3>
@@ -843,16 +835,6 @@
         <div class="icon"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/></svg></div>
         <h3>Privacy controls</h3>
         <p>Choose whether Vernet can use internet access and location permission. Your location stays on your device.</p>
-      </div>
-    </div>
-    <div class="carousel-toolbar">
-      <div class="carousel-controls" role="group" aria-label="Feature carousel controls">
-        <button type="button" data-carousel-step="-1" aria-label="Previous feature" aria-controls="feature-carousel" disabled>
-          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg>
-        </button>
-        <button type="button" data-carousel-step="1" aria-label="Next feature" aria-controls="feature-carousel">
-          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>
-        </button>
       </div>
     </div>
   </div>
@@ -1005,97 +987,144 @@
 </footer>
 
 <script>
-  const featureCarousel = document.getElementById('feature-carousel');
-  if (featureCarousel) {
-    const carouselButtons = document.querySelectorAll('[data-carousel-step]');
-    const interactionTargets = [featureCarousel, document.querySelector('.carousel-toolbar')];
+  // Two rows of feature cards glide past each other. Each row repeats its cards
+  // once (hidden from assistive tech) so the scroll can wrap without a seam, and
+  // the second row runs backwards so the pair never travel the same way.
+  const carouselRows = [
+    { element: document.getElementById('feature-carousel'), direction: 1 },
+    { element: document.getElementById('feature-carousel-2'), direction: -1 },
+  ].filter(row => row.element);
+
+  if (carouselRows.length) {
+    const SPEED = 20; // px per second
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    let pointerInside = false;
-    let focusInside = false;
+    const originals = row => [...row.element.querySelectorAll('.card:not([data-clone])')];
+    let paused = false;
     let pointerDown = false;
-    let rotationTimer;
+    let hovering = 0;
+    let focused = 0;
+    let lastFrame = 0;
 
-    const updateCarouselButtons = () => {
-      const atStart = featureCarousel.scrollLeft <= 1;
-      const atEnd = featureCarousel.scrollLeft + featureCarousel.clientWidth >= featureCarousel.scrollWidth - 1;
-      carouselButtons.forEach(button => {
-        button.disabled = button.dataset.carouselStep === '-1' ? atStart : atEnd;
-      });
+    // scrollLeft rounds to whole pixels, so a sub-pixel step read back from the
+    // element never accumulates. Each row carries its own float position instead.
+    const periodOf = row => {
+      if (row.period) return row.period;
+      const cards = originals(row);
+      const clone = row.element.querySelector('.card[data-clone]');
+      if (!clone || !cards.length) return 0;
+      const period = clone.getBoundingClientRect().left - cards[0].getBoundingClientRect().left;
+      if (period > 0) row.period = period;
+      return period;
     };
 
-    const scrollOneCard = (direction, behavior) => {
-      const firstCard = featureCarousel.querySelector('.card');
-      if (!firstCard) return;
-      const gap = parseFloat(getComputedStyle(featureCarousel).columnGap) || 0;
-      featureCarousel.scrollBy({
-        left: (firstCard.getBoundingClientRect().width + gap) * direction,
-        behavior
-      });
+    const setPaused = () => {
+      paused = pointerDown || hovering > 0 || focused > 0;
     };
 
-    const updateRotation = () => {
-      window.clearInterval(rotationTimer);
-      if (reducedMotion.matches || pointerInside || focusInside || pointerDown) return;
-
-      rotationTimer = window.setInterval(() => {
-        const atEnd = featureCarousel.scrollLeft + featureCarousel.clientWidth >= featureCarousel.scrollWidth - 1;
-        if (atEnd) {
-          featureCarousel.scrollTo({ left: 0, behavior: reducedMotion.matches ? 'auto' : 'smooth' });
-        } else {
-          scrollOneCard(1, reducedMotion.matches ? 'auto' : 'smooth');
-        }
-      }, 1500);
+    const addClones = row => {
+      originals(row).forEach(card => {
+        const clone = card.cloneNode(true);
+        clone.setAttribute('aria-hidden', 'true');
+        clone.setAttribute('data-clone', '');
+        row.element.appendChild(clone);
+      });
+      row.period = 0;
     };
 
-    const isInsideInteractionTarget = target =>
-      interactionTargets.some(element => element.contains(target));
+    const removeClones = row => {
+      row.element.querySelectorAll('.card[data-clone]').forEach(clone => clone.remove());
+      row.period = 0;
+    };
 
-    carouselButtons.forEach(button => {
-      button.addEventListener('click', () => {
-        scrollOneCard(Number(button.dataset.carouselStep), reducedMotion.matches ? 'auto' : 'smooth');
+    const applyMotionPreference = () => {
+      carouselRows.forEach(row => {
+        const hasClones = row.element.querySelector('.card[data-clone]');
+        if (reducedMotion.matches && hasClones) removeClones(row);
+        if (!reducedMotion.matches && !hasClones) addClones(row);
       });
-    });
+      if (reducedMotion.matches) {
+        carouselRows.forEach(row => {
+          row.position = 0;
+          row.element.scrollLeft = 0;
+        });
+        return;
+      }
+      carouselRows[0].position = carouselRows[0].element.scrollLeft;
+      const reverseRow = carouselRows[1];
+      if (reverseRow) {
+        // Starting on the seam shows the same cards as offset 0 while the row
+        // already travels rightward.
+        reverseRow.position = periodOf(reverseRow);
+        reverseRow.element.scrollLeft = Math.round(reverseRow.position);
+      }
+    };
 
-    if (window.matchMedia('(hover: hover)').matches) {
-      interactionTargets.forEach(element => element.addEventListener('mouseenter', () => {
-        pointerInside = true;
-        updateRotation();
-      }));
-      interactionTargets.forEach(element => element.addEventListener('mouseleave', event => {
-        pointerInside = isInsideInteractionTarget(event.relatedTarget);
-        updateRotation();
-      }));
-    }
+    const advance = (row, elapsed) => {
+      const period = periodOf(row);
+      row.position += row.direction * SPEED * elapsed;
+      if (period > 0) {
+        while (row.position >= period) row.position -= period;
+        while (row.position < 0) row.position += period;
+      }
+      row.element.scrollLeft = Math.round(row.position);
+    };
 
-    interactionTargets.forEach(element => {
+    const frame = now => {
+      const elapsed = lastFrame ? Math.min(now - lastFrame, 100) / 1000 : 0;
+      lastFrame = now;
+      if (!paused && !reducedMotion.matches) {
+        carouselRows.forEach(row => advance(row, elapsed));
+      }
+      window.requestAnimationFrame(frame);
+    };
+
+    carouselRows.forEach(row => {
+      const element = row.element;
+      if (window.matchMedia('(hover: hover)').matches) {
+        element.addEventListener('mouseenter', () => {
+          hovering += 1;
+          setPaused();
+        });
+        element.addEventListener('mouseleave', () => {
+          hovering = Math.max(0, hovering - 1);
+          setPaused();
+        });
+      }
       element.addEventListener('focusin', () => {
-        focusInside = true;
-        updateRotation();
+        focused += 1;
+        setPaused();
       });
       element.addEventListener('focusout', event => {
-        if (!isInsideInteractionTarget(event.relatedTarget)) {
-          focusInside = false;
-          updateRotation();
+        if (!element.contains(event.relatedTarget)) {
+          focused = Math.max(0, focused - 1);
+          setPaused();
         }
       });
+      element.addEventListener('pointerdown', () => {
+        pointerDown = true;
+        setPaused();
+      }, { passive: true });
+      // While parked, a drag or arrow key moves the row: take its position back.
+      element.addEventListener('scroll', () => {
+        if (paused || reducedMotion.matches) row.position = element.scrollLeft;
+      }, { passive: true });
     });
-    featureCarousel.addEventListener('pointerdown', () => {
-      pointerDown = true;
-      updateRotation();
-    }, { passive: true });
-    window.addEventListener('pointerup', () => {
+
+    const releasePointer = () => {
       pointerDown = false;
-      updateRotation();
-    }, { passive: true });
-    window.addEventListener('pointercancel', () => {
-      pointerDown = false;
-      updateRotation();
-    }, { passive: true });
-    featureCarousel.addEventListener('scroll', updateCarouselButtons, { passive: true });
-    window.addEventListener('resize', updateCarouselButtons);
-    reducedMotion.addEventListener('change', updateRotation);
-    updateCarouselButtons();
-    updateRotation();
+      setPaused();
+    };
+    window.addEventListener('pointerup', releasePointer, { passive: true });
+    window.addEventListener('pointercancel', releasePointer, { passive: true });
+    window.addEventListener('resize', () => {
+      carouselRows.forEach(row => {
+        row.period = 0;
+      });
+    });
+    reducedMotion.addEventListener('change', applyMotionPreference);
+
+    applyMotionPreference();
+    window.requestAnimationFrame(frame);
   }
 
   const repositoryApi = 'https://api.github.com/repos/osociety/vernet';
