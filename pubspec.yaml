@@ -75,7 +75,7 @@ dependencies:
 
 dev_dependencies:
   # Testing utilities for BLoC pattern
-  bloc_test: ^10.0.0
+  bloc_test: ^10.0.1
   # A build system for Dart code generation and modular compilation.
   build_runner: ^2.4.9
 
