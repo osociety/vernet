@@ -40,5 +40,18 @@ jobs:
       - name: Check published copy for unqualified claims
         run: dart run scripts/check_store_claims.dart --check
 
+      # desktop-file-validate is only packaged for Linux, and the launcher is
+      # the Snap Store's only per-locale surface. snapd expands ${SNAP} at
+      # install time, so validate the rendered path the shell sees: the raw
+      # placeholder reads as a relative icon path and fails the check.
+      - name: Validate the snap desktop entry
+        if: matrix.os == 'ubuntu'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y desktop-file-utils
+          sed 's|[$]{SNAP}|/snap/vernet/current|g' snap/gui/vernet.desktop \
+            > /tmp/vernet.desktop
+          desktop-file-validate /tmp/vernet.desktop
+
       - name: Run unit tests
         run: flutter test
