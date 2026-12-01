@@ -423,7 +423,7 @@ test('release history lists the newest stable builds with their artifacts', asyn
     await expect(
       stats.locator(`[data-repo-stat="${key}"]`),
       `stat ${key} never filled`,
-    ).toHaveText(/^[\d,]+$/);
+    ).toHaveText(/^[\d,]+(?:\.\d+)?[kKmM]?$/);
   }
 
   // The band is a top-of-page proof, not a footer decoration: it left the
@@ -512,7 +512,7 @@ test('page boots without script errors', async ({ page }) => {
     // GitHub call reaches this handler as a bare "status of 403" — Chromium puts
     // the URL in the message location, never in the text.
     const where = message.text() + (message.location()?.url ?? '');
-    if (/api\.github\.com|cdn\.simpleicons\.org/.test(where)) return;
+    if (/api\.github\.com|img\.shields\.io|cdn\.simpleicons\.org/.test(where)) return;
     errors.push(message.text());
   });
 
@@ -1472,23 +1472,28 @@ test('Hosting applies the cache policy firebase.json declares', async ({ request
 // Resilience: the page without its third-party calls, and without motion
 // ---------------------------------------------------------------------------
 
-test('the page still offers downloads when the GitHub API is unreachable', async ({ page }) => {
+test('the page still offers downloads when every stats source is unreachable', async ({
+  page,
+}) => {
   const errors = [];
   page.on('pageerror', (error) => errors.push(String(error)));
   page.on('console', (message) => {
     if (message.type() !== 'error') return;
     // Chromium logs an aborted request as `Failed to load resource: ERR_FAILED`
     // and puts the URL in the message location, not the text.
-    if (/api\.github\.com/.test(message.text() + (message.location()?.url ?? ''))) return;
+    if (/api\.github\.com|img\.shields\.io/.test(message.text() + (message.location()?.url ?? '')))
+      return;
     errors.push(message.text());
   });
   await page.route('**api.github.com/**', (route) => route.abort());
+  await page.route('**img.shields.io/**', (route) => route.abort());
 
   await page.goto('/');
   await page.waitForLoadState('networkidle');
 
   // The band is reveal-on-data. Showing `–` placeholders for numbers nobody asked
-  // a server for would advertise a broken site, so the whole strip collapses.
+  // a server for would advertise a broken site, so with both sources down the
+  // whole strip collapses.
   const band = page.locator('#repo-stats');
   await expect(band, 'the stats band revealed itself without its numbers').toBeHidden();
   expect(
@@ -1520,6 +1525,35 @@ test('the page still offers downloads when the GitHub API is unreachable', async
   await expect(page.locator('.hero .cta-row a').first()).toBeVisible();
 
   expect(errors, 'the failed lookups raised uncaught errors:\n' + errors.join('\n')).toEqual([]);
+});
+
+test('the stats band falls back to the badge mirror when the GitHub API is spent', async ({
+  page,
+}) => {
+  // The unauthenticated API allows sixty calls an hour per IP address, and a
+  // shared network spends that before a reader arrives. The mirror reads the
+  // same public counts on its own quota, so the band still opens.
+  await page.route('**api.github.com/**', (route) => route.abort());
+  await page.route('**img.shields.io/**', (route) => {
+    const url = route.request().url();
+    const value = url.includes('/stars/') ? '583' : url.includes('/forks/') ? '55' : '31k';
+    return route.fulfill({
+      contentType: 'application/json',
+      headers: { 'access-control-allow-origin': '*' },
+      body: JSON.stringify({ name: 'stat', label: 'stat', value, message: value }),
+    });
+  });
+
+  await page.goto('/');
+  const band = page.locator('#repo-stats');
+  await expect(band, 'the mirror answered but the band stayed shut').toBeVisible();
+  await expect(
+    page.locator('[data-repo-stat="stars"]'),
+    'stars never took the mirror value',
+  ).toHaveText('583');
+  await expect(page.locator('[data-repo-stat="forks"]')).toHaveText('55');
+  // Shields rounds big totals to "31k"-style text; the slot must accept that.
+  await expect(page.locator('[data-repo-stat="downloads"]')).toHaveText('31k');
 });
 
 test('release history survives a reload after the GitHub API goes quiet', async ({ page }) => {

@@ -1215,6 +1215,38 @@
     else rolling.push([slot, value]);
   };
 
+  // A spent shared-IP quota used to collapse the band. shields.io reads the same
+  // public counts on its own upstream quota, so the band can still open when the
+  // API refuses — at the cost of shields rounding large totals ("31k").
+  const repoStatBadges = {
+    stars: 'https://img.shields.io/github/stars/osociety/vernet.json',
+    forks: 'https://img.shields.io/github/forks/osociety/vernet.json',
+    downloads: 'https://img.shields.io/github/downloads/osociety/vernet/total.json'
+  };
+
+  const setBadgeStat = (key, value) => {
+    const slot = document.querySelector(`[data-repo-stat="${key}"]`);
+    const text = typeof value === 'string' ? value.trim() : '';
+    // An exact count from the API or the release sum outranks a rounded badge.
+    if (!slot || !text || slot.textContent.trim() !== '\u2013') return;
+    slot.textContent = text;
+    statsBand.hidden = false;
+  };
+
+  const loadBadgeStats = (keys = Object.keys(repoStatBadges)) => {
+    for (const key of keys) {
+      const url = repoStatBadges[key];
+      if (!url) continue;
+      fetch(url)
+        .then(response => {
+          if (!response.ok) throw new Error(`${url} lookup failed`);
+          return response.json();
+        })
+        .then(badge => setBadgeStat(key, badge.value || badge.message))
+        .catch(() => {});
+    }
+  };
+
   const fileSize = bytes => (typeof bytes === 'number' && Number.isFinite(bytes)
     ? `${(bytes / 1048576).toFixed(1)} MB`
     : '');
@@ -1383,6 +1415,9 @@
       saveReleaseCache(releases);
     })
     .catch(() => {
+      // The release sum feeds the downloads slot; with the API quiet, the badge
+      // mirror still knows the repository total.
+      loadBadgeStats(['downloads']);
       const cached = readReleaseCache();
       if (cached) {
         renderReleases(cached, { live: false });
@@ -1406,7 +1441,7 @@
       setRepoStat('stars', repo.stargazers_count);
       setRepoStat('forks', repo.forks_count);
     })
-    .catch(() => {});
+    .catch(() => loadBadgeStats(['stars', 'forks']));
 </script>
 
 </body>
