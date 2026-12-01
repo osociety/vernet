@@ -22,9 +22,9 @@ void main() {
     });
 
     test('falls back to English for a locale the app does not ship', () {
-      expect(stringsForLocale(const Locale('ko')), isA<AppLocalizationsEn>());
+      expect(stringsForLocale(const Locale('sw')), isA<AppLocalizationsEn>());
       expect(
-        stringsForLocale(const Locale('th', 'TH')),
+        stringsForLocale(const Locale('ka', 'GE')),
         isA<AppLocalizationsEn>(),
       );
     });
@@ -48,7 +48,7 @@ void main() {
     test('matches by language code across the device preference list', () {
       expect(
           resolveSystemLocale(const [Locale('de', 'AT')]), const Locale('de'));
-      expect(resolveSystemLocale(const [Locale('ko'), Locale('en', 'GB')]),
+      expect(resolveSystemLocale(const [Locale('sw'), Locale('en', 'GB')]),
           const Locale('en'));
     });
 
@@ -59,11 +59,11 @@ void main() {
 
     test('returns English when the device language is not shipped', () {
       // supportedLocales starts with Arabic because gen-l10n orders it by ARB
-      // filename, so Flutter's own fallback would answer a Korean device in
+      // filename, so Flutter's own fallback would answer a Swahili device in
       // Arabic. This is the rule lib/main.dart hands to the widget tree.
-      expect(resolveSystemLocale(const [Locale('ko')]), const Locale('en'));
+      expect(resolveSystemLocale(const [Locale('sw')]), const Locale('en'));
       expect(
-          resolveSystemLocale(const [Locale('th', 'TH')]), const Locale('en'));
+          resolveSystemLocale(const [Locale('ka', 'GE')]), const Locale('en'));
       expect(resolveSystemLocale(const []), const Locale('en'));
     });
   });

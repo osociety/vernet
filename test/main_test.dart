@@ -114,13 +114,13 @@ void main() {
       expect(MyApp.navigatorKey.currentState, isNotNull);
     });
 
-    // gen-l10n orders supportedLocales by ARB filename, so German is first and
-    // Flutter's own fallback would render a Russian or Polish system in German
-    // while appStrings() handed out English. The entry point resolves it now.
+    // gen-l10n orders supportedLocales by ARB filename, so Arabic is first and
+    // Flutter's own fallback would render a Swahili or Georgian system in
+    // Arabic while appStrings() handed out English. The entry point resolves it.
     testWidgets(
         'an unsupported system language renders English, not the first bundle',
         (tester) async {
-      tester.platformDispatcher.localesTestValue = const [Locale('ko')];
+      tester.platformDispatcher.localesTestValue = const [Locale('sw')];
       addTearDown(tester.platformDispatcher.clearLocalesTestValue);
 
       await tester.pumpWidget(const MyApp(null));

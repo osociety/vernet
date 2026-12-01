@@ -406,10 +406,13 @@ New copy enters as an English key in `app_en.arb`. Every shipped locale must
 then carry the same key set (`test/l10n/arb_parity_test.dart`), and a value
 still equal to English fails that locale's label gate
 (`test/l10n/<language>_label_test.dart`) unless the term is allowlisted there,
-so a locale with an untranslated string cannot ship. Thirteen locales ship
+so a locale with an untranslated string cannot ship. Thirty locales ship
 besides English: German, Hindi, Spanish, Portuguese, French, Indonesian,
-Russian, Chinese, Japanese, Arabic, Bengali, Marathi and Urdu; Arabic and Urdu
-render right to left from the same widget tree.
+Russian, Chinese, Japanese, Arabic, Bengali, Marathi, Urdu, Italian, Dutch,
+Polish, Turkish, Vietnamese, Korean, Thai, Ukrainian, Czech, Danish, Finnish,
+Hebrew, Hungarian, Norwegian, Romanian, Slovak and Swedish — every Google Play
+and Microsoft Store listing language, plus Bengali and Marathi. Arabic, Urdu
+and Hebrew render right to left from the same widget tree.
 `dart run scripts/localise/localise.dart` diffs the template against the
 latest release tag and writes per-locale drafts under `lib/l10n/drafts/` —
 gitignored, never compiled, and merged into the ARB files by a translator;

@@ -63,6 +63,23 @@ const Map<String, String> kLanguageNames = {
   'bn': 'বাংলা',
   'mr': 'मराठी',
   'ur': 'اردو',
+  'it': 'Italiano',
+  'nl': 'Nederlands',
+  'pl': 'Polski',
+  'tr': 'Türkçe',
+  'vi': 'Tiếng Việt',
+  'ko': '한국어',
+  'th': 'ไทย',
+  'uk': 'Українська',
+  'cs': 'Čeština',
+  'da': 'Dansk',
+  'fi': 'Suomi',
+  'he': 'עברית',
+  'hu': 'Magyar',
+  'no': 'Norsk',
+  'ro': 'Română',
+  'sk': 'Slovenčina',
+  'sv': 'Svenska',
 };
 
 String languageName(Locale locale) =>
