@@ -1,0 +1,3 @@
+Vernet spricht jetzt 31 Sprachen, und in den Einstellungen kannst du deine wählen.
+Neue Darstellungseinstellungen bringen AMOLED-Schwarz, Schriftgröße, Kompaktmodus und hohen Kontrast.
+Der Linux-Desktop-Eintrag folgt jetzt deiner Sprache.

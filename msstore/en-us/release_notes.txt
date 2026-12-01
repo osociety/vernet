@@ -1,7 +1,2 @@
-Cameras are detected and get their own tab and page.
-Devices are rated by risk, and risky open ports are listed.
-Each scan gets a network health report and grade.
-Findings lower the network score and include fix steps.
-The device list shows open-port counts, with All, Devices and Cameras filters.
-Settings are grouped and can be reset in one tap.
-Numbers follow the separators of your language.
+Vernet now speaks 31 languages, and you can pick yours in settings.
+New appearance settings add an AMOLED black theme, text size, compact mode and high contrast.
