@@ -4784,36 +4784,16 @@
   "@whatsNewReleaseLink": {
     "description": "Link at the foot of the release-notes dialog that opens the running build's own GitHub release page, where the full asset list and the discussion live."
   },
-  "changelogCameraDetection": "Cameras are detected and get their own tab and page",
-  "@changelogCameraDetection": {
+  "changelogLanguages": "Vernet now speaks 31 languages, and you can pick yours in settings",
+  "@changelogLanguages": {
     "description": "What's New release-note bullet."
   },
-  "changelogDeviceRisk": "Devices are rated by risk, and risky open ports are listed",
-  "@changelogDeviceRisk": {
+  "changelogAppearance": "New appearance settings add an AMOLED black theme, text size, compact mode and high contrast",
+  "@changelogAppearance": {
     "description": "What's New release-note bullet."
   },
-  "changelogHealthReport": "Each scan gets a network health report and grade",
-  "@changelogHealthReport": {
-    "description": "What's New release-note bullet."
-  },
-  "changelogFindingFixes": "Findings lower the network score and include fix steps",
-  "@changelogFindingFixes": {
-    "description": "What's New release-note bullet."
-  },
-  "changelogScanFilters": "The device list shows open-port counts and All, Devices and Cameras filters",
-  "@changelogScanFilters": {
-    "description": "What's New release-note bullet."
-  },
-  "changelogSettingsReset": "Settings are grouped and can be reset in one tap",
-  "@changelogSettingsReset": {
-    "description": "What's New release-note bullet."
-  },
-  "changelogLocaleNumbers": "Numbers follow the separators of your language",
-  "@changelogLocaleNumbers": {
-    "description": "What's New release-note bullet."
-  },
-  "changelogIosScanFixes": "The iOS status bar is back and scans no longer hang on mDNS",
-  "@changelogIosScanFixes": {
+  "changelogSnapLanguage": "The Linux desktop entry now follows your language",
+  "@changelogSnapLanguage": {
     "description": "What's New release-note bullet."
   },
   "commonCouldNotLaunch": "Could not launch {url}",
