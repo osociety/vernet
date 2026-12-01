@@ -23,7 +23,7 @@ dependencies:
   flutter:
     sdk: flutter
   # Bloc for state management, replace StatefulWidget
-  flutter_bloc: ^9.1.1
+  flutter_bloc: ^9.1.2
   # A cross platform plugin for displaying local notifications.
   flutter_local_notifications: ^23.0.4
   # Delegates that provide the Material/Cupertino localization data gen-l10n relies on.
