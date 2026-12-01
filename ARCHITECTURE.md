@@ -446,6 +446,14 @@ Possible patterns:
 
 State objects should remain independent from networking logic.
 
+The appearance settings — theme, AMOLED surfaces, text size, compact mode and
+high contrast — live in `lib/providers/dark_theme_provider.dart` and persist
+through `lib/helper/dark_theme_preference.dart`. `MyApp` builds the theme with
+`createSemanticTheme(..., amoled:, highContrast:, compact:)` and wraps the
+navigator in a `MediaQuery` whose `ScaledTextScaler` multiplies the platform
+accessibility scale, so the in-app text size composes with it instead of
+replacing it.
+
 ------------------------------------------------------------------------
 
 # Data Flow

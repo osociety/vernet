@@ -142,6 +142,7 @@ class _SettingsCategoryPageState extends State<SettingsCategoryPage> {
             ThemePreference.system => l10n.themeSystem,
             ThemePreference.dark => l10n.themeDark,
             ThemePreference.light => l10n.themeLight,
+            ThemePreference.amoled => l10n.themeAmoled,
           }),
           onTap: () async {
             await showDialog(
@@ -196,6 +197,39 @@ class _SettingsCategoryPageState extends State<SettingsCategoryPage> {
               ),
             ),
           ],
+        ),
+      ),
+      _settingDropdown<FontSizePreference>(
+        rowKey: WidgetKey.fontSizeTile,
+        title: l10n.settingsFontSize,
+        subtitle: l10n.settingsFontSizeDesc,
+        value: themeChange.fontSize,
+        options: FontSizePreference.values,
+        labelOf: (size) => switch (size) {
+          FontSizePreference.small => l10n.fontSizeSmall,
+          FontSizePreference.standard => l10n.fontSizeDefault,
+          FontSizePreference.large => l10n.fontSizeLarge,
+        },
+        onSelected: (size) async {
+          themeChange.fontSize = size;
+        },
+      ),
+      Card(
+        child: SwitchListTile(
+          key: WidgetKey.compactModeSwitch.key,
+          title: Text(l10n.settingsCompactMode),
+          subtitle: Text(l10n.settingsCompactModeDesc),
+          value: themeChange.compactMode,
+          onChanged: (enabled) => themeChange.compactMode = enabled,
+        ),
+      ),
+      Card(
+        child: SwitchListTile(
+          key: WidgetKey.highContrastSwitch.key,
+          title: Text(l10n.settingsHighContrast),
+          subtitle: Text(l10n.settingsHighContrastDesc),
+          value: themeChange.highContrast,
+          onChanged: (enabled) => themeChange.highContrast = enabled,
         ),
       ),
       _sectionHeader(context, l10n.settingsSectionAbout),

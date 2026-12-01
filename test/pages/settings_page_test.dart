@@ -202,6 +202,9 @@ void main() {
       await AppSettings.instance.setAutoTrustNewDevices(true);
       await AppSettings.instance.setNotifyUntrustedDevices(false);
       theme.themePref = ThemePreference.dark;
+      theme.fontSize = FontSizePreference.large;
+      theme.compactMode = true;
+      theme.highContrast = true;
       locale.locale = const Locale('de');
       await tester.pumpAndSettle();
 
@@ -231,7 +234,16 @@ void main() {
       expect(settings.autoTrustNewDevices, isFalse);
       expect(settings.notifyUntrustedDevices, isTrue);
       expect(theme.themePref, ThemePreference.system);
+      expect(theme.fontSize, FontSizePreference.standard);
+      expect(theme.compactMode, isFalse);
+      expect(theme.highContrast, isFalse);
       expect(locale.locale, isNull);
+
+      final prefs = await SharedPreferences.getInstance();
+      expect(prefs.getString('THEMESTATUS_NEW'), 'system');
+      expect(prefs.getString('FONTSTATUS'), 'standard');
+      expect(prefs.getBool('COMPACTMODESTATUS'), isFalse);
+      expect(prefs.getBool('HIGHCONTRASTSTATUS'), isFalse);
     });
 
     testWidgets('lays out the scan behavior rows at phone width',
@@ -397,7 +409,7 @@ void main() {
       await tester.tap(find.byKey(WidgetKey.settingsGeneralCategory.key));
       await tester.pumpAndSettle();
       final tile = find.byKey(WidgetKey.donateSettingsTile.key);
-      await tester.ensureVisible(tile);
+      await tester.scrollUntilVisible(tile, 120);
       await tester.tap(tile);
       await tester.pumpAndSettle();
 
@@ -482,6 +494,12 @@ void main() {
       await tester.pumpAndSettle();
       expect(themeProvider.themePref, ThemePreference.light);
 
+      await tester.tap(find.byKey(WidgetKey.amoledThemeRadioButton.key));
+      await tester.pumpAndSettle();
+      expect(themeProvider.themePref, ThemePreference.amoled);
+      expect(themeProvider.amoled, isTrue);
+      expect(themeProvider.darkTheme, isTrue);
+
       await tester.tap(find.byKey(WidgetKey.systemThemeRadioButton.key));
       await tester.pumpAndSettle();
       expect(themeProvider.themePref, ThemePreference.system);
@@ -489,6 +507,69 @@ void main() {
       Navigator.of(tester.element(find.byType(ThemeDialog))).pop();
       await tester.pumpAndSettle();
       expect(find.text(l10nEn().themeSystem), findsOneWidget);
+    });
+
+    testWidgets('font size, compact mode and high contrast apply and persist',
+        (tester) async {
+      SharedPreferences.setMockInitialValues({});
+      AppSettings.instance.resetForTesting();
+      final themeProvider = DarkThemeProvider();
+
+      tester.view.physicalSize = const Size(800, 1200);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+
+      await tester.pumpWidget(
+        MultiProvider(
+          providers: [
+            ChangeNotifierProvider<DarkThemeProvider>.value(
+              value: themeProvider,
+            ),
+            ChangeNotifierProvider(create: (_) => LocaleProvider()),
+          ],
+          child: const MaterialApp(
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
+            home: SettingsPage(),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.byKey(WidgetKey.settingsGeneralCategory.key));
+      await tester.pumpAndSettle();
+
+      final fontSizeTile = find.byKey(WidgetKey.fontSizeTile.key);
+      await tester.scrollUntilVisible(fontSizeTile, 120);
+      await tester.pumpAndSettle();
+      await tester.tap(
+        find.descendant(
+          of: fontSizeTile,
+          matching: find.byType(DropdownButton<FontSizePreference>),
+        ),
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(l10nEn().fontSizeLarge).last);
+      await tester.pumpAndSettle();
+      expect(themeProvider.fontSize, FontSizePreference.large);
+
+      final compactSwitch = find.byKey(WidgetKey.compactModeSwitch.key);
+      await tester.scrollUntilVisible(compactSwitch, 120);
+      await tester.tap(compactSwitch);
+      await tester.pumpAndSettle();
+      expect(themeProvider.compactMode, isTrue);
+
+      final contrastSwitch = find.byKey(WidgetKey.highContrastSwitch.key);
+      await tester.scrollUntilVisible(contrastSwitch, 120);
+      await tester.tap(contrastSwitch);
+      await tester.pumpAndSettle();
+      expect(themeProvider.highContrast, isTrue);
+
+      final prefs = await SharedPreferences.getInstance();
+      expect(prefs.getString('FONTSTATUS'), 'large');
+      expect(prefs.getBool('COMPACTMODESTATUS'), isTrue);
+      expect(prefs.getBool('HIGHCONTRASTSTATUS'), isTrue);
     });
 
     testWidgets('What’s New tile opens the current release notes',
@@ -515,7 +596,7 @@ void main() {
       await tester.tap(find.byKey(WidgetKey.settingsGeneralCategory.key));
       await tester.pumpAndSettle();
       final tile = find.byKey(WidgetKey.whatsNewSettingsTile.key);
-      await tester.ensureVisible(tile);
+      await tester.scrollUntilVisible(tile, 120);
       await tester.tap(tile);
       await tester.pumpAndSettle();
 
@@ -553,7 +634,9 @@ void main() {
       await tester.tap(find.byKey(WidgetKey.settingsGeneralCategory.key));
       await tester.pumpAndSettle();
       final aboutTile = find.text('About');
+      await tester.scrollUntilVisible(aboutTile, 120);
       await tester.ensureVisible(aboutTile);
+      await tester.pumpAndSettle();
       await tester.tap(aboutTile);
       await tester.pumpAndSettle();
     }

@@ -209,6 +209,10 @@ void main() {
         );
         await tester.pumpAndSettle();
         expect(find.byType(ThemeDialog), findsOneWidget);
+        expect(
+          find.byKey(WidgetKey.amoledThemeRadioButton.key),
+          findsOneWidget,
+        );
       });
     });
   });

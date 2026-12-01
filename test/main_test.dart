@@ -16,6 +16,7 @@ import 'package:vernet/pages/settings_page.dart';
 import 'package:vernet/providers/dark_theme_provider.dart';
 import 'package:vernet/providers/locale_provider.dart';
 import 'package:vernet/repository/notification_service.dart';
+import 'package:vernet/utils/scaled_text_scaler.dart';
 
 import 'helpers/test_helpers.dart';
 
@@ -112,6 +113,25 @@ void main() {
       await pumpVisibleFrame(tester);
 
       expect(MyApp.navigatorKey.currentState, isNotNull);
+    });
+
+    testWidgets('stored font size scales text on top of the platform scaler',
+        (tester) async {
+      SharedPreferences.setMockInitialValues({
+        'FONTSTATUS': FontSizePreference.large.name,
+      });
+
+      await tester.pumpWidget(const MyApp(null));
+      await pumpVisibleFrame(tester);
+      await tester.pump();
+
+      final context = tester.element(find.byType(TabBarPage));
+      final scaler = MediaQuery.textScalerOf(context);
+      expect(scaler, isA<ScaledTextScaler>());
+      expect(
+        scaler.scale(10),
+        closeTo(10 * FontSizePreference.large.scale, 0.001),
+      );
     });
 
     // gen-l10n orders supportedLocales by ARB filename, so Arabic is first and

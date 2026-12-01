@@ -102,8 +102,11 @@ class _SettingsPageState extends State<SettingsPage> {
 
     await AppSettings.instance.resetAllSettings();
     if (!mounted) return;
-    Provider.of<DarkThemeProvider>(context, listen: false).themePref =
-        ThemePreference.system;
+    final appearance = Provider.of<DarkThemeProvider>(context, listen: false);
+    appearance.themePref = ThemePreference.system;
+    appearance.fontSize = FontSizePreference.standard;
+    appearance.compactMode = false;
+    appearance.highContrast = false;
     Provider.of<LocaleProvider>(context, listen: false).locale = null;
     setState(() {});
   }
