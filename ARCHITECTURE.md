@@ -584,7 +584,7 @@ ad-free or free of tracking unless that sentence names the build the claim is
 true of. A single unqualified line would be a false statement about the Play
 bundle and an under-statement about F-Droid's, so the check is on placement,
 which a script can decide, and not on truth, which it cannot. It runs in the
-unit matrix on every pull request, because a publish lane only reports the
+unit-test leg on every pull request, because a publish lane only reports the
 problem after the copy is already live.
 
 An update replaces the whole submission, so a locale that git does not declare

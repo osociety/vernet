@@ -6,9 +6,9 @@ on:
   pull_request:
     branches: [main]
     types: [opened, synchronize, reopened, ready_for_review]
-  # The three unit legs are the only required checks on main (ruleset
-  # 3279311), so the merge queue must run them too: without this trigger the
-  # queue evaluates a merge-group commit against no checks, waits out
+  # The ubuntu unit leg is the only required check on main (ruleset 3279311),
+  # so the merge queue must run it too: without this trigger the queue evaluates
+  # a merge-group commit against no checks, waits out
   # check_response_timeout_minutes and ejects every entry.
   merge_group:
   workflow_call:
@@ -32,6 +32,10 @@ jobs:
   # simulator and a coverage run all cost more than the suite that would have
   # failed them, and a needed job that fails skips the legs below it because
   # the implicit `success()` still applies to a job that lists `needs`.
+  # A pull request or merge-queue batch runs the ubuntu leg only; a push to main
+  # runs all three, so the ruleset on main must require `Unit tests and analysis
+  # / Unit Tests on ubuntu` alone or pull requests wait forever on checks that
+  # never start.
   unit-tests:
     name: Unit tests and analysis
     if: github.event_name != 'pull_request' || github.event.pull_request.draft == false
@@ -61,9 +65,9 @@ jobs:
     # runtime leg green). Re-add `|| github.event_name == 'pull_request'`
     # temporarily when a workflow or prepare_ios_simulator.sh change needs
     # validating before it reaches main.
-    # Advisory either way: the ruleset on main requires only the three
-    # `Unit tests and analysis` legs, and no release job lists this leg in
-    # `needs`.
+    # Advisory either way: the ruleset on main requires only the
+    # `Unit tests and analysis` ubuntu leg, and no release job lists this leg
+    # in `needs`.
     if: github.event_name == 'push'
     uses: ./.github/workflows/ios-integration-test.yml
     secrets: inherit
