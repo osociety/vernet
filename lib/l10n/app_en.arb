@@ -377,6 +377,50 @@
   "@themeLight": {
     "description": "Light appearance option."
   },
+  "themeAmoled": "AMOLED black",
+  "@themeAmoled": {
+    "description": "AMOLED appearance option that paints surfaces pure black."
+  },
+  "themeAmoledDesc": "Pure black backgrounds for OLED screens.",
+  "@themeAmoledDesc": {
+    "description": "Explains what the AMOLED theme changes."
+  },
+  "settingsFontSize": "Font size",
+  "@settingsFontSize": {
+    "description": "Settings row title for the app text size."
+  },
+  "settingsFontSizeDesc": "Scales the app text. System accessibility scaling still applies.",
+  "@settingsFontSizeDesc": {
+    "description": "Explains that the text size composes with the system accessibility scale."
+  },
+  "fontSizeSmall": "Small",
+  "@fontSizeSmall": {
+    "description": "Small text size option."
+  },
+  "fontSizeDefault": "Default",
+  "@fontSizeDefault": {
+    "description": "Default text size option."
+  },
+  "fontSizeLarge": "Large",
+  "@fontSizeLarge": {
+    "description": "Large text size option."
+  },
+  "settingsCompactMode": "Compact mode",
+  "@settingsCompactMode": {
+    "description": "Settings switch title for the denser layout."
+  },
+  "settingsCompactModeDesc": "Denser lists and controls, made for desktop and tablet windows.",
+  "@settingsCompactModeDesc": {
+    "description": "Explains what the compact layout is for."
+  },
+  "settingsHighContrast": "High contrast",
+  "@settingsHighContrast": {
+    "description": "Settings switch title for high contrast mode."
+  },
+  "settingsHighContrastDesc": "Stronger text, borders and critical colors.",
+  "@settingsHighContrastDesc": {
+    "description": "Explains what high contrast mode changes."
+  },
   "settingsGeneral": "App preferences",
   "@settingsGeneral": {
     "description": "Category for appearance, language, and app information."
@@ -411,7 +455,7 @@
   },
   "settingsSectionAppearance": "Appearance & language",
   "@settingsSectionAppearance": {
-    "description": "Group heading for theme and language preferences."
+    "description": "Group heading for theme, text size, layout and language preferences."
   },
   "settingsSectionAbout": "About & support",
   "@settingsSectionAbout": {

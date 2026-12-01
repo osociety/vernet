@@ -87,7 +87,10 @@ class AdaptiveListTile extends StatelessWidget {
           trailing: trailing,
           onTap: onTap,
           padding: EdgeInsets.symmetric(
-            vertical: minVerticalPadding ?? (dense ?? false ? 10 : 5),
+            // CupertinoListTile ignores the Material visual density the
+            // compact mode sets on the theme, so the row spacing carries it.
+            vertical: minVerticalPadding ??
+                (themeChange.compactMode ? 2 : ((dense ?? false) ? 10 : 5)),
           ),
         ),
       ),

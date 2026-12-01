@@ -62,6 +62,18 @@ class _ThemeDialogState extends State<ThemeDialog> {
               },
             ),
           ),
+          AdaptiveListTile(
+            title: Text(context.l10n.themeAmoled),
+            subtitle: Text(context.l10n.themeAmoledDesc),
+            leading: AdaptiveRadioButton<ThemePreference>(
+              key: WidgetKey.amoledThemeRadioButton.key,
+              value: ThemePreference.amoled,
+              groupValue: themeChange.themePref,
+              onChanged: (value) {
+                themeChange.themePref = ThemePreference.amoled;
+              },
+            ),
+          ),
         ],
       ),
       actions: const [],

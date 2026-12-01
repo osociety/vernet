@@ -44,6 +44,7 @@ import 'package:vernet/ui/adaptive/shell_chrome.dart';
 import 'package:vernet/ui/semantic_colors.dart';
 import 'package:vernet/utils/app_strings.dart';
 import 'package:vernet/utils/localization.dart';
+import 'package:vernet/utils/scaled_text_scaler.dart';
 import 'package:vernet/values/build_flavor.dart';
 import 'package:vernet/values/globals.dart' as globals;
 
@@ -135,7 +136,7 @@ class _MyAppState extends State<MyApp> {
         (_) => _handleNotificationTap(launchPayload),
       );
     }
-    getCurrentAppTheme();
+    getCurrentAppearance();
     getCurrentAppLocale();
   }
 
@@ -202,9 +203,8 @@ class _MyAppState extends State<MyApp> {
     }
   }
 
-  Future<void> getCurrentAppTheme() async {
-    themeChangeProvider.themePref =
-        await themeChangeProvider.darkThemePreference.getTheme();
+  Future<void> getCurrentAppearance() async {
+    await themeChangeProvider.loadPreferences();
   }
 
   Future<void> getCurrentAppLocale() async {
@@ -236,7 +236,26 @@ class _MyAppState extends State<MyApp> {
               }
             },
             title: 'Vernet',
-            theme: createSemanticTheme(theme.darkTheme),
+            theme: createSemanticTheme(
+              theme.darkTheme,
+              amoled: theme.amoled,
+              highContrast: theme.highContrast,
+              compact: theme.compactMode,
+            ),
+            // The in-app text size multiplies the platform scaler, so the
+            // device accessibility scale keeps applying on top of it.
+            builder: (context, child) {
+              if (child == null) return const SizedBox.shrink();
+              final media = MediaQuery.of(context);
+              final scale = theme.fontSize.scale;
+              if (scale == 1.0) return child;
+              return MediaQuery(
+                data: media.copyWith(
+                  textScaler: ScaledTextScaler(media.textScaler, scale),
+                ),
+                child: child,
+              );
+            },
             locale: locale.locale,
             // Flutter's fallback for a language Vernet does not ship is
             // supportedLocales.first, and gen-l10n orders that list by ARB
