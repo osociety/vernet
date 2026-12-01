@@ -183,6 +183,29 @@ issue, not an ARB one.
 - Release-note translation is a different task; use the
   `play-store-release-notes` skill.
 
+## Snap desktop entry
+
+`snap/gui/vernet.desktop` is the only per-locale text Linux shows: the Snap
+Store keeps one metadata set per snap, so the shell-rendered launcher is the
+whole surface. Every shipped UI locale carries `GenericName[<code>]` and
+`Comment[<code>]` beside the base English keys, and `Name` stays `Vernet`
+with no locale suffix — it is a proper noun.
+
+- `Comment[<code>]` is that language's Play `short_description.txt`, keyed by
+  the base UI code: `he` for `iw-IL`, `no` for `no-NO`, `pt` for `pt-BR`, `zh`
+  for `zh-CN`. Bengali, Marathi and Urdu have no Play listing, so their
+  comment is translated here; keep it in step with `app_bn.arb`, `app_mr.arb`
+  and `app_ur.arb`.
+- `GenericName[<code>]` translates "Network Diagnostics" using the network and
+  diagnostics nouns already in that locale's ARB.
+- Edit the source file, never the rendered one: snapd expands `${SNAP}` in
+  `Icon` at install time.
+- `test/scripts/snap_desktop_entry_test.dart` fails a missing locale, a comment
+  that drifted from the Play copy, or a key for a language the app no longer
+  ships. The Ubuntu unit leg runs `desktop-file-validate` on the rendered file.
+- Changes reach users only with the next snap publish, not the next store
+  listing update.
+
 ## On-demand drafts in CI
 
 Actions → **Localisation drafts** → *Run workflow*, optionally naming a `since`

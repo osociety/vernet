@@ -88,6 +88,16 @@ fonts.
 Play publishes the 29 locales in `android/fastlane/metadata/android/`, and the
 Microsoft Store publishes the same 29 languages from `msstore/`.
 
+**Snap desktop entry.** The Snap Store keeps one metadata set per snap, so on
+Linux the only per-locale text is the launcher entry the shell renders.
+`snap/gui/vernet.desktop` carries `GenericName[locale]` and `Comment[locale]`
+for every UI locale; the comment copies that language's Play short description
+where a listing exists, so the tagline stays one sentence across surfaces.
+`test/scripts/snap_desktop_entry_test.dart` fails a missing locale, a stale
+tagline or a key for a language the app no longer ships, and the Ubuntu unit
+leg runs `desktop-file-validate` over the rendered file. A changed comment
+only reaches users with the next snap publish.
+
 **Review.** The maintainer reviews every locale. A language the maintainer does
 not speak is reviewed by a native speaker arranged in the issue or PR before it
 merges, as #619 did for Arabic and Turkish.

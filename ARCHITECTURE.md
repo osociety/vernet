@@ -590,6 +590,15 @@ which a script can decide, and not on truth, which it cannot. It runs in the
 unit matrix on every pull request, because a publish lane only reports the
 problem after the copy is already live.
 
+The Snap Store accepts one metadata set per snap, so the snap's only
+per-locale surface is the launcher entry the shell renders.
+`snap/gui/vernet.desktop` carries `GenericName[<locale>]` and
+`Comment[<locale>]` for every UI locale, with the comment kept equal to that
+language's Play short description; `test/scripts/snap_desktop_entry_test.dart`
+holds the set and the copy in sync, and the Ubuntu unit leg runs
+`desktop-file-validate` over the `${SNAP}`-expanded file. A change is visible
+only after the next snap publish.
+
 An update replaces the whole submission, so a locale that git does not declare
 is carried through from the capture rather than dropped, and a locale in git
 that the product does not serve is refused until it is enabled in Partner
