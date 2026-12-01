@@ -82,10 +82,11 @@ nothing but such tokens stays identical to English and belongs in
 unpunctuated (`ene`, `feb`, `mar` …). Numbers keep the locale decimal mark via
 `formatDecimal`; never hardcode separators.
 
-## Conventions for the ten-locale tranche
+## Conventions for the wider locale set
 
-Beyond German, Hindi and Spanish the app now carries ten more locales. Each has
-its own gate file and allowlist constant; the shared rules are the ones above —
+Beyond German, Hindi and Spanish the app carries twenty-seven more locales
+across two tranches. Each has its own gate file and allowlist constant; the
+shared rules are the ones above —
 keep protocol, unit, vendor and product tokens in Latin script, keep
 `{placeholder}` tokens verbatim, and allow only values that are *correctly*
 identical to English into the allowlist.
@@ -102,20 +103,37 @@ identical to English into the allowlist.
 | Indonesian | `app_id.arb` / `indonesian_label_test.dart` | `kIndonesianKeepsTheEnglish` | Latin script; established networking loanwords may stay English. |
 | Japanese | `app_ja.arb` / `japanese_label_test.dart` | `kJapaneseKeepsTheEnglish` | No spaces between Japanese characters; keep the source's spacing around Latin tokens. |
 | Marathi | `app_mr.arb` / `marathi_label_test.dart` | `kMarathiKeepsTheEnglish` | Devanagari; sentences end with the danda `।`. |
+| Italian | `app_it.arb` / `italian_label_test.dart` | `kItalianKeepsTheEnglish` | Latin script; "Dashboard" is "Panoramica", "Uptime" is "Disponibilità". |
+| Dutch | `app_nl.arb` / `dutch_label_test.dart` | `kDutchKeepsTheEnglish` | Latin script; established loanwords such as gateway and dashboard may stay English. |
+| Polish | `app_pl.arb` / `polish_label_test.dart` | `kPolishKeepsTheEnglish` | Latin script; count-bearing plurals use the colon form (`Urządzenia: {count}`) rather than inflecting after a number. |
+| Turkish | `app_tr.arb` / `turkish_label_test.dart` | `kTurkishKeepsTheEnglish` | Latin script; "port" is "bağlantı noktası", "subnet" is "alt ağ", and the percent sign leads (`%50`). |
+| Vietnamese | `app_vi.arb` / `vietnamese_label_test.dart` | `kVietnameseKeepsTheEnglish` | Latin script with diacritics. |
+| Korean | `app_ko.arb` / `korean_label_test.dart` | `kKoreanKeepsTheEnglish` | Hangul with spaces between eojeol; Latin protocol tokens stay Latin. |
+| Thai | `app_th.arb` / `thai_label_test.dart` | `kThaiKeepsTheEnglish` | Thai script; no spaces between words beyond clause breaks. |
+| Ukrainian | `app_uk.arb` / `ukrainian_label_test.dart` | `kUkrainianKeepsTheEnglish` | Cyrillic; Latin protocol tokens stay Latin. |
+| Czech | `app_cs.arb` / `czech_label_test.dart` | `kCzechKeepsTheEnglish` | Latin script with ě/š/č/ř/ž/ý/á/í/é/ú/ů. |
+| Danish | `app_da.arb` / `danish_label_test.dart` | `kDanishKeepsTheEnglish` | Latin script with æ/ø/å. |
+| Finnish | `app_fi.arb` / `finnish_label_test.dart` | `kFinnishKeepsTheEnglish` | Latin script; compounds are written together. |
+| Hebrew | `app_he.arb` / `hebrew_label_test.dart` | `kHebrewKeepsTheEnglish` | Right to left; ships as `he` although the Play listing directory is `iw-IL`. |
+| Hungarian | `app_hu.arb` / `hungarian_label_test.dart` | `kHungarianKeepsTheEnglish` | Latin script with ő/ű. |
+| Norwegian | `app_no.arb` / `norwegian_label_test.dart` | `kNorwegianKeepsTheEnglish` | Latin script, Bokmål; ships as `no`, the code the store uses. |
+| Romanian | `app_ro.arb` / `romanian_label_test.dart` | `kRomanianKeepsTheEnglish` | Latin script; ș/ț use the comma below, not the cedilla. |
+| Slovak | `app_sk.arb` / `slovak_label_test.dart` | `kSlovakKeepsTheEnglish` | Latin script with ľ/ĺ/ŕ/ä/ô. |
+| Swedish | `app_sv.arb` / `swedish_label_test.dart` | `kSwedishKeepsTheEnglish` | Latin script with å/ä/ö. |
 
-No custom fonts are bundled: Chinese, Japanese, Arabic, Urdu, Bengali and
-Devanagari render with the platform's system fonts, so a device that lacks a
-script's system font shows tofu boxes — a device policy issue, not an ARB one.
+No custom fonts are bundled: Chinese, Japanese, Arabic, Urdu, Hebrew, Hangul,
+Thai, Bengali and Devanagari render with the platform's system fonts, so a
+device that lacks a script's system font shows tofu boxes — a device policy
+issue, not an ARB one.
 
 ## Fixing the gates
 
 - `arb_parity_test` — the locale is missing a template key or carries an extra
   one. Add or remove it in the locale file; a removed English key must go from
   every locale.
-- `german_label_test`, `hindi_label_test`, `spanish_label_test` and the ten
-  tranche gates (`portuguese`, `chinese`, `french`, `arabic`, `bengali`,
-  `russian`, `urdu`, `indonesian`, `japanese`, `marathi`) — a value equals its
-  English source and is not allowlisted. Translate it, or justify an allowlist
+- every other per-locale gate under `test/l10n/` (German, Hindi, Spanish and
+  the two tranches) — a value equals its English source and is not
+  allowlisted. Translate it, or justify an allowlist
   entry as above. The failure prints both the actual and allowlisted key sets.
 - `hardcoded_string_test` — copy renders from `lib/` instead of the ARBs. Move
   it into `app_en.arb` and every shipped locale ARB, and read it through `l10n`.

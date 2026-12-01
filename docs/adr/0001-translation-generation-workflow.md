@@ -63,20 +63,26 @@ machine-translation API, no new dependency in the build path.
 
 ## Locale policy
 
-**App (UI).** English, German, Hindi and Spanish are established. The current
-tranche adds Brazilian Portuguese (`pt`), Chinese Simplified (`zh`), French
+**App (UI).** English, German, Hindi and Spanish are established. The first
+tranche added Brazilian Portuguese (`pt`), Chinese Simplified (`zh`), French
 (`fr`), Arabic (`ar`), Bengali (`bn`), Russian (`ru`), Urdu (`ur`), Indonesian
-(`id`), Japanese (`ja`) and Marathi (`mr`), in that order of speaker count. A
-locale joins the app only when every template key has a reviewed translation and
-its label gate is in place; adding the ARB file alone is not enough. Each of
-these ten merges only after a native speaker has reviewed its copy, per
-`§ Review`; until then the batch stays a draft PR.
+(`id`), Japanese (`ja`) and Marathi (`mr`), in that order of speaker count. The
+second tranche closes the gap to the store listings: Italian (`it`), Dutch
+(`nl`), Polish (`pl`), Turkish (`tr`), Vietnamese (`vi`), Korean (`ko`), Thai
+(`th`), Ukrainian (`uk`), Czech (`cs`), Danish (`da`), Finnish (`fi`), Hebrew
+(`he`), Hungarian (`hu`), Norwegian (`no`), Romanian (`ro`), Slovak (`sk`) and
+Swedish (`sv`) — every remaining language both stores publish. A locale joins
+the app only when every template key has a reviewed translation and its label
+gate is in place; adding the ARB file alone is not enough. A tranche merges
+only after a native speaker has reviewed each locale's copy, per `§ Review`;
+until then the batch stays a draft PR.
 
-Arabic and Urdu render right to left. Neither the ARB files nor the widget tree
-need mirroring — Flutter derives text direction from
+Arabic, Urdu and Hebrew render right to left. Neither the ARB files nor the
+widget tree need mirroring — Flutter derives text direction from
 `GlobalWidgetsLocalizations` — and `locale_render_test.dart` pins the Arabic
-direction. No custom fonts are bundled: CJK, Arabic, Bengali and Devanagari
-copy renders with the platform's system fonts.
+and Hebrew directions. No custom fonts are bundled: CJK, Arabic, Hebrew,
+Hangul, Thai, Bengali and Devanagari copy renders with the platform's system
+fonts.
 
 **Store listings.** Wider coverage is intended, not the short UI list. Google
 Play publishes the 29 locales in `android/fastlane/metadata/android/`, and the
