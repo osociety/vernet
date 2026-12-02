@@ -20,8 +20,9 @@
 // its listing: the text, the changelogs, the icon, the banner and the
 // screenshots. So no asset here is safe to delete to stop one store publishing it.
 // What Play receives is decided by placement: `images/icon.png` is the one image
-// the beta lane uploads, checked byte-for-byte against `assets/app_icon.png`
-// below; `featureGraphic.png` sits in the locale directory because F-Droid takes
+// the beta lane uploads, committed in every locale and checked byte-for-byte
+// against `assets/app_icon.png` below — a locale without one keeps whatever icon
+// Play already holds; `featureGraphic.png` sits in the locale directory because F-Droid takes
 // graphics from anywhere in it while supply only looks in `images/`; and
 // `images/phoneScreenshots/` stays out of the publish, since supply replaces a
 // language's live screenshot set wholesale.
@@ -295,15 +296,23 @@ void _checkFeatureGraphicPlacement(
 }
 
 /// The icon is the one image fastlane uploads, and Play keeps serving the last
-/// one it received. A committed copy that is not the shipped brand mark means the
-/// logo changed and the listing did not.
+/// one it received. Every locale commits a copy: without one the upload never
+/// touches that language, so it keeps a stale icon, and a copy that is not the
+/// shipped brand mark means the logo changed and the listing did not.
 void _checkIcon(
   PlayLocale locale,
   List<int>? appIconBytes,
   List<String> violations,
 ) {
+  if (appIconBytes == null) return;
   final icon = locale.iconBytes;
-  if (appIconBytes == null || icon == null) return;
+  if (icon == null) {
+    violations.add(
+      '${locale.locale}: no $imagesDirectory/$iconFile, so Play keeps whatever '
+      'icon it already holds for that language',
+    );
+    return;
+  }
   if (_bytesEqual(icon, appIconBytes)) return;
   violations.add(
     '${locale.locale}: $imagesDirectory/$iconFile differs from $appIconFile, '
