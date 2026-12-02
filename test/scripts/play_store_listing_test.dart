@@ -182,12 +182,12 @@ void main() {
       );
     });
 
-    test('ignores a locale with no icon, which fastlane leaves untouched', () {
+    test('refuses a locale with no icon, which fastlane leaves stale', () {
       writeLocale(root, 'en-US');
-      expect(
-        validateListingTree(readListingTree(root), 84, appIconBytes: [1, 2, 3]),
-        isEmpty,
-      );
+      final violations = validateListingTree(readListingTree(root), 84,
+          appIconBytes: [1, 2, 3]);
+      expect(violations, hasLength(1));
+      expect(violations.single, contains('no images/icon.png'));
     });
 
     test('is not judged without the app icon to compare against', () {

@@ -27,8 +27,9 @@ platform :android do
     # Listing text, changelogs and the icon come from git, so a localized note
     # publishes with the build instead of being pasted into the Console
     # afterwards. scripts/play_store_listing.dart --check has to pass first -
-    # it fails when en-US/images/icon.png is not a copy of assets/app_icon.png.
-    # sync_image_upload skips the upload when Play already has those bytes.
+    # it fails unless every locale's images/icon.png is a copy of
+    # assets/app_icon.png. sync_image_upload skips the upload when Play already
+    # has those bytes.
     # Screenshots stay skipped: supply replaces the live set for a language
     # wholesale, and the committed ones would wipe the curated Console set.
     # This metadata tree is shared with F-Droid through the root fastlane
@@ -36,6 +37,20 @@ platform :android do
     # images/, which is why the banner lives at en-US/featureGraphic.png.
     upload_to_play_store(track: 'beta',
     aab: '../build/app/outputs/bundle/storeRelease/app-store-release.aab',
+    sync_image_upload: true,
+    skip_upload_screenshots: true)
+  end
+
+  desc "Upload only the listing images from git, without publishing a build"
+  lane :images do
+    # Play keeps each language's last icon until an upload replaces it, so a
+    # logo change has to reach every locale that already served the old mark.
+    # This lane sends images only: no AAB, text, changelog or screenshot is
+    # touched, which makes it safe to run after the build is already live.
+    upload_to_play_store(track: 'beta',
+    skip_upload_aab: true,
+    skip_upload_metadata: true,
+    skip_upload_changelogs: true,
     sync_image_upload: true,
     skip_upload_screenshots: true)
   end

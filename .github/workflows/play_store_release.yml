@@ -10,6 +10,11 @@ name: Play Store release
 # dispatched by hand to move a bundle to the production track. The Android
 # integration gate is not repeated here: it already ran before the release that
 # built this bundle, so the gate travels with the artifact.
+#
+# `mode: images` is the exception to the bundle rule: it uploads only the
+# per-locale listing icon from git. Play keeps each language's last icon until
+# an upload replaces it, so a logo change has to reach every locale that already
+# served the old mark — including those whose build is already live.
 
 on:
   workflow_call:
@@ -24,6 +29,11 @@ on:
         type: string
         required: false
         default: ''
+      mode:
+        description: bundle publishes a build; images sends only the listing icon
+        type: string
+        required: false
+        default: bundle
   workflow_dispatch:
     inputs:
       track:
@@ -39,6 +49,14 @@ on:
         type: string
         required: false
         default: ''
+      mode:
+        description: bundle publishes a build; images sends only the listing icon
+        type: choice
+        options:
+          - bundle
+          - images
+        default: bundle
+        required: true
 
 permissions:
   contents: read
@@ -51,7 +69,7 @@ concurrency:
 
 jobs:
   publish:
-    name: Upload store bundle to ${{ inputs.track }}
+    name: ${{ inputs.mode == 'images' && 'Upload listing images' || format('Upload store bundle to {0}', inputs.track) }}
     timeout-minutes: 30
     if: github.event.repository.fork != true
     runs-on: ubuntu-latest
@@ -61,6 +79,7 @@ jobs:
 
       # The fastfile lanes read the bundle from this exact relative path.
       - name: Download store bundle
+        if: inputs.mode != 'images'
         uses: actions/download-artifact@v4.3.0
         with:
           name: store-bundle
@@ -69,6 +88,7 @@ jobs:
           repository: ${{ github.repository }}
 
       - name: Confirm the bundle is the store build
+        if: inputs.mode != 'images'
         run: |
           set -euo pipefail
           bundle=build/app/outputs/bundle/storeRelease/app-store-release.aab
@@ -127,4 +147,4 @@ jobs:
           SUPPLY_PACKAGE_NAME: '${{ secrets.ANDROID_PACKAGE_NAME }}'
           SUPPLY_JSON_KEY_DATA: '${{ secrets.GOOGLE_SERVICE_ACCOUNT_KEY }}'
         working-directory: android/
-        run: bundle exec fastlane android ${{ inputs.track == 'beta' && 'beta' || 'deploy_full' }}
+        run: bundle exec fastlane android ${{ inputs.mode == 'images' && 'images' || (inputs.track == 'beta' && 'beta' || 'deploy_full') }}
