@@ -291,14 +291,20 @@ void main() {
       });
 
       await tester.pumpWidget(const MyApp(null));
-      // An indeterminate progress indicator replaces the test-mode placeholder
-      // once testingActive is cleared, so pump fixed frames instead of settling.
-      for (var i = 0; i < 20; i++) {
-        await tester.pump(const Duration(milliseconds: 100));
-      }
-
+      // Clearing testingActive gates the scan button on a connected Wi-Fi read,
+      // and macOS reads its signal through `system_profiler`, which outlasts a
+      // guessed number of frames. Wait for the enabled state instead: tapping a
+      // disabled button does nothing and the failure looks like a dead route.
+      // pumpAndSettle cannot be used because the placeholder becomes an
+      // indeterminate progress indicator.
       final devicesButton = find.byKey(WidgetKey.scanForDevicesButton.key);
-      await TestUtils.waitForWidget(tester, devicesButton);
+      final enabledDevicesButton = find.byWidgetPredicate(
+        (widget) =>
+            widget.key == WidgetKey.scanForDevicesButton.key &&
+            widget is FilledButton &&
+            widget.onPressed != null,
+      );
+      await TestUtils.waitForWidget(tester, enabledDevicesButton);
       await tester.ensureVisible(devicesButton);
       await tester.pump(const Duration(milliseconds: 300));
       await tester.tap(devicesButton);

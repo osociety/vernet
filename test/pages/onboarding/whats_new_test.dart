@@ -108,7 +108,10 @@ void main() {
       await tester.tap(find.text('Show Dialog'));
       await tester.pumpAndSettle();
 
-      await tester.tap(find.byKey(WidgetKey.whatsNewReleaseLink.key));
+      final link = find.byKey(WidgetKey.whatsNewReleaseLink.key);
+      await tester.ensureVisible(link);
+      await tester.pumpAndSettle();
+      await tester.tap(link);
       await tester.pumpAndSettle();
 
       // The external-link warning is what every other in-app link goes through,

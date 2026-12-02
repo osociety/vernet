@@ -1,13 +1,22 @@
+import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:vernet/database/drift/drift_database.dart';
 import 'package:vernet/injection.dart';
 import 'package:vernet/l10n/app_localizations.dart';
+import 'package:vernet/models/device_risk.dart';
 import 'package:vernet/pages/device_detail_page/device_detail_page.dart';
+import 'package:vernet/pages/health_report/network_health_report_page.dart';
 import 'package:vernet/repository/drift/device_repository.dart';
 import 'package:vernet/repository/drift/scan_repository.dart';
+import 'package:vernet/services/device_trust_service.dart';
+import 'package:vernet/services/network_analysis/device_risk_analyzer.dart';
+import 'package:vernet/services/network_analysis/device_risk_service.dart';
+import 'package:vernet/services/network_analysis/port_risk_analyzer.dart';
 import 'package:vernet/ui/adaptive/adaptive_list.dart';
+import 'package:vernet/ui/device_risk_chip.dart';
+import 'package:vernet/ui/device_trust_badge.dart';
 import 'package:vernet/utils/device_util.dart';
 import 'package:vernet/utils/localization.dart';
 
@@ -708,7 +717,16 @@ class _ScanDetailPageState extends State<ScanDetailPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text(context.l10n.scanReportTitle)),
+      appBar: AppBar(
+        title: Text(context.l10n.scanReportTitle),
+        actions: [
+          IconButton(
+            tooltip: context.l10n.healthReportOpenTooltip,
+            icon: const Icon(Icons.health_and_safety_outlined),
+            onPressed: _openHealthReport,
+          ),
+        ],
+      ),
       body: SafeArea(
           child: FutureBuilder<List<DeviceData>>(
         future: _devicesFuture,
@@ -766,6 +784,15 @@ class _ScanDetailPageState extends State<ScanDetailPage> {
       context,
       MaterialPageRoute<void>(
         builder: (context) => DeviceDetailPage(device: device),
+      ),
+    );
+  }
+
+  void _openHealthReport() {
+    Navigator.push(
+      context,
+      MaterialPageRoute<void>(
+        builder: (context) => NetworkHealthReportPage(scan: widget.scan),
       ),
     );
   }
@@ -1062,7 +1089,7 @@ class _ScanTimelineRow extends StatelessWidget {
   }
 }
 
-class _DeviceResultsPanel extends StatelessWidget {
+class _DeviceResultsPanel extends StatefulWidget {
   const _DeviceResultsPanel({
     required this.devices,
     required this.isWide,
@@ -1074,7 +1101,78 @@ class _DeviceResultsPanel extends StatelessWidget {
   final ValueChanged<DeviceData> onDeviceTap;
 
   @override
+  State<_DeviceResultsPanel> createState() => _DeviceResultsPanelState();
+}
+
+class _DeviceResultsPanelState extends State<_DeviceResultsPanel> {
+  Stream<List<KnownDeviceData>>? _knownDevices;
+  DeviceRiskService? _riskService;
+  Map<String, DeviceRiskAssessment> _riskAssessments = const {};
+  bool _riskRequested = false;
+
+  @override
+  void initState() {
+    super.initState();
+    if (getIt.isRegistered<DeviceTrustService>()) {
+      _knownDevices = getIt<DeviceTrustService>().watchAll();
+    }
+    if (getIt.isRegistered<DeviceRiskService>()) {
+      _riskService = getIt<DeviceRiskService>();
+    }
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    // l10n needs the inherited widgets, so the history-aware pass waits until
+    // dependencies are available instead of running in initState.
+    if (!_riskRequested) {
+      _riskRequested = true;
+      unawaited(_loadRiskAssessments());
+    }
+  }
+
+  Future<void> _loadRiskAssessments() async {
+    final service = _riskService;
+    if (service == null) return;
+    final assessments = await service.assessDevices(
+      widget.devices,
+      context.l10n,
+    );
+    if (!mounted) return;
+    setState(() => _riskAssessments = assessments);
+  }
+
+  /// The single-device tier, used until the history-aware pass lands and when
+  /// the page is mounted without the DI graph.
+  DeviceRiskAssessment _riskOf(DeviceData device) =>
+      _riskAssessments[DeviceUtil.deviceKey(device)] ??
+      DeviceRiskAnalyzer.assess(
+        device,
+        findings: PortRiskAnalyzer.analyze(
+          PortRiskAnalyzer.parsePorts(device.openPorts),
+          l10n: context.l10n,
+          deviceAddress: device.internetAddress,
+        ),
+      );
+
+  @override
   Widget build(BuildContext context) {
+    final knownDevices = _knownDevices;
+    if (knownDevices == null) return _buildPanel(context, const []);
+    return StreamBuilder<List<KnownDeviceData>>(
+      stream: knownDevices,
+      builder: (context, snapshot) =>
+          _buildPanel(context, snapshot.data ?? const []),
+    );
+  }
+
+  Widget _buildPanel(
+    BuildContext context,
+    List<KnownDeviceData> knownDevices,
+  ) {
+    final devices = widget.devices;
+    final isWide = widget.isWide;
     final colors = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
     return Material(
@@ -1134,12 +1232,22 @@ class _DeviceResultsPanel extends StatelessWidget {
               if (isWide)
                 _DesktopDeviceRow(
                   device: devices[index],
-                  onTap: () => onDeviceTap(devices[index]),
+                  risk: _riskOf(devices[index]),
+                  knownDevice: DeviceTrustService.knownDeviceFor(
+                    knownDevices,
+                    devices[index],
+                  ),
+                  onTap: () => widget.onDeviceTap(devices[index]),
                 )
               else
                 _MobileDeviceRow(
                   device: devices[index],
-                  onTap: () => onDeviceTap(devices[index]),
+                  risk: _riskOf(devices[index]),
+                  knownDevice: DeviceTrustService.knownDeviceFor(
+                    knownDevices,
+                    devices[index],
+                  ),
+                  onTap: () => widget.onDeviceTap(devices[index]),
                 ),
             ],
           ],
@@ -1203,10 +1311,17 @@ class _DeviceTableHeader extends StatelessWidget {
 }
 
 class _DesktopDeviceRow extends StatelessWidget {
-  const _DesktopDeviceRow({required this.device, required this.onTap});
+  const _DesktopDeviceRow({
+    required this.device,
+    required this.risk,
+    required this.onTap,
+    this.knownDevice,
+  });
 
   final DeviceData device;
+  final DeviceRiskAssessment risk;
   final VoidCallback onTap;
+  final KnownDeviceData? knownDevice;
 
   @override
   Widget build(BuildContext context) {
@@ -1230,14 +1345,29 @@ class _DesktopDeviceRow extends StatelessWidget {
                   _DeviceAvatar(device: device),
                   const SizedBox(width: 12),
                   Expanded(
-                    child: Text(
-                      DeviceUtil.makeLabel(
-                            context.l10n,
-                            DeviceUtil.getDeviceMake(device),
-                          ) ??
-                          context.l10n.unknownDevice,
-                      style: textTheme.titleSmall,
-                      overflow: TextOverflow.ellipsis,
+                    child: Row(
+                      children: [
+                        Flexible(
+                          child: Text(
+                            DeviceUtil.makeLabel(
+                                  context.l10n,
+                                  DeviceUtil.getDeviceMake(device),
+                                ) ??
+                                context.l10n.unknownDevice,
+                            style: textTheme.titleSmall,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        ),
+                        const SizedBox(width: 6),
+                        DeviceRiskChip(
+                          level: risk.level,
+                          reasons: risk.reasons,
+                        ),
+                        if (knownDevice != null) ...[
+                          const SizedBox(width: 6),
+                          DeviceTrustBadge(trusted: knownDevice!.trusted),
+                        ],
+                      ],
                     ),
                   ),
                 ],
@@ -1283,10 +1413,17 @@ class _DesktopDeviceRow extends StatelessWidget {
 }
 
 class _MobileDeviceRow extends StatelessWidget {
-  const _MobileDeviceRow({required this.device, required this.onTap});
+  const _MobileDeviceRow({
+    required this.device,
+    required this.risk,
+    required this.onTap,
+    this.knownDevice,
+  });
 
   final DeviceData device;
+  final DeviceRiskAssessment risk;
   final VoidCallback onTap;
+  final KnownDeviceData? knownDevice;
 
   @override
   Widget build(BuildContext context) {
@@ -1297,12 +1434,26 @@ class _MobileDeviceRow extends StatelessWidget {
         '${vendorName != null && vendorName.isNotEmpty ? ' • $vendorName' : ''}';
     return AdaptiveListTile(
       leading: _DeviceAvatar(device: device),
-      title: Text(
-        DeviceUtil.makeLabel(
-              context.l10n,
-              DeviceUtil.getDeviceMake(device),
-            ) ??
-            context.l10n.unknownDevice,
+      title: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Flexible(
+            child: Text(
+              DeviceUtil.makeLabel(
+                    context.l10n,
+                    DeviceUtil.getDeviceMake(device),
+                  ) ??
+                  context.l10n.unknownDevice,
+              overflow: TextOverflow.ellipsis,
+            ),
+          ),
+          const SizedBox(width: 6),
+          DeviceRiskChip(level: risk.level, reasons: risk.reasons),
+          if (knownDevice != null) ...[
+            const SizedBox(width: 6),
+            DeviceTrustBadge(trusted: knownDevice!.trusted),
+          ],
+        ],
       ),
       subtitle: Text(subtitle),
       onTap: onTap,

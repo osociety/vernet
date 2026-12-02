@@ -9,6 +9,7 @@ import 'package:vernet/models/server_monitor.dart';
 import 'package:vernet/pages/network_score/bloc/network_score_bloc.dart';
 import 'package:vernet/repository/notification_service.dart';
 import 'package:vernet/services/server_monitor_service.dart';
+import 'package:vernet/ui/adaptive/shell_chrome.dart';
 import 'package:vernet/utils/localization.dart';
 
 /// Name the quick-add suggestion stores for the gateway. The row keeps this
@@ -232,7 +233,9 @@ class _ServerCheckerPageState extends State<ServerCheckerPage> {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-        appBar: AppBar(title: Text(context.l10n.serverCheckerTitle)),
+        appBar: ShellChrome.inShell(context)
+            ? null
+            : AppBar(title: Text(context.l10n.serverCheckerTitle)),
         floatingActionButton: Padding(
           // The Scaffold's FAB slot has its MediaQuery padding stripped, so the
           // nav-bar inset has to be read here, above the Scaffold.
@@ -395,7 +398,9 @@ class _ServerCheckerPageState extends State<ServerCheckerPage> {
                     Text(l10n.serverCheckerOutages('$outages')),
                     Text(uptime == null
                         ? l10n.serverCheckerUptimeNone
-                        : l10n.serverCheckerUptime(uptime.toStringAsFixed(1))),
+                        : l10n.serverCheckerUptime(
+                            formatDecimal(l10n.localeName, uptime),
+                          )),
                     Text(l10n.serverCheckerDowntime(
                       _formatDuration(l10n, downtime),
                     )),

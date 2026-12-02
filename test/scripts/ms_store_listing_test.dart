@@ -169,11 +169,15 @@ void main() {
         contains('de-de: Keywords entry is 80 characters, the limit is 40'));
   });
 
-  // The Store's own wording says "21 separate words across all keywords", which
-  // reads as either distinct or total. `vi-vn` settled it on 2026-11-18: seven
-  // keywords sharing nothing, 24 words, and the whole payload refused with
-  // `KeywordsTotalCount must be 21 or less`. Total counting is the stricter
-  // reading and the one the Store charges for.
+  // Microsoft states this budget twice, as "21 unique words TOTAL across all
+  // search terms" in the submission API table and "no more than 21 separate
+  // words across all keywords" in the MSIX page and the Partner Center form, and
+  // counting every occurrence is the stricter reading. What the prose leaves out
+  // is that the server splits a keyword on a hyphen as well as a space, so a
+  // list that reads as 20 words by whitespace is charged 22 — which is how the
+  // Spanish, Italian, Portuguese and Russian lists passed `--check` and were
+  // refused anyway. A locale on its own breaches the listing budget and the
+  // shared submission budget, so both are reported.
   test('counts every word a keyword list uses, not each word once', () {
     writeLocale(root, 'en-us', {
       'title.txt': 'A\n',
@@ -187,10 +191,30 @@ void main() {
           'lan device scanner\n',
     });
 
+    final violations = validateListingTree(readListingTree(root));
+    expect(violations, hasLength(2));
+    expect(violations.first, startsWith('en-us: Keywords uses 22 words'));
+    expect(violations.last, contains('KeywordsTotalCount'));
+  });
+
+  test('a hyphen separates, so Wi-Fi spends two words', () {
     expect(
-      validateListingTree(readListingTree(root)),
-      ['en-us: Keywords uses 22 words across all entries, the limit is 21'],
+      keywordWords(['Wi-Fi device scanner', 'Wi-Fi monitoring app']),
+      [
+        'wi', 'fi', 'device', 'scanner', //
+        'wi', 'fi', 'monitoring', 'app',
+      ],
     );
+    expect(keywordWords(['privacy\u2011focused\u2010app']).length, 3);
+  });
+
+  test('a repeated word spends the budget again in every keyword', () {
+    expect(keywordWords(List.filled(7, 'aa bb')).length, 14,
+        reason: 'seven terms of two words is 14 words, not two unique words');
+  });
+
+  test('punctuation around a word does not make another one', () {
+    expect(keywordWords(['"network" scanner, app']).length, 3);
   });
 
   test('a comma-joined list is refused rather than published as one bullet',
@@ -222,6 +246,152 @@ void main() {
     });
 
     expect(validateListingTree(readListingTree(root)), isEmpty);
+  });
+
+  // The budget is words, not listings, and the whole submission shares it, so
+  // the tree cannot let every market spend 21 of them. Clearing the field rather
+  // than skipping it is what makes the policy real: an omitted field keeps the
+  // keywords the captured draft already serves, and those words are charged
+  // against the same 21 whether git named the locale or not.
+  test('the keyword budget clears the locales the allowlist does not name', () {
+    final listings = <String, dynamic>{};
+    for (final tag in ['en-us', 'de-de', 'fr-fr']) {
+      listings[tag] = {
+        baseListingField: {
+          'Title': 'Live',
+          'Description': 'Live',
+          'Keywords': ['served', 'by', 'the', 'store'],
+        },
+        platformOverridesField: <String, dynamic>{},
+      };
+      writeLocale(root, tag, {
+        'title.txt': 'A\n',
+        'description.txt': 'B\n',
+        'keywords.txt': 'alpha\n' 'beta\n',
+      });
+    }
+
+    Map baseOf(Map payload, String tag) =>
+        ((payload[listingField] as Map)[tag] as Map)[baseListingField] as Map;
+    final payload = overlaySubmission(
+        capture(listings: listings), readListingTree(root),
+        keywordLocales: ['en-us', 'de-de']);
+
+    expect(baseOf(payload, 'en-us')['Keywords'], ['alpha', 'beta']);
+    expect(baseOf(payload, 'de-de')['Keywords'], ['alpha', 'beta']);
+    expect(baseOf(payload, 'fr-fr')['Keywords'], isEmpty,
+        reason: 'an empty list is what removes them from the storefront');
+  });
+
+  test('an allowlist the tree does not carry publishes nothing by accident',
+      () {
+    writeLocale(root, 'en-us', {
+      'title.txt': 'A\n',
+      'description.txt': 'B\n',
+      'keywords.txt': 'alpha\n',
+    });
+    writeLocale(root, 'de-de', {
+      'title.txt': 'A\n',
+      'description.txt': 'B\n',
+      'keywords.txt': 'alpha\n',
+    });
+
+    final violations = validateListingTree(readListingTree(root),
+        keywordLocales: ['en-us', 'pl-pl']);
+    expect(violations.single, startsWith('keyword_locales.txt names pl-pl'));
+    expect(violations.single, contains('does not carry'));
+  });
+
+  // Twenty-two one-word keyword lists with no allowlist is the shape the 2026-11
+  // payloads had, and the shape of the 2026-11-22+87 retry one level down: every
+  // listing individually valid, the submission charged for spending 22 words
+  // against a budget of 21. The release's `--check` step runs this same code, so
+  // the tree now fails in seconds instead of costing a Store round trip and an
+  // uncommitted draft.
+  test('a submission over the shared word budget names the spend and the file',
+      () {
+    final locales = [
+      for (var i = 0; i < 22; i++)
+        ListingLocale('aa-$i', {
+          'Title': 'A',
+          'Description': 'B',
+          'Keywords': ['alpha'],
+        })
+    ];
+
+    final violations = validateListingTree(locales);
+    expect(
+        violations.single,
+        startsWith('the keyword lists that publish spend '
+            '22 words, and the Store refuses a submission over 21'));
+    expect(violations.single, contains('keyword_locales.txt'));
+    expect(
+        validateListingTree(locales, keywordLocales: ['aa-0', 'aa-1']), isEmpty,
+        reason: 'the allowlist is what brings the same tree inside the budget');
+  });
+
+  test('an out-of-budget locale keeps an over-budget list inert', () {
+    writeLocale(root, 'en-us', {
+      'title.txt': 'A\n',
+      'description.txt': 'B\n',
+      'keywords.txt': 'alpha\n' 'beta\n',
+    });
+    writeLocale(root, 'es-es', {
+      'title.txt': 'A\n',
+      'description.txt': 'B\n',
+      'keywords.txt': 'escaner de red casa oficina\n'
+          'monitorizacion de red local wifi\n'
+          'direccion ip publica y privada\n'
+          'escaner de dispositivos wifi red\n'
+          'analisis de red completa online\n'
+          'herramienta de red domestica ip\n'
+          'velocidad de red test rapido\n',
+    });
+
+    expect(
+        validateListingTree(readListingTree(root), keywordLocales: ['en-us']),
+        isEmpty,
+        reason: 'a list the assembler blanks cannot breach a limit the Store '
+            'never sees');
+    expect(
+      validateListingTree(readListingTree(root),
+          keywordLocales: ['en-us', 'es-es']),
+      isNotEmpty,
+      reason: 'moving the budget onto it is what makes its words a release '
+          'blocker',
+    );
+  });
+
+  test('a locale over the shared budget is refused before any overlay', () {
+    writeLocale(root, 'en-us', {
+      'title.txt': 'A\n',
+      'description.txt': 'B\n',
+      'keywords.txt': 'network monitoring app\n'
+          'network insights\n'
+          'Wi-Fi device scanner\n'
+          'Wi-Fi monitoring app\n'
+          'IP address tracker\n'
+          'home network manager\n'
+          'extra keyword here\n',
+    });
+
+    expect(
+      () => overlaySubmission(capture(), readListingTree(root),
+          keywordLocales: ['en-us']),
+      throwsA(isA<ListingFailure>().having(
+        (failure) => failure.violations.join(' '),
+        'violation',
+        allOf(contains('KeywordsTotalCount'), contains('en-us=22')),
+      )),
+    );
+  });
+
+  test('the keyword allowlist comes from the listing root', () {
+    expect(readKeywordLocales(root), isEmpty,
+        reason: 'absent file, absent policy: every committed list is sent');
+    File('${root.path}${Platform.pathSeparator}$keywordLocalesFile')
+        .writeAsStringSync('en-us\r\nde-de\r\n');
+    expect(readKeywordLocales(root), ['en-us', 'de-de']);
   });
 
   test('an empty required file is refused the same way a missing one is', () {
@@ -428,7 +598,8 @@ void main() {
     expect(committed.existsSync(), isTrue,
         reason: 'run from the repository root');
     final tree = readListingTree(committed);
-    expect(validateListingTree(tree), isEmpty);
+    final allowed = readKeywordLocales(committed);
+    expect(validateListingTree(tree, keywordLocales: allowed), isEmpty);
     expect(
         tree.map((locale) => locale.locale), containsAll(['en-us', 'de-de']));
     for (final locale in tree) {
@@ -436,5 +607,26 @@ void main() {
           reason: '${locale.locale} declares its bullets comma-joined, so the '
               'Store would show one feature instead of ten');
     }
+    // The release PUTs what this tree says, and the ingestion API counts the
+    // words of the lists that publish: 29 locales of multi-word keywords is the
+    // payload refused on 2026-11-18 and 2026-11-22, and the 10-locale retry that
+    // spent 192 words was refused the same way on 2026-11-22+87.
+    expect(allowed, isNotEmpty,
+        reason: 'without an allowlist every locale spends the budget');
+    expect(keywordSpend(tree, allowed).keys, unorderedEquals(allowed),
+        reason: 'a listed locale with no keywords.txt is budget spent on '
+            'nothing a shopper can be found by');
+    expect(
+      keywordSpend(tree, allowed).values.fold<int>(0, (a, b) => a + b),
+      lessThanOrEqualTo(maxSubmissionKeywordWords),
+      reason: 'the words this tree publishes are the number the Store charges',
+    );
+    expect(
+      keywordSpend(tree, const []).values.fold<int>(0, (a, b) => a + b),
+      greaterThan(maxSubmissionKeywordWords),
+      reason: 'the tree is wider than the word budget, which is the whole '
+          'reason the allowlist exists; the assembler clears what it does not '
+          'name rather than refusing the tree',
+    );
   });
 }

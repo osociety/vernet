@@ -33,15 +33,18 @@ import 'package:vernet/pages/ping_page/ping_page.dart';
 import 'package:vernet/pages/server_checker_page.dart';
 import 'package:vernet/pages/settings_page.dart';
 import 'package:vernet/pages/subnet_calculator_page.dart';
+import 'package:vernet/pages/trusted_devices_page.dart';
 import 'package:vernet/pages/wake_on_lan_page/wake_on_lan_page.dart';
 import 'package:vernet/providers/dark_theme_provider.dart';
 import 'package:vernet/providers/locale_provider.dart';
 import 'package:vernet/repository/drift/scan_repository.dart';
 import 'package:vernet/repository/notification_service.dart';
 import 'package:vernet/store/store_features.dart';
+import 'package:vernet/ui/adaptive/shell_chrome.dart';
 import 'package:vernet/ui/semantic_colors.dart';
 import 'package:vernet/utils/app_strings.dart';
 import 'package:vernet/utils/localization.dart';
+import 'package:vernet/utils/scaled_text_scaler.dart';
 import 'package:vernet/values/build_flavor.dart';
 import 'package:vernet/values/globals.dart' as globals;
 
@@ -123,17 +126,17 @@ class _MyAppState extends State<MyApp> {
     }
     _notificationTapSubscription = NotificationService
         .selectNotificationStream.stream
-        .listen(_openScanFromNotification);
+        .listen(_handleNotificationTap);
     // Tapping while the app was stopped delivers the payload during
     // `initNotification`, before anything listens to the stream.
     final launchPayload = NotificationService.selectedNotificationPayload;
     if (launchPayload != null) {
       NotificationService.selectedNotificationPayload = null;
       WidgetsBinding.instance.addPostFrameCallback(
-        (_) => _openScanFromNotification(launchPayload),
+        (_) => _handleNotificationTap(launchPayload),
       );
     }
-    getCurrentAppTheme();
+    getCurrentAppearance();
     getCurrentAppLocale();
   }
 
@@ -141,6 +144,21 @@ class _MyAppState extends State<MyApp> {
   void dispose() {
     _notificationTapSubscription?.cancel();
     super.dispose();
+  }
+
+  Future<void> _handleNotificationTap(String? payload) async {
+    if (NotificationService.isUntrustedDevicesPayload(payload)) {
+      final navigator = MyApp.navigatorKey.currentState;
+      if (navigator == null) return;
+      await Navigator.push<void>(
+        navigator.context,
+        MaterialPageRoute<void>(
+          builder: (_) => const TrustedDevicesPage(),
+        ),
+      );
+      return;
+    }
+    await _openScanFromNotification(payload);
   }
 
   Future<void> _openScanFromNotification(String? payload) async {
@@ -185,9 +203,8 @@ class _MyAppState extends State<MyApp> {
     }
   }
 
-  Future<void> getCurrentAppTheme() async {
-    themeChangeProvider.themePref =
-        await themeChangeProvider.darkThemePreference.getTheme();
+  Future<void> getCurrentAppearance() async {
+    await themeChangeProvider.loadPreferences();
   }
 
   Future<void> getCurrentAppLocale() async {
@@ -219,7 +236,26 @@ class _MyAppState extends State<MyApp> {
               }
             },
             title: 'Vernet',
-            theme: createSemanticTheme(theme.darkTheme),
+            theme: createSemanticTheme(
+              theme.darkTheme,
+              amoled: theme.amoled,
+              highContrast: theme.highContrast,
+              compact: theme.compactMode,
+            ),
+            // The in-app text size multiplies the platform scaler, so the
+            // device accessibility scale keeps applying on top of it.
+            builder: (context, child) {
+              if (child == null) return const SizedBox.shrink();
+              final media = MediaQuery.of(context);
+              final scale = theme.fontSize.scale;
+              if (scale == 1.0) return child;
+              return MediaQuery(
+                data: media.copyWith(
+                  textScaler: ScaledTextScaler(media.textScaler, scale),
+                ),
+                child: child,
+              );
+            },
             locale: locale.locale,
             // Flutter's fallback for a language Vernet does not ship is
             // supportedLocales.first, and gen-l10n orders that list by ARB
@@ -255,13 +291,19 @@ class _MyAppState extends State<MyApp> {
 
 class TabBarPage extends StatefulWidget {
   const TabBarPage({super.key});
+
+  /// The width at or below which the shell shows a drawer and its own bar
+  /// instead of the rail and the page heading.
+  ///
+  /// A test that asserts which heading a destination carries needs the number
+  /// the shell actually branches on.
+  static const double largeLayoutBreakpoint = 600;
+
   @override
   _HomePageState createState() => _HomePageState();
 }
 
 class _HomePageState extends State<TabBarPage> {
-  static const double _largeLayoutBreakpoint = 600;
-
   /// The rail and the page share a `Row`, so every frame of the extension
   /// tween re-lays out the page. A shorter tween means fewer of those frames.
   static const Duration _toggleAnimation = Duration(milliseconds: 200);
@@ -619,7 +661,8 @@ class _HomePageState extends State<TabBarPage> {
   Widget build(BuildContext context) {
     return LayoutBuilder(
       builder: (context, constraints) {
-        final isCompact = constraints.maxWidth <= _largeLayoutBreakpoint;
+        final isCompact =
+            constraints.maxWidth <= TabBarPage.largeLayoutBreakpoint;
         final rail = _railFor(context, isCompact: isCompact);
         return Scaffold(
           key: _scaffoldKey,
@@ -661,11 +704,16 @@ class _HomePageState extends State<TabBarPage> {
   /// nothing else in the shell has to redraw for them. The boundary then keeps
   /// the page out of the repaints the widening rail causes on the frames where
   /// the row re-lays it out.
+  ///
+  /// The scope tells the page the shell already names its destination, so the
+  /// page skips its own heading at every width.
   Widget _content() {
     return RepaintBoundary(
-      child: ListenableBuilder(
-        listenable: _sidebarController,
-        builder: (context, _) => _selectedPage,
+      child: ShellChrome(
+        child: ListenableBuilder(
+          listenable: _sidebarController,
+          builder: (context, _) => _selectedPage,
+        ),
       ),
     );
   }

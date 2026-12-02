@@ -5,33 +5,26 @@ import 'package:flutter/scheduler.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:vernet/injection.dart';
 import 'package:vernet/pages/host_scan_page/host_scan_bloc/host_scan_bloc.dart';
-import 'package:vernet/pages/host_scan_page/scan_history/scan_history_page.dart';
 import 'package:vernet/pages/host_scan_page/widgets/host_scan_widget.dart';
+import 'package:vernet/pages/host_scan_page/widgets/scan_history_button.dart';
+import 'package:vernet/ui/adaptive/shell_chrome.dart';
 import 'package:vernet/utils/localization.dart';
-import 'package:vernet/values/keys.dart';
 
 class HostScanPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
+    // The shell names this destination through its sidebar (and its bar on a
+    // phone), so the page skips its heading there; the results header carries
+    // the history action when no bar exists. Pushed from the dashboard, the
+    // page is outside the shell and keeps its own bar with the title.
+    final hostedByShell = ShellChrome.inShell(context);
     return Scaffold(
-      appBar: AppBar(
-        title: Text(context.l10n.hostScanPageTitle),
-        actions: [
-          IconButton(
-            key: WidgetKey.scanHistoryIconButton.key,
-            tooltip: context.l10n.previousScansTitle,
-            icon: const Icon(Icons.history),
-            onPressed: () {
-              Navigator.push(
-                context,
-                MaterialPageRoute<void>(
-                  builder: (context) => const ScanHistoryPage(),
-                ),
-              );
-            },
-          ),
-        ],
-      ),
+      appBar: hostedByShell
+          ? null
+          : AppBar(
+              title: Text(context.l10n.hostScanPageTitle),
+              actions: const [ScanHistoryButton()],
+            ),
       body: SafeArea(
           child: BlocProvider(
         create: (context) => getIt<HostScanBloc>(),

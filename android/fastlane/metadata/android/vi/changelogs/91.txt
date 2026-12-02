@@ -1,0 +1,8 @@
+Camera được phát hiện và có tab cùng trang riêng.
+Thiết bị được đánh giá theo rủi ro và các cổng mở rủi ro được liệt kê.
+Mỗi lần quét nhận báo cáo sức khỏe mạng và điểm số.
+Phát hiện làm giảm điểm mạng và kèm các bước khắc phục.
+Danh sách thiết bị hiển thị cổng mở và bộ lọc Tất cả, Thiết bị, Camera.
+Cài đặt được nhóm lại và có thể đặt lại bằng một lần chạm.
+Số tuân theo dấu phân cách của ngôn ngữ bạn.
+Thanh trạng thái iOS đã trở lại và quét không còn treo ở mDNS.

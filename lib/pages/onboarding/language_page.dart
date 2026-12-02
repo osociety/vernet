@@ -82,54 +82,68 @@ class _LanguagePageState extends State<LanguagePage> {
           alignment: Alignment.topCenter,
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: _contentMaxWidth),
-            child: ListView(
-              padding: const EdgeInsets.fromLTRB(24, 32, 24, 24),
+            child: Column(
               children: [
-                Icon(
-                  Icons.translate,
-                  size: 48,
-                  color: colors.primary,
-                ),
-                const SizedBox(height: 16),
-                Text(
-                  l10n.languagePageTitle,
-                  textAlign: TextAlign.center,
-                  style: Theme.of(context).textTheme.headlineSmall,
-                ),
-                const SizedBox(height: 8),
-                Text(
-                  l10n.languagePageDesc,
-                  textAlign: TextAlign.center,
-                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                        color: colors.onSurfaceVariant,
-                      ),
-                ),
-                const SizedBox(height: 24),
-                Card(
-                  child: Column(
+                // The option list grows with every shipped locale, so the
+                // Continue button stays pinned instead of scrolling out of
+                // reach on a short screen.
+                Expanded(
+                  child: ListView(
+                    padding: const EdgeInsets.fromLTRB(24, 32, 24, 8),
                     children: [
-                      _option(
-                        key: WidgetKey.languageSystemOption.key,
-                        label: l10n.languageSystemDefault(
-                          languageName(systemDefaultLocale()),
-                        ),
-                        value: null,
+                      Icon(
+                        Icons.translate,
+                        size: 48,
+                        color: colors.primary,
                       ),
-                      ...AppLocalizations.supportedLocales.map(
-                        (locale) => _option(
-                          key: null,
-                          label: languageName(locale),
-                          value: locale,
+                      const SizedBox(height: 16),
+                      Text(
+                        l10n.languagePageTitle,
+                        textAlign: TextAlign.center,
+                        style: Theme.of(context).textTheme.headlineSmall,
+                      ),
+                      const SizedBox(height: 8),
+                      Text(
+                        l10n.languagePageDesc,
+                        textAlign: TextAlign.center,
+                        style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                              color: colors.onSurfaceVariant,
+                            ),
+                      ),
+                      const SizedBox(height: 24),
+                      Card(
+                        child: Column(
+                          children: [
+                            _option(
+                              key: WidgetKey.languageSystemOption.key,
+                              label: l10n.languageSystemDefault(
+                                languageName(systemDefaultLocale()),
+                              ),
+                              value: null,
+                            ),
+                            ...AppLocalizations.supportedLocales.map(
+                              (locale) => _option(
+                                key: null,
+                                label: languageName(locale),
+                                value: locale,
+                              ),
+                            ),
+                          ],
                         ),
                       ),
                     ],
                   ),
                 ),
-                const SizedBox(height: 24),
-                FilledButton(
-                  key: WidgetKey.languageContinueButton.key,
-                  onPressed: _continue,
-                  child: Text(l10n.languageContinue),
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(24, 8, 24, 24),
+                  child: SizedBox(
+                    width: double.infinity,
+                    child: FilledButton(
+                      key: WidgetKey.languageContinueButton.key,
+                      onPressed: _continue,
+                      child: Text(l10n.languageContinue),
+                    ),
+                  ),
                 ),
               ],
             ),

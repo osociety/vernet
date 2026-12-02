@@ -1,0 +1,3 @@
+Vernet artık 31 dil konuşuyor ve dilinizi Ayarlar'dan seçebilirsiniz.
+Yeni görünüm ayarları AMOLED siyah, yazı tipi boyutu, kompakt mod ve yüksek kontrast ekliyor.
+Linux masaüstü girişi artık dilinizi takip ediyor.

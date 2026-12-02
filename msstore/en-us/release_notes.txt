@@ -1,3 +1,2 @@
-Vernet is now fully translated into German.
-Choose your language the first time you open Vernet, or change it in Settings.
-Times and dates follow your language.
+Vernet now speaks 31 languages, and you can pick yours in settings.
+New appearance settings add an AMOLED black theme, text size, compact mode and high contrast.

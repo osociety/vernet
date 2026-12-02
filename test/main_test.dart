@@ -16,6 +16,7 @@ import 'package:vernet/pages/settings_page.dart';
 import 'package:vernet/providers/dark_theme_provider.dart';
 import 'package:vernet/providers/locale_provider.dart';
 import 'package:vernet/repository/notification_service.dart';
+import 'package:vernet/utils/scaled_text_scaler.dart';
 
 import 'helpers/test_helpers.dart';
 
@@ -114,12 +115,32 @@ void main() {
       expect(MyApp.navigatorKey.currentState, isNotNull);
     });
 
-    // gen-l10n orders supportedLocales by ARB filename, so German is first and
-    // Flutter's own fallback would render a Russian or Polish system in German
-    // while appStrings() handed out English. The entry point resolves it now.
-    testWidgets('an unsupported system language renders English, not German',
+    testWidgets('stored font size scales text on top of the platform scaler',
         (tester) async {
-      tester.platformDispatcher.localesTestValue = const [Locale('ru')];
+      SharedPreferences.setMockInitialValues({
+        'FONTSTATUS': FontSizePreference.large.name,
+      });
+
+      await tester.pumpWidget(const MyApp(null));
+      await pumpVisibleFrame(tester);
+      await tester.pump();
+
+      final context = tester.element(find.byType(TabBarPage));
+      final scaler = MediaQuery.textScalerOf(context);
+      expect(scaler, isA<ScaledTextScaler>());
+      expect(
+        scaler.scale(10),
+        closeTo(10 * FontSizePreference.large.scale, 0.001),
+      );
+    });
+
+    // gen-l10n orders supportedLocales by ARB filename, so Arabic is first and
+    // Flutter's own fallback would render a Swahili or Georgian system in
+    // Arabic while appStrings() handed out English. The entry point resolves it.
+    testWidgets(
+        'an unsupported system language renders English, not the first bundle',
+        (tester) async {
+      tester.platformDispatcher.localesTestValue = const [Locale('sw')];
       addTearDown(tester.platformDispatcher.clearLocalesTestValue);
 
       await tester.pumpWidget(const MyApp(null));
@@ -207,7 +228,7 @@ void main() {
       );
     });
 
-    testWidgets('Settings and Home are available from the persistent menu',
+    testWidgets('Settings and Dashboard are available from the persistent menu',
         (tester) async {
       await pumpTabBarPage(tester);
 
@@ -215,7 +236,7 @@ void main() {
       await pumpVisibleFrame(tester);
       expect(find.byType(SettingsPage), findsOneWidget);
 
-      await tester.tap(find.text('Home').last);
+      await tester.tap(find.text('Dashboard').last);
       await pumpVisibleFrame(tester);
       expect(find.byType(HomePage), findsOneWidget);
     });
@@ -234,6 +255,9 @@ void main() {
       await pumpVisibleFrame(tester);
 
       expect(find.byType(SettingsPage), findsOneWidget);
+      expect(find.text('App-Einstellungen'), findsOneWidget);
+      await tester.tap(find.text('App-Einstellungen'));
+      await pumpVisibleFrame(tester);
       expect(find.text('Erscheinungsbild'), findsOneWidget);
       expect(find.text('Theme'), findsNothing);
     });
@@ -242,6 +266,53 @@ void main() {
   // Android 15+ hands an app targeting SDK 35 or newer the whole window and
   // reports the bars only as view padding, so anything that ignores the
   // padding draws underneath them. osociety/vernet#428.
+  // A page hosted by the shell used to paint its own AppBar under the shell's
+  // compact one, so a phone showed the destination named twice with two bars
+  // stacked. The highlighted sidebar row now names the destination at every
+  // width, so a hosted page paints no heading even on desktop, where the shell
+  // has no bar; a page pushed over the shell keeps its bar at any width.
+  group('One heading per destination', () {
+    const destinations = <(String shellTitle, String pageTitle)>[
+      ('Check a website', 'Check connection'),
+      ('Subnet calculator', 'IP subnet calculator'),
+      ('Support Vernet', 'Support Vernet'),
+    ];
+
+    for (final (shellTitle, pageTitle) in destinations) {
+      testWidgets('$shellTitle paints one AppBar and one heading on a phone',
+          (tester) async {
+        await pumpTabBarPage(tester, size: const Size(390, 844));
+
+        await tester.tap(find.byIcon(Icons.menu));
+        await pumpVisibleFrame(tester);
+        await tester.tap(find.text(shellTitle).last);
+        await pumpVisibleFrame(tester);
+
+        expect(find.byType(AppBar), findsOneWidget);
+        expect(find.text(shellTitle), findsOneWidget);
+        if (pageTitle != shellTitle) {
+          expect(find.text(pageTitle), findsNothing);
+        }
+      });
+
+      testWidgets('$shellTitle paints no heading on desktop', (tester) async {
+        await pumpTabBarPage(tester);
+
+        await tester.tap(find.text(shellTitle).first);
+        await pumpVisibleFrame(tester);
+
+        expect(find.byType(AppBar), findsNothing);
+        expect(find.text(shellTitle), findsOneWidget);
+        if (pageTitle != shellTitle) {
+          expect(find.text(pageTitle), findsNothing);
+        }
+      });
+    }
+  });
+
+  // The scan page's AppBar also carried its history action, which the compact
+  // shell has no slot for; test/pages/host_scan_page/host_scan_page_test.dart
+  // follows that button into the results header.
   group('Edge-to-edge insets', () {
     // HomePage and SettingsPage own no Scaffold of their own, so this also
     // proves the shell is what keeps them out of the navigation bar.

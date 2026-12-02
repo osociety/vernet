@@ -9,13 +9,16 @@ import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:vernet/database/database_service.dart';
 import 'package:vernet/database/drift/drift_database.dart';
+import 'package:vernet/helper/app_settings.dart';
 import 'package:vernet/l10n/app_localizations.dart';
 import 'package:vernet/pages/network_score/bloc/network_score_bloc.dart';
 import 'package:vernet/pages/ping_page/ping_page.dart';
 import 'package:vernet/providers/dark_theme_provider.dart';
 import 'package:vernet/repository/drift/device_repository.dart';
+import 'package:vernet/repository/drift/known_device_repository.dart';
 import 'package:vernet/repository/drift/scan_repository.dart';
 import 'package:vernet/repository/network_score_repository.dart';
+import 'package:vernet/services/device_trust_service.dart';
 import 'package:vernet/services/network_score_service.dart';
 import 'package:vernet/values/keys.dart';
 
@@ -73,10 +76,14 @@ void main() {
     final scanRepository = ScanRepository(databaseService);
     final deviceRepository = DeviceRepository(databaseService);
     final networkScoreRepository = NetworkScoreRepository();
+    final deviceTrustService = DeviceTrustService(
+      KnownDeviceRepository(databaseService),
+    );
     final networkScoreService = NetworkScoreService(
       scanRepository: scanRepository,
       deviceRepository: deviceRepository,
       scoreRepository: networkScoreRepository,
+      deviceTrustService: deviceTrustService,
     );
     final networkScoreBloc = NetworkScoreBloc(
       scoreService: networkScoreService,
@@ -101,6 +108,33 @@ void main() {
   });
 
   group('PingPage', () {
+    testWidgets('uses the saved ping count when starting a check',
+        (tester) async {
+      await AppSettings.instance.setPingCount(7);
+      final controller = StreamController<PingEvent>();
+      int? usedCount;
+
+      await tester.pumpWidget(
+        createPingPageTestWidget(
+          PingPage(
+            target: '1.1.1.1',
+            pingBuilder: (host, {count, forceCodepage = false}) {
+              usedCount = count;
+              return FakePing(controller.stream);
+            },
+          ),
+        ),
+      );
+
+      await tester.tap(find.text(l10n.startCheck));
+      await tester.pump();
+
+      expect(usedCount, 7);
+
+      await controller.close();
+      await tester.pumpAndSettle();
+    });
+
     testWidgets('renders all initial UI components and statistics placeholders',
         (tester) async {
       await tester.pumpWidget(createPingPageTestWidget(const PingPage()));

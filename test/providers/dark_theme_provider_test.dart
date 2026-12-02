@@ -49,5 +49,62 @@ void main() {
 
       expect(provider.darkTheme, brightness == Brightness.dark);
     });
+
+    test('AMOLED is a dark theme that reports its own flag', () {
+      provider.themePref = ThemePreference.amoled;
+
+      expect(provider.darkTheme, isTrue);
+      expect(provider.amoled, isTrue);
+
+      provider.themePref = ThemePreference.dark;
+
+      expect(provider.amoled, isFalse);
+    });
+
+    test('appearance defaults stay at the least surprising values', () {
+      expect(provider.fontSize, FontSizePreference.standard);
+      expect(provider.fontSize.scale, 1.0);
+      expect(provider.compactMode, isFalse);
+      expect(provider.highContrast, isFalse);
+    });
+
+    test('font size, compact mode and high contrast notify once each', () {
+      int notifyCount = 0;
+      provider.addListener(() {
+        notifyCount++;
+      });
+
+      provider.fontSize = FontSizePreference.large;
+      provider.compactMode = true;
+      provider.highContrast = true;
+
+      expect(provider.fontSize, FontSizePreference.large);
+      expect(provider.compactMode, isTrue);
+      expect(provider.highContrast, isTrue);
+      expect(notifyCount, 3);
+    });
+
+    test('loadPreferences restores every stored value in one notification',
+        () async {
+      SharedPreferences.setMockInitialValues({
+        'THEMESTATUS_NEW': 'amoled',
+        'FONTSTATUS': 'large',
+        'COMPACTMODESTATUS': true,
+        'HIGHCONTRASTSTATUS': true,
+      });
+
+      int notifyCount = 0;
+      provider.addListener(() {
+        notifyCount++;
+      });
+
+      await provider.loadPreferences();
+
+      expect(provider.themePref, ThemePreference.amoled);
+      expect(provider.fontSize, FontSizePreference.large);
+      expect(provider.compactMode, isTrue);
+      expect(provider.highContrast, isTrue);
+      expect(notifyCount, 1);
+    });
   });
 }

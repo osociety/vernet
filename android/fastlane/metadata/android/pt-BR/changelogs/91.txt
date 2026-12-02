@@ -1,0 +1,8 @@
+Câmeras são detectadas e ganham aba própria.
+Dispositivos recebem avaliação de risco e portas abertas são listadas.
+Cada verificação recebe um relatório de saúde e uma nota.
+Achados reduzem a pontuação e incluem passos de correção.
+A lista mostra portas abertas e filtros por tipo.
+As configurações são agrupadas e podem ser redefinidas com um toque.
+Os números seguem os separadores do seu idioma.
+A barra de status do iOS voltou e as verificações não travam no mDNS.

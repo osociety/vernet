@@ -1,0 +1,3 @@
+Vernet teď mluví 31 jazyky a svůj si můžete vybrat v Nastavení.
+Nová nastavení vzhledu přidávají černou AMOLED, velikost písma, kompaktní režim a vysoký kontrast.
+Zástupce na ploše Linuxu teď odpovídá vašemu jazyku.

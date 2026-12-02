@@ -24,6 +24,62 @@
   "@socketTimeoutDesc": {
     "description": "Settings row subtitle for the socket timeout duration."
   },
+  "scanTimeout": "Scan timeout",
+  "@scanTimeout": {
+    "description": "Settings row title for host scan timeout."
+  },
+  "scanTimeoutDesc": "Recommended: 2 seconds. Applies to the next scan.",
+  "@scanTimeoutDesc": {
+    "description": "Settings row subtitle for host scan timeout."
+  },
+  "scanConcurrency": "Scan concurrency",
+  "@scanConcurrency": {
+    "description": "Settings row title for scan concurrency."
+  },
+  "scanConcurrencyDesc": "Limit simultaneous scan work. Recommended: 32 on mobile or 128 on desktop.",
+  "@scanConcurrencyDesc": {
+    "description": "Settings row subtitle for scan concurrency."
+  },
+  "pingMethod": "Ping method",
+  "@pingMethod": {
+    "description": "Settings row title for ping method."
+  },
+  "pingMethodDesc": "Choose the host ping strategy.",
+  "@pingMethodDesc": {
+    "description": "Settings row subtitle for ping method."
+  },
+  "pingMethodIcmp": "ICMP",
+  "@pingMethodIcmp": {
+    "description": "ICMP ping method option."
+  },
+  "pingMethodTcpFallback": "TCP + ICMP fallback",
+  "@pingMethodTcpFallback": {
+    "description": "TCP ping with ICMP fallback option."
+  },
+  "mdnsDiscovery": "mDNS discovery",
+  "@mdnsDiscovery": {
+    "description": "Settings row title for mDNS neighbor discovery."
+  },
+  "mdnsDiscoveryDesc": "Discover nearby devices that advertise names with mDNS.",
+  "@mdnsDiscoveryDesc": {
+    "description": "Settings row subtitle for mDNS neighbor discovery."
+  },
+  "resetAllSettings": "Reset all settings",
+  "@resetAllSettings": {
+    "description": "Settings index action that restores every app setting."
+  },
+  "resetAllSettingsDesc": "Restores appearance, language, network and feature defaults",
+  "@resetAllSettingsDesc": {
+    "description": "Subtitle of the reset-all-settings action."
+  },
+  "resetAllSettingsConfirmTitle": "Reset all settings?",
+  "@resetAllSettingsConfirmTitle": {
+    "description": "Title of the confirmation dialog before resetting every setting."
+  },
+  "resetAllSettingsConfirmBody": "Theme, language, scan range, timeouts, ping, device trust and online features return to their defaults.",
+  "@resetAllSettingsConfirmBody": {
+    "description": "Body of the reset-all-settings confirmation dialog."
+  },
   "pingCount": "Number of connection checks",
   "@pingCount": {
     "description": "Settings row title for the ping repeat count."
@@ -249,13 +305,13 @@
       }
     }
   },
-  "navHome": "Home",
+  "navHome": "Dashboard",
   "@navHome": {
-    "description": "Sidebar destination that opens the home dashboard."
+    "description": "Sidebar destination that opens the dashboard."
   },
   "navYourNetwork": "Your network",
   "@navYourNetwork": {
-    "description": "Compact app bar title for the home dashboard; the sidebar says navHome instead."
+    "description": "Compact app bar title for the dashboard; the sidebar labels the same destination navHome."
   },
   "navScanNetwork": "Scan your network",
   "@navScanNetwork": {
@@ -320,6 +376,118 @@
   "themeLight": "Light",
   "@themeLight": {
     "description": "Light appearance option."
+  },
+  "themeAmoled": "AMOLED black",
+  "@themeAmoled": {
+    "description": "AMOLED appearance option that paints surfaces pure black."
+  },
+  "themeAmoledDesc": "Pure black backgrounds for OLED screens.",
+  "@themeAmoledDesc": {
+    "description": "Explains what the AMOLED theme changes."
+  },
+  "settingsFontSize": "Font size",
+  "@settingsFontSize": {
+    "description": "Settings row title for the app text size."
+  },
+  "settingsFontSizeDesc": "Scales the app text. System accessibility scaling still applies.",
+  "@settingsFontSizeDesc": {
+    "description": "Explains that the text size composes with the system accessibility scale."
+  },
+  "fontSizeSmall": "Small",
+  "@fontSizeSmall": {
+    "description": "Small text size option."
+  },
+  "fontSizeDefault": "Default",
+  "@fontSizeDefault": {
+    "description": "Default text size option."
+  },
+  "fontSizeLarge": "Large",
+  "@fontSizeLarge": {
+    "description": "Large text size option."
+  },
+  "settingsCompactMode": "Compact mode",
+  "@settingsCompactMode": {
+    "description": "Settings switch title for the denser layout."
+  },
+  "settingsCompactModeDesc": "Denser lists and controls, made for desktop and tablet windows.",
+  "@settingsCompactModeDesc": {
+    "description": "Explains what the compact layout is for."
+  },
+  "settingsHighContrast": "High contrast",
+  "@settingsHighContrast": {
+    "description": "Settings switch title for high contrast mode."
+  },
+  "settingsHighContrastDesc": "Stronger text, borders and critical colors.",
+  "@settingsHighContrastDesc": {
+    "description": "Explains what high contrast mode changes."
+  },
+  "settingsGeneral": "App preferences",
+  "@settingsGeneral": {
+    "description": "Category for appearance, language, and app information."
+  },
+  "settingsGeneralDesc": "Theme, language, updates, and app information",
+  "@settingsGeneralDesc": {
+    "description": "Settings index subtitle describing the app preferences category."
+  },
+  "settingsNetwork": "Network scanning",
+  "@settingsNetwork": {
+    "description": "Category for local network scan settings."
+  },
+  "settingsNetworkDesc": "Device range, timeouts, concurrency, ping method and mDNS",
+  "@settingsNetworkDesc": {
+    "description": "Settings index subtitle describing network scanning options."
+  },
+  "settingsSectionDeviceRange": "Device range",
+  "@settingsSectionDeviceRange": {
+    "description": "Group heading for the scan start and end addresses."
+  },
+  "settingsSectionScanBehavior": "Scan behavior",
+  "@settingsSectionScanBehavior": {
+    "description": "Group heading for timeout, concurrency and ping settings."
+  },
+  "settingsSectionDiscovery": "Discovery",
+  "@settingsSectionDiscovery": {
+    "description": "Group heading for name discovery settings."
+  },
+  "settingsSectionDeviceTrust": "Device trust",
+  "@settingsSectionDeviceTrust": {
+    "description": "Group heading for trust registry and alert settings."
+  },
+  "settingsSectionAppearance": "Appearance & language",
+  "@settingsSectionAppearance": {
+    "description": "Group heading for theme, text size, layout and language preferences."
+  },
+  "settingsSectionAbout": "About & support",
+  "@settingsSectionAbout": {
+    "description": "Group heading for app information, updates and support."
+  },
+  "settingsSectionInternetAccess": "Internet access",
+  "@settingsSectionInternetAccess": {
+    "description": "Group heading for the optional online feature toggle."
+  },
+  "settingsSectionPing": "Ping",
+  "@settingsSectionPing": {
+    "description": "Group heading for the ping count setting."
+  },
+  "settingsSectionNetworkTarget": "Network target",
+  "@settingsSectionNetworkTarget": {
+    "description": "Group heading for the custom subnet setting."
+  },
+  "settingsAdvanced": "Advanced options",
+  "@settingsAdvanced": {
+    "description": "Category for less common network options."
+  },
+  "settingsAdvancedDesc": "Ping count and custom network target",
+  "@settingsAdvancedDesc": {
+    "description": "Settings index subtitle describing advanced network options."
+  },
+  "settingsFeatures": "Online features",
+  "@settingsFeatures": {
+    "description": "Category for optional internet-connected app features."
+  },
+  "settingsFeaturesDesc": "Control Vernet's optional internet access",
+  "@settingsFeaturesDesc": {
+    "description": "Settings index subtitle describing online feature settings."
   },
   "inAppInternetTitle": "In-App Internet",
   "@inAppInternetTitle": {
@@ -1089,15 +1257,6 @@
       }
     }
   },
-  "scanPercentDone": "{percent}% scanned",
-  "@scanPercentDone": {
-    "description": "Progress counter under the spinner on the device list",
-    "placeholders": {
-      "percent": {
-        "type": "String"
-      }
-    }
-  },
   "scanCouldNotFinish": "We could not finish looking for devices",
   "@scanCouldNotFinish": {
     "description": "Failure message on the device list"
@@ -1132,18 +1291,42 @@
   "@scanCompleteOne": {
     "description": "Heading and alert shown when a device scan finishes, singular"
   },
-  "scanProgressPercent": "Scanning {percent}%",
-  "@scanProgressPercent": {
-    "description": "Progress text under the scan progress bar",
+  "scanTabAll": "All",
+  "@scanTabAll": {
+    "description": "Device-scanner tab that shows every discovered device"
+  },
+  "scanTabDevices": "Devices",
+  "@scanTabDevices": {
+    "description": "Device-scanner tab that hides suspected cameras"
+  },
+  "scanTabCameras": "Cameras",
+  "@scanTabCameras": {
+    "description": "Device-scanner tab that shows devices that look like cameras"
+  },
+  "scanTabCount": "{label} ({count})",
+  "@scanTabCount": {
+    "description": "Device-scanner tab label with the number of devices it holds, such as All (12)",
     "placeholders": {
-      "percent": {
+      "label": {
+        "type": "String"
+      },
+      "count": {
         "type": "String"
       }
     }
   },
-  "scanStarting": "Starting scan...",
-  "@scanStarting": {
-    "description": "Progress text before the scan has reported any progress"
+  "scanOpenPortsOne": "1 open port",
+  "@scanOpenPortsOne": {
+    "description": "Device list subtitle for a host with exactly one open port"
+  },
+  "scanOpenPortsMany": "{count} open ports",
+  "@scanOpenPortsMany": {
+    "description": "Device list subtitle for a host with several open ports",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
   },
   "scanThisDevice": "This device",
   "@scanThisDevice": {
@@ -2405,6 +2588,212 @@
       }
     }
   },
+  "notifUntrustedChannelName": "Untrusted devices",
+  "@notifUntrustedChannelName": {
+    "description": "Name of the untrusted device alert channel."
+  },
+  "notifUntrustedChannelDesc": "Alerts when an unknown device joins your network",
+  "@notifUntrustedChannelDesc": {
+    "description": "Description of the untrusted device alert channel."
+  },
+  "notifUntrustedTitle": "New device on your network",
+  "@notifUntrustedTitle": {
+    "description": "Title of the alert for devices that are not trusted."
+  },
+  "notifUntrustedBodyOne": "{device} joined your network. Tap to review it.",
+  "@notifUntrustedBodyOne": {
+    "description": "Body of the alert when one untrusted device joined.",
+    "placeholders": {
+      "device": {
+        "type": "String"
+      }
+    }
+  },
+  "notifUntrustedBodyMany": "{count} new devices joined your network: {devices}",
+  "@notifUntrustedBodyMany": {
+    "description": "Body of the alert when several untrusted devices joined.",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "devices": {
+        "type": "String"
+      }
+    }
+  },
+  "notifUntrustedMore": "and {count} more",
+  "@notifUntrustedMore": {
+    "description": "Tail of the device list when more devices joined than listed.",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "deviceTrustTrusted": "Trusted device",
+  "@deviceTrustTrusted": {
+    "description": "Tooltip on the shield shown for a trusted device."
+  },
+  "deviceTrustUntrusted": "Not a trusted device",
+  "@deviceTrustUntrusted": {
+    "description": "Tooltip on the warning shield shown for an untrusted device."
+  },
+  "deviceTrustMarkedTrusted": "{device} is now trusted",
+  "@deviceTrustMarkedTrusted": {
+    "description": "Confirmation after a device is marked as trusted.",
+    "placeholders": {
+      "device": {
+        "type": "String"
+      }
+    }
+  },
+  "deviceTrustMarkedUntrusted": "{device} is no longer trusted",
+  "@deviceTrustMarkedUntrusted": {
+    "description": "Confirmation after a device is marked as untrusted.",
+    "placeholders": {
+      "device": {
+        "type": "String"
+      }
+    }
+  },
+  "deviceTrustUpdateFailed": "Could not update this device's trust",
+  "@deviceTrustUpdateFailed": {
+    "description": "Shown when saving a trust decision fails."
+  },
+  "deviceTrustCardTitle": "Device trust",
+  "@deviceTrustCardTitle": {
+    "description": "Heading of the trust card on the device detail page."
+  },
+  "deviceTrustCardDescription": "Vernet alerts you when a device you have not trusted joins your network.",
+  "@deviceTrustCardDescription": {
+    "description": "Explanation under the trust card heading."
+  },
+  "deviceTrustToggleLabel": "Trust this device",
+  "@deviceTrustToggleLabel": {
+    "description": "Label of the trust switch."
+  },
+  "deviceTrustToggleOn": "This device is trusted",
+  "@deviceTrustToggleOn": {
+    "description": "Switch subtitle while the device is trusted."
+  },
+  "deviceTrustToggleOff": "This device is not trusted",
+  "@deviceTrustToggleOff": {
+    "description": "Switch subtitle while the device is untrusted."
+  },
+  "trustedDevicesTitle": "Trusted devices",
+  "@trustedDevicesTitle": {
+    "description": "Title of the trust management page."
+  },
+  "trustedDevicesSubtitle": "Review devices you trust and manage join alerts",
+  "@trustedDevicesSubtitle": {
+    "description": "Settings row subtitle opening the trust page."
+  },
+  "trustedDevicesEmpty": "No devices yet. The devices in your first scan become trusted automatically, or add one by its MAC address.",
+  "@trustedDevicesEmpty": {
+    "description": "Empty state of the trust management page."
+  },
+  "trustedDevicesFilterAll": "All",
+  "@trustedDevicesFilterAll": {
+    "description": "Trust filter showing every known device."
+  },
+  "trustedDevicesFilterTrusted": "Trusted",
+  "@trustedDevicesFilterTrusted": {
+    "description": "Trust filter showing only trusted devices."
+  },
+  "trustedDevicesFilterUntrusted": "Untrusted",
+  "@trustedDevicesFilterUntrusted": {
+    "description": "Trust filter showing only untrusted devices."
+  },
+  "trustedDevicesFilterEmpty": "No devices match this filter",
+  "@trustedDevicesFilterEmpty": {
+    "description": "Empty state when the chosen trust filter has no rows."
+  },
+  "trustedDevicesTrustAction": "Trust",
+  "@trustedDevicesTrustAction": {
+    "description": "Action that trusts a listed device."
+  },
+  "trustedDevicesUntrustAction": "Remove trust",
+  "@trustedDevicesUntrustAction": {
+    "description": "Action that revokes trust from a listed device."
+  },
+  "trustedDevicesForget": "Forget device",
+  "@trustedDevicesForget": {
+    "description": "Action that deletes a device from the registry."
+  },
+  "trustedDevicesForgetConfirmTitle": "Forget this device?",
+  "@trustedDevicesForgetConfirmTitle": {
+    "description": "Title of the confirmation before deleting a registry row."
+  },
+  "trustedDevicesForgetConfirmBody": "{device} is removed from the registry. The next scan that finds it treats it as a new device.",
+  "@trustedDevicesForgetConfirmBody": {
+    "description": "Body of the confirmation before deleting a registry row.",
+    "placeholders": {
+      "device": {
+        "type": "String"
+      }
+    }
+  },
+  "trustedDevicesForgotten": "Device forgotten",
+  "@trustedDevicesForgotten": {
+    "description": "Confirmation after deleting a registry row."
+  },
+  "trustedDevicesAddTitle": "Trust a device by MAC address",
+  "@trustedDevicesAddTitle": {
+    "description": "Heading of the manual add form."
+  },
+  "trustedDevicesMacLabel": "MAC address",
+  "@trustedDevicesMacLabel": {
+    "description": "Label of the manual MAC field."
+  },
+  "trustedDevicesNameLabel": "Name (optional)",
+  "@trustedDevicesNameLabel": {
+    "description": "Label of the optional name for a manual device."
+  },
+  "trustedDevicesAddButton": "Add trusted device",
+  "@trustedDevicesAddButton": {
+    "description": "Submit button of the manual add form."
+  },
+  "trustedDevicesMacInvalid": "Enter a MAC address such as 00:1A:2B:3C:4D:5E",
+  "@trustedDevicesMacInvalid": {
+    "description": "Validation error for the manual MAC field."
+  },
+  "trustedDevicesAdded": "Trusted device added",
+  "@trustedDevicesAdded": {
+    "description": "Confirmation after adding a device by MAC address."
+  },
+  "trustedDevicesLastSeen": "Last seen {when}",
+  "@trustedDevicesLastSeen": {
+    "description": "When the registry last saw a device.",
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "trustedDevicesNeverSeen": "Not seen in a scan yet",
+  "@trustedDevicesNeverSeen": {
+    "description": "Shown for a device added only by MAC address."
+  },
+  "settingsTrustedDevicesDesc": "Review trusted devices and add one by MAC address",
+  "@settingsTrustedDevicesDesc": {
+    "description": "Subtitle of the trusted devices settings row."
+  },
+  "settingsAutoTrustNewDevices": "Trust new devices automatically",
+  "@settingsAutoTrustNewDevices": {
+    "description": "Setting that trusts each device a scan finds."
+  },
+  "settingsAutoTrustNewDevicesDesc": "Devices are trusted as soon as a scan finds them",
+  "@settingsAutoTrustNewDevicesDesc": {
+    "description": "Subtitle of the automatic trust setting."
+  },
+  "settingsNotifyUntrustedDevices": "Alert on untrusted devices",
+  "@settingsNotifyUntrustedDevices": {
+    "description": "Setting that enables the join alert."
+  },
+  "settingsNotifyUntrustedDevicesDesc": "Notify when a device you have not trusted joins your network",
+  "@settingsNotifyUntrustedDevicesDesc": {
+    "description": "Subtitle of the untrusted device alert setting."
+  },
   "deviceDetailUnknownDevice": "Unknown device",
   "@deviceDetailUnknownDevice": {
     "description": "Fallback device name."
@@ -2525,6 +2914,392 @@
         "type": "String"
       }
     }
+  },
+  "securityFindingsTitle": "Security findings",
+  "@securityFindingsTitle": {
+    "description": "Heading of the security findings card on device detail."
+  },
+  "securityFindingsSubtitle": "Based on the ports this device exposes on your local network.",
+  "@securityFindingsSubtitle": {
+    "description": "Explains where the security findings come from."
+  },
+  "securityFindingsNone": "No obvious risks on the open ports.",
+  "@securityFindingsNone": {
+    "description": "Security card state when no rule matched."
+  },
+  "securitySeverityCritical": "Critical",
+  "@securitySeverityCritical": {
+    "description": "Severity chip for a finding that needs immediate attention."
+  },
+  "securitySeverityWarning": "Warning",
+  "@securitySeverityWarning": {
+    "description": "Severity chip for a finding that should be addressed."
+  },
+  "securitySeverityInfo": "Info",
+  "@securitySeverityInfo": {
+    "description": "Severity chip for an observation without urgent risk."
+  },
+  "securityFindingTelnetTitle": "Telnet is enabled",
+  "@securityFindingTelnetTitle": {
+    "description": "Title of the Telnet finding."
+  },
+  "securityFindingTelnetBody": "Telnet sends everything, including passwords, without encryption. Disable it and use SSH instead.",
+  "@securityFindingTelnetBody": {
+    "description": "Why an open Telnet port matters."
+  },
+  "securityFindingFtpTitle": "FTP is open",
+  "@securityFindingFtpTitle": {
+    "description": "Title of the FTP finding."
+  },
+  "securityFindingFtpBody": "FTP sends files and credentials in plain text. Prefer SFTP or FTPS.",
+  "@securityFindingFtpBody": {
+    "description": "Why an open FTP port matters."
+  },
+  "securityFindingSmbTitle": "File sharing is exposed",
+  "@securityFindingSmbTitle": {
+    "description": "Title of the SMB finding."
+  },
+  "securityFindingSmbBody": "SMB is reachable from the local network. Keep it limited to trusted devices and turn off SMBv1.",
+  "@securityFindingSmbBody": {
+    "description": "Why an open SMB port matters on a LAN."
+  },
+  "securityFindingNetbiosTitle": "NetBIOS is exposed",
+  "@securityFindingNetbiosTitle": {
+    "description": "Title of the NetBIOS finding."
+  },
+  "securityFindingNetbiosBody": "NetBIOS is reachable from the local network. Windows file sharing needs it, but it widens the attack surface.",
+  "@securityFindingNetbiosBody": {
+    "description": "Why an open NetBIOS port matters on a LAN."
+  },
+  "securityFindingTftpTitle": "TFTP is open",
+  "@securityFindingTftpTitle": {
+    "description": "Title of the TFTP finding."
+  },
+  "securityFindingTftpBody": "TFTP has no authentication. Disable it unless a device on the network needs it.",
+  "@securityFindingTftpBody": {
+    "description": "Why an open TFTP port matters."
+  },
+  "securityFindingRdpTitle": "Remote Desktop is exposed",
+  "@securityFindingRdpTitle": {
+    "description": "Title of the RDP finding."
+  },
+  "securityFindingRdpBody": "RDP allows remote control of this device. Restrict it to trusted hosts and use strong credentials.",
+  "@securityFindingRdpBody": {
+    "description": "Why an open RDP port matters."
+  },
+  "securityFindingVncTitle": "VNC is open",
+  "@securityFindingVncTitle": {
+    "description": "Title of the VNC finding."
+  },
+  "securityFindingVncBody": "VNC often allows remote control with weak or no authentication. Set a password and restrict access.",
+  "@securityFindingVncBody": {
+    "description": "Why an open VNC port matters."
+  },
+  "securityFindingDatabaseTitle": "{service} is reachable",
+  "@securityFindingDatabaseTitle": {
+    "description": "Title of a database finding.",
+    "placeholders": {
+      "service": {
+        "type": "String"
+      }
+    }
+  },
+  "securityFindingDatabaseBody": "A database port is reachable from the local network. Bind it to localhost or restrict it with a firewall.",
+  "@securityFindingDatabaseBody": {
+    "description": "Why an open database port matters."
+  },
+  "securityFindingSnmpTitle": "SNMP is enabled",
+  "@securityFindingSnmpTitle": {
+    "description": "Title of the SNMP finding."
+  },
+  "securityFindingSnmpBody": "SNMP versions 1 and 2c send community strings in plain text. Use SNMPv3 or disable it.",
+  "@securityFindingSnmpBody": {
+    "description": "Why an open SNMP port matters."
+  },
+  "securityFindingWebTitle": "Web interface without encryption",
+  "@securityFindingWebTitle": {
+    "description": "Title of the plain HTTP finding."
+  },
+  "securityFindingWebBody": "HTTP sends traffic in plain text. Use HTTPS when the device supports it.",
+  "@securityFindingWebBody": {
+    "description": "Why an open HTTP port matters."
+  },
+  "securityFindingSshOutdatedTitle": "SSH server looks outdated",
+  "@securityFindingSshOutdatedTitle": {
+    "description": "Title of the outdated SSH finding."
+  },
+  "securityFindingSshOutdatedBody": "The server reports {version}. Vernet recommends {minimum} or newer.",
+  "@securityFindingSshOutdatedBody": {
+    "description": "Why an old SSH version matters.",
+    "placeholders": {
+      "version": {
+        "type": "String"
+      },
+      "minimum": {
+        "type": "String"
+      }
+    }
+  },
+  "securityFindingAlternateTitle": "Possible {service} on a non-standard port",
+  "@securityFindingAlternateTitle": {
+    "description": "Title of a finding for a common service on an alternate port.",
+    "placeholders": {
+      "service": {
+        "type": "String"
+      }
+    }
+  },
+  "securityFindingAlternateBody": "Port {port} is commonly used for {service}. Confirm the service is intended and secured.",
+  "@securityFindingAlternateBody": {
+    "description": "Why an alternate service port is worth checking.",
+    "placeholders": {
+      "port": {
+        "type": "String"
+      },
+      "service": {
+        "type": "String"
+      }
+    }
+  },
+  "findingHowToFix": "How to fix",
+  "@findingHowToFix": {
+    "description": "Heading above the numbered steps that resolve a finding."
+  },
+  "findingMarkDone": "Mark as done",
+  "@findingMarkDone": {
+    "description": "Action that marks a finding's recommendation as handled."
+  },
+  "findingMarkOpen": "Mark as not done",
+  "@findingMarkOpen": {
+    "description": "Action that reopens a recommendation the user marked done."
+  },
+  "findingOpenRouter": "Open router admin",
+  "@findingOpenRouter": {
+    "description": "Action that opens the gateway's admin page in a browser."
+  },
+  "findingDoneTooltip": "Marked done. A later scan that still finds this issue reopens it.",
+  "@findingDoneTooltip": {
+    "description": "Explains how long a done mark lasts."
+  },
+  "securityRemediationTelnet": "1. Disable Telnet in the device's admin panel, usually under Administration or Services.\n2. Use SSH for remote access instead.\n3. If neither is possible, restrict Telnet to trusted devices.",
+  "@securityRemediationTelnet": {
+    "description": "Steps that fix an open Telnet port."
+  },
+  "securityRemediationFtp": "1. Switch the device's file service to SFTP or FTPS.\n2. If plain FTP must stay, limit it to trusted devices.\n3. Change any password that was sent over FTP.",
+  "@securityRemediationFtp": {
+    "description": "Steps that fix an open FTP port."
+  },
+  "securityRemediationSmb": "1. Turn off file sharing on devices that do not need it.\n2. On Windows, disable SMBv1 under Control Panel → Programs → Windows Features.\n3. Keep SMB reachable only from devices you trust.",
+  "@securityRemediationSmb": {
+    "description": "Steps that fix an exposed SMB port."
+  },
+  "securityRemediationNetbios": "1. Disable NetBIOS over TCP/IP in the IPv4 advanced settings of the adapter.\n2. If Windows file sharing needs it, keep sharing limited to trusted devices.",
+  "@securityRemediationNetbios": {
+    "description": "Steps that fix an exposed NetBIOS port."
+  },
+  "securityRemediationTftp": "1. Disable the TFTP server unless a device on your network needs it to boot or update.\n2. If it is required, allow only the device that uses it.",
+  "@securityRemediationTftp": {
+    "description": "Steps that fix an open TFTP port."
+  },
+  "securityRemediationRdp": "1. Turn off Remote Desktop where it is not used.\n2. If you need it, allow only trusted hosts and use a strong account password.\n3. For access from outside, connect through a VPN instead of opening RDP.",
+  "@securityRemediationRdp": {
+    "description": "Steps that fix an exposed Remote Desktop port."
+  },
+  "securityRemediationVnc": "1. Set a strong password on the VNC server, or turn it off when idle.\n2. Restrict connections to a trusted host or subnet.\n3. Use a VPN tunnel instead of exposing VNC directly.",
+  "@securityRemediationVnc": {
+    "description": "Steps that fix an open VNC port."
+  },
+  "securityRemediationDatabase": "1. Bind {service} to localhost so only apps on the device can connect.\n2. If remote access is needed, allow only one host through the firewall.\n3. Make sure the database user has a strong password.",
+  "@securityRemediationDatabase": {
+    "description": "Steps that fix a database port reachable from the network.",
+    "placeholders": {
+      "service": {
+        "type": "String"
+      }
+    }
+  },
+  "securityRemediationSnmp": "1. Use SNMPv3, which supports authentication and encryption.\n2. If the device only offers v1 or v2c, disable SNMP or change the community string.\n3. Allow SNMP only from your management host.",
+  "@securityRemediationSnmp": {
+    "description": "Steps that fix an exposed SNMP port."
+  },
+  "securityRemediationWeb": "1. Enable HTTPS in the device's settings if the interface supports it.\n2. Keep HTTP only if another tool on the network needs it.\n3. Avoid entering passwords on the HTTP page.",
+  "@securityRemediationWeb": {
+    "description": "Steps for a web interface without encryption."
+  },
+  "securityRemediationOutdatedSsh": "1. Update the SSH server to OpenSSH 8.0 or newer.\n2. If it ships with firmware, check the vendor's update page.\n3. Until you update, use keys rather than passwords.",
+  "@securityRemediationOutdatedSsh": {
+    "description": "Steps for an outdated OpenSSH server."
+  },
+  "securityRemediationAlternate": "1. Confirm that {service} on port {port} is intended.\n2. If it is not, close the port or stop the service on the device.\n3. If it is, make sure it requires a login and stays updated.",
+  "@securityRemediationAlternate": {
+    "description": "Steps for a possible service on an alternate port.",
+    "placeholders": {
+      "service": {
+        "type": "String"
+      },
+      "port": {
+        "type": "String"
+      }
+    }
+  },
+  "deviceRiskLevelLow": "Low",
+  "@deviceRiskLevelLow": {
+    "description": "Risk tier chip for a device with no risk factors."
+  },
+  "deviceRiskLevelMedium": "Medium",
+  "@deviceRiskLevelMedium": {
+    "description": "Risk tier chip for a device with unknown identity or unusual ports."
+  },
+  "deviceRiskLevelHigh": "High",
+  "@deviceRiskLevelHigh": {
+    "description": "Risk tier chip for a device exposing risky services or with an unknown identity."
+  },
+  "deviceRiskLowDescription": "Known device type with only standard ports.",
+  "@deviceRiskLowDescription": {
+    "description": "Tooltip of the low risk chip."
+  },
+  "deviceRiskReasonVulnerableService": "Exposes a service with known weaknesses",
+  "@deviceRiskReasonVulnerableService": {
+    "description": "Risk reason for a device with a critical or warning finding."
+  },
+  "deviceRiskReasonUnknownVendor": "Hardware vendor is unrecognized",
+  "@deviceRiskReasonUnknownVendor": {
+    "description": "Risk reason for a globally administered MAC that resolved no vendor."
+  },
+  "deviceRiskReasonIntermittent": "Comes and goes between scans",
+  "@deviceRiskReasonIntermittent": {
+    "description": "Risk reason for a device absent from many scans while it was known."
+  },
+  "deviceRiskReasonUnknownDeviceType": "Device type is unknown",
+  "@deviceRiskReasonUnknownDeviceType": {
+    "description": "Risk reason for a device whose type could not be inferred."
+  },
+  "deviceRiskReasonUnusualPorts": "Uses unusual ports",
+  "@deviceRiskReasonUnusualPorts": {
+    "description": "Risk reason for alternate or unnamed open ports."
+  },
+  "healthReportTitle": "Network health report",
+  "@healthReportTitle": {
+    "description": "Title of the full-page report and the copied text."
+  },
+  "healthReportOpenTooltip": "Health report",
+  "@healthReportOpenTooltip": {
+    "description": "Tooltip of the scan report action that opens the health report."
+  },
+  "healthReportCopyTooltip": "Copy report",
+  "@healthReportCopyTooltip": {
+    "description": "Tooltip of the action that copies the report as text."
+  },
+  "healthReportCopied": "Report copied to the clipboard",
+  "@healthReportCopied": {
+    "description": "Confirmation after copying the health report."
+  },
+  "healthReportLoadError": "Could not build the health report",
+  "@healthReportLoadError": {
+    "description": "Failure message when the report cannot be built."
+  },
+  "healthReportScoreOf": "{score} / 100",
+  "@healthReportScoreOf": {
+    "description": "Score under the grade letter.",
+    "placeholders": {
+      "score": {
+        "type": "String"
+      }
+    }
+  },
+  "healthReportTextGrade": "Grade {grade} ({score}/100)",
+  "@healthReportTextGrade": {
+    "description": "Grade line of the copied text report.",
+    "placeholders": {
+      "grade": {
+        "type": "String"
+      },
+      "score": {
+        "type": "String"
+      }
+    }
+  },
+  "healthReportTextDevices": "Devices: {total} ({low} low, {medium} medium, {high} high)",
+  "@healthReportTextDevices": {
+    "description": "Device line of the copied text report.",
+    "placeholders": {
+      "total": {
+        "type": "String"
+      },
+      "low": {
+        "type": "String"
+      },
+      "medium": {
+        "type": "String"
+      },
+      "high": {
+        "type": "String"
+      }
+    }
+  },
+  "healthReportTrendImproving": "Improving since the last scan",
+  "@healthReportTrendImproving": {
+    "description": "Trend when the score rose by five points or more."
+  },
+  "healthReportTrendDegrading": "Degrading since the last scan",
+  "@healthReportTrendDegrading": {
+    "description": "Trend when the score fell by five points or more."
+  },
+  "healthReportTrendStable": "Stable since the last scan",
+  "@healthReportTrendStable": {
+    "description": "Trend when the score moved less than five points."
+  },
+  "healthReportTrendUnknown": "No earlier report to compare",
+  "@healthReportTrendUnknown": {
+    "description": "Trend when no previous report exists."
+  },
+  "healthReportCriticalTitle": "Critical issues",
+  "@healthReportCriticalTitle": {
+    "description": "Section of findings that need immediate attention."
+  },
+  "healthReportWarningTitle": "Warnings",
+  "@healthReportWarningTitle": {
+    "description": "Section of potential risks to address."
+  },
+  "healthReportInfoTitle": "Info",
+  "@healthReportInfoTitle": {
+    "description": "Section of general observations."
+  },
+  "healthReportNoFindings": "Nothing found",
+  "@healthReportNoFindings": {
+    "description": "Empty state of a finding section."
+  },
+  "healthReportDeviceSummary": "Device summary",
+  "@healthReportDeviceSummary": {
+    "description": "Title of the section that counts devices by risk tier."
+  },
+  "healthReportNotableDevices": "High-risk devices",
+  "@healthReportNotableDevices": {
+    "description": "Subtitle listing the devices in the high risk tier."
+  },
+  "healthReportNoHighRisk": "No device is rated high risk",
+  "@healthReportNoHighRisk": {
+    "description": "Empty state of the high-risk device list."
+  },
+  "healthReportGradeA": "Excellent",
+  "@healthReportGradeA": {
+    "description": "Word shown beside grade A."
+  },
+  "healthReportGradeB": "Good",
+  "@healthReportGradeB": {
+    "description": "Word shown beside grade B."
+  },
+  "healthReportGradeC": "Fair",
+  "@healthReportGradeC": {
+    "description": "Word shown beside grade C."
+  },
+  "healthReportGradeD": "Poor",
+  "@healthReportGradeD": {
+    "description": "Word shown beside grade D."
+  },
+  "healthReportGradeF": "Critical",
+  "@healthReportGradeF": {
+    "description": "Word shown beside grade F."
   },
   "portDescFtp": "FTP - File Transfer Protocol",
   "@portDescFtp": {
@@ -2657,6 +3432,22 @@
   "scoreSecurityUnknownTip": "Tip: Identify unknown devices or run network scan to refresh device list",
   "@scoreSecurityUnknownTip": {
     "description": "Advice shown when devices are unidentified."
+  },
+  "scoreSecurityUntrustedDevices": "✗ {count} untrusted device(s) on network (-{points} points)",
+  "@scoreSecurityUntrustedDevices": {
+    "description": "Security factor counting devices the user marked untrusted.",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "points": {
+        "type": "String"
+      }
+    }
+  },
+  "scoreSecurityUntrustedTip": "Tip: Review them in Settings → Trusted devices, or mark them trusted from the scan results",
+  "@scoreSecurityUntrustedTip": {
+    "description": "Advice shown when untrusted devices are on the network."
   },
   "scoreSecurityAllIdentified": "✓ All {count} device(s) identified",
   "@scoreSecurityAllIdentified": {
@@ -3359,9 +4150,125 @@
   "@scoreVulnActionPorts": {
     "description": "Third remediation step."
   },
-  "scoreVulnActionTrust": "• Consider enabling device trust features",
+  "scoreVulnActionTrust": "• Review untrusted devices and mark the ones you recognize as trusted",
   "@scoreVulnActionTrust": {
     "description": "Fourth remediation step."
+  },
+  "scoreVulnCriticalFinding": "✗ {service} exposed on {address} (-{points} points)",
+  "@scoreVulnCriticalFinding": {
+    "description": "Breakdown line for one critical service finding from the latest scan.",
+    "placeholders": {
+      "service": {
+        "type": "String"
+      },
+      "address": {
+        "type": "String"
+      },
+      "points": {
+        "type": "String"
+      }
+    }
+  },
+  "scoreVulnWarningFinding": "~ {service} exposed on {address} (-{points} points)",
+  "@scoreVulnWarningFinding": {
+    "description": "Breakdown line for one warning service finding from the latest scan.",
+    "placeholders": {
+      "service": {
+        "type": "String"
+      },
+      "address": {
+        "type": "String"
+      },
+      "points": {
+        "type": "String"
+      }
+    }
+  },
+  "scoreVulnInfoFinding": "~ {service} exposed on {address} (-{points} points)",
+  "@scoreVulnInfoFinding": {
+    "description": "Breakdown line for one informational service finding from the latest scan.",
+    "placeholders": {
+      "service": {
+        "type": "String"
+      },
+      "address": {
+        "type": "String"
+      },
+      "points": {
+        "type": "String"
+      }
+    }
+  },
+  "scoreVulnHygiene": "~ {risky} of {total} exposed service(s) are risky ({percent}%) (-{points} points)",
+  "@scoreVulnHygiene": {
+    "description": "Service-hygiene factor naming how much of the exposed surface is risky.",
+    "placeholders": {
+      "risky": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      },
+      "percent": {
+        "type": "String"
+      },
+      "points": {
+        "type": "String"
+      }
+    }
+  },
+  "scoreVulnNoFindings": "✓ No risky services found among {total} exposed service(s)",
+  "@scoreVulnNoFindings": {
+    "description": "Vulnerability factor when the scan exposed services but flagged none.",
+    "placeholders": {
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "scoreVulnNoExposedServices": "✓ No open services were reported by the last scan",
+  "@scoreVulnNoExposedServices": {
+    "description": "Vulnerability factor when the scan found no open ports at all."
+  },
+  "scoreVulnDeviceTrust": "~ Device trust: {untrusted} untrusted, {unidentified} unidentified device(s)",
+  "@scoreVulnDeviceTrust": {
+    "description": "Device-trust factor listing the counts the Security dimension already charged.",
+    "placeholders": {
+      "untrusted": {
+        "type": "String"
+      },
+      "unidentified": {
+        "type": "String"
+      }
+    }
+  },
+  "scoreVulnDeviceTrustClean": "✓ Every device is identified and trusted",
+  "@scoreVulnDeviceTrustClean": {
+    "description": "Device-trust factor when every device is identified and trusted."
+  },
+  "scoreVulnNoScanDesc": "Run a network scan to check for exposed services",
+  "@scoreVulnNoScanDesc": {
+    "description": "Vulnerability description when no scan has finished yet."
+  },
+  "scoreVulnNoScan": "✗ No network scan found (-50 points)",
+  "@scoreVulnNoScan": {
+    "description": "Vulnerability factor when no scan has finished yet."
+  },
+  "scoreVulnNoScanTip": "Tip: Run a network scan from the home screen",
+  "@scoreVulnNoScanTip": {
+    "description": "Advice shown when no scan has finished yet."
+  },
+  "scoreVulnUnableDesc": "Unable to read the last scan",
+  "@scoreVulnUnableDesc": {
+    "description": "Vulnerability description when the stored scan could not be read."
+  },
+  "scoreVulnUnable": "✗ Last scan could not be read",
+  "@scoreVulnUnable": {
+    "description": "Vulnerability factor when the stored scan could not be read."
+  },
+  "scoreVulnUnableTip": "Tip: Run a network scan again",
+  "@scoreVulnUnableTip": {
+    "description": "Advice shown when the stored scan could not be read."
   },
   "scoreDimSecurity": "Security",
   "@scoreDimSecurity": {
@@ -3500,6 +4407,14 @@
   "scoreActionScanSubtitle": "Discover devices and assess security",
   "@scoreActionScanSubtitle": {
     "description": "Subtitles for the host-scan remediation card."
+  },
+  "scoreActionTrustTitle": "Review Trusted Devices",
+  "@scoreActionTrustTitle": {
+    "description": "Remediation card that opens the device trust registry."
+  },
+  "scoreActionTrustSubtitle": "Mark the devices that belong on your network as trusted",
+  "@scoreActionTrustSubtitle": {
+    "description": "Subtitle for the device-trust remediation card."
   },
   "scoreActionWifiTitle": "Check Wi-Fi Connection",
   "@scoreActionWifiTitle": {
@@ -3869,20 +4784,16 @@
   "@whatsNewReleaseLink": {
     "description": "Link at the foot of the release-notes dialog that opens the running build's own GitHub release page, where the full asset list and the discussion live."
   },
-  "changelogGermanTranslation": "Vernet now speaks German",
-  "@changelogGermanTranslation": {
+  "changelogLanguages": "Vernet now speaks 31 languages, and you can pick yours in settings",
+  "@changelogLanguages": {
     "description": "What's New release-note bullet."
   },
-  "changelogLanguageChoice": "Choose your language on first run or in Settings",
-  "@changelogLanguageChoice": {
+  "changelogAppearance": "New appearance settings add an AMOLED black theme, text size, compact mode and high contrast",
+  "@changelogAppearance": {
     "description": "What's New release-note bullet."
   },
-  "changelogLocaleDates": "Times and dates follow your language",
-  "@changelogLocaleDates": {
-    "description": "What's New release-note bullet."
-  },
-  "changelogAndroidWifiSignal": "Wi-Fi signal reads more accurately on Android",
-  "@changelogAndroidWifiSignal": {
+  "changelogSnapLanguage": "The Linux desktop entry now follows your language",
+  "@changelogSnapLanguage": {
     "description": "What's New release-note bullet."
   },
   "commonCouldNotLaunch": "Could not launch {url}",
@@ -3947,6 +4858,10 @@
   "@deviceTypeNas": {
     "description": "Device type the scanner infers from FTP plus SMB ports."
   },
+  "deviceTypeCamera": "Camera",
+  "@deviceTypeCamera": {
+    "description": "Device type the scanner infers from RTSP or camera service ports."
+  },
   "settingsValueRequired": "Please enter a value",
   "@settingsValueRequired": {
     "description": "Form error shown when a settings field is left empty."
@@ -3974,5 +4889,166 @@
   "netStepsHeading": "Troubleshooting Steps",
   "@netStepsHeading": {
     "description": "Heading above the fix-it list in the connection details dialog."
+  },
+  "cameraDetectionTitle": "Camera Detection",
+  "@cameraDetectionTitle": {
+    "description": "Title of the camera detection page and the Home button that opens it."
+  },
+  "cameraDetectionDisclaimer": "Scans only the network this device is on and lists devices that may be cameras. Matches are a guess from public vendor lists and open ports, so a flagged device can be something else. Vernet never connects to a camera's video stream.",
+  "@cameraDetectionDisclaimer": {
+    "description": "Legal note shown at the top of the camera detection page."
+  },
+  "cameraDetectionRescan": "Scan again",
+  "@cameraDetectionRescan": {
+    "description": "Button that repeats the camera detection scan."
+  },
+  "cameraDetectionScanning": "Looking for camera-like devices…",
+  "@cameraDetectionScanning": {
+    "description": "Title of the progress card while the camera scan runs."
+  },
+  "cameraDetectionProgress": "{percent}% of the scan finished",
+  "@cameraDetectionProgress": {
+    "description": "Progress line under the camera scan bar; percent is a rounded whole number.",
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "cameraDetectionScanFailed": "The scan could not finish. Check the Wi-Fi connection and try again.",
+  "@cameraDetectionScanFailed": {
+    "description": "Message shown when the camera scan ends in an error."
+  },
+  "cameraDetectionResultsOne": "1 suspected camera",
+  "@cameraDetectionResultsOne": {
+    "description": "Heading above the found devices when exactly one looks like a camera."
+  },
+  "cameraDetectionResultsMany": "{count} suspected cameras",
+  "@cameraDetectionResultsMany": {
+    "description": "Heading above the found devices when more than one looks like a camera.",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "cameraDetectionFoundSoFarOne": "1 suspected camera so far",
+  "@cameraDetectionFoundSoFarOne": {
+    "description": "Heading shown during the scan when one suspect has arrived already."
+  },
+  "cameraDetectionFoundSoFarMany": "{count} suspected cameras so far",
+  "@cameraDetectionFoundSoFarMany": {
+    "description": "Heading shown during the scan when several suspects have arrived already.",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "cameraDetectionNoCameras": "No camera-like devices found",
+  "@cameraDetectionNoCameras": {
+    "description": "Empty result title when the camera scan matched nothing."
+  },
+  "cameraDetectionNoCamerasHint": "Nothing on this network matched a camera vendor, port or name. A camera that is powered off or on another network cannot be seen.",
+  "@cameraDetectionNoCamerasHint": {
+    "description": "Empty result body explaining what a miss can mean."
+  },
+  "cameraDetectionNotACamera": "Not a camera",
+  "@cameraDetectionNotACamera": {
+    "description": "Action that hides this device from the camera list."
+  },
+  "cameraDetectionDismissed": "Hidden from camera scans",
+  "@cameraDetectionDismissed": {
+    "description": "Snack bar confirming that a device was marked as not a camera."
+  },
+  "cameraDetectionUndo": "Undo",
+  "@cameraDetectionUndo": {
+    "description": "Snack bar action that restores a hidden device."
+  },
+  "cameraConfidenceHigh": "High confidence",
+  "@cameraConfidenceHigh": {
+    "description": "Confidence label for a device with several strong camera signals."
+  },
+  "cameraConfidenceMedium": "May be a camera",
+  "@cameraConfidenceMedium": {
+    "description": "Confidence label for a device with weaker camera signals."
+  },
+  "cameraConfidenceLow": "Low confidence",
+  "@cameraConfidenceLow": {
+    "description": "Confidence label for a device matched only by a generic signal."
+  },
+  "cameraManufacturer": "Maker: {brand}",
+  "@cameraManufacturer": {
+    "description": "Line naming the camera vendor behind a detection; brand is the vendor name.",
+    "placeholders": {
+      "brand": {
+        "type": "String"
+      }
+    }
+  },
+  "cameraOpenPorts": "Open ports: {ports}",
+  "@cameraOpenPorts": {
+    "description": "Line listing the open ports of a suspected camera.",
+    "placeholders": {
+      "ports": {
+        "type": "String"
+      }
+    }
+  },
+  "cameraSignalVendor": "Known camera maker",
+  "@cameraSignalVendor": {
+    "description": "Signal chip shown when the network adapter vendor makes cameras."
+  },
+  "cameraSignalRtsp": "RTSP port open",
+  "@cameraSignalRtsp": {
+    "description": "Signal chip shown when the RTSP streaming port answers."
+  },
+  "cameraSignalServicePort": "Camera service port open",
+  "@cameraSignalServicePort": {
+    "description": "Signal chip shown when a vendor-specific camera service port answers."
+  },
+  "cameraSignalName": "Camera-like name",
+  "@cameraSignalName": {
+    "description": "Signal chip shown when the hostname looks like a camera."
+  },
+  "cameraSignalWebPort": "Web admin port open",
+  "@cameraSignalWebPort": {
+    "description": "Signal chip shown when only a generic web admin port answers."
+  },
+  "cameraBlockButton": "How to block",
+  "@cameraBlockButton": {
+    "description": "Button that opens the router blocking guidance for a detection."
+  },
+  "cameraBlockTitle": "Block this device on your router",
+  "@cameraBlockTitle": {
+    "description": "Title of the dialog explaining how to block a suspected camera."
+  },
+  "cameraBlockIntro": "Blocking happens on the router, not in Vernet. These steps work in most router admin pages:",
+  "@cameraBlockIntro": {
+    "description": "Intro above the numbered router blocking steps."
+  },
+  "cameraBlockStepOpenRouter": "Open your router's admin page and sign in.",
+  "@cameraBlockStepOpenRouter": {
+    "description": "First blocking step: reach the router admin page."
+  },
+  "cameraBlockStepFindList": "Find the list of connected or known devices.",
+  "@cameraBlockStepFindList": {
+    "description": "Second blocking step: open the router's device list."
+  },
+  "cameraBlockStepMatchDevice": "Match the device by its IP address and, when shown, its MAC address.",
+  "@cameraBlockStepMatchDevice": {
+    "description": "Third blocking step: identify the suspect in the router list."
+  },
+  "cameraBlockStepPause": "Pause its internet access, or remove it from the allowed devices.",
+  "@cameraBlockStepPause": {
+    "description": "Fourth blocking step: cut the device off on the router."
+  },
+  "cameraBlockStepNotYours": "If the device is not yours, also change the Wi-Fi password so it cannot rejoin.",
+  "@cameraBlockStepNotYours": {
+    "description": "Fifth blocking step: lock out an unknown device for good."
+  },
+  "cameraBlockOpenRouter": "Open router page",
+  "@cameraBlockOpenRouter": {
+    "description": "Dialog action that opens the router admin page at the gateway address."
   }
 }

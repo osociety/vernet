@@ -30,5 +30,32 @@ void main() {
       final theme = await preference.getTheme();
       expect(theme, ThemePreference.light);
     });
+
+    test('persists and returns the AMOLED theme', () async {
+      await preference.setDarkTheme(ThemePreference.amoled);
+      final theme = await preference.getTheme();
+      expect(theme, ThemePreference.amoled);
+    });
+
+    test('uses the standard font size when nothing stored', () async {
+      expect(await preference.getFontSize(), FontSizePreference.standard);
+    });
+
+    test('persists and returns the font size', () async {
+      await preference.setFontSize(FontSizePreference.large);
+      expect(await preference.getFontSize(), FontSizePreference.large);
+    });
+
+    test('compact mode is off until stored', () async {
+      expect(await preference.getCompactMode(), isFalse);
+      await preference.setCompactMode(true);
+      expect(await preference.getCompactMode(), isTrue);
+    });
+
+    test('high contrast is off until stored', () async {
+      expect(await preference.getHighContrast(), isFalse);
+      await preference.setHighContrast(true);
+      expect(await preference.getHighContrast(), isTrue);
+    });
   });
 }

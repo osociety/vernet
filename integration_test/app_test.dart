@@ -11,6 +11,7 @@ import 'package:vernet/injection.dart';
 import 'package:vernet/repository/notification_service.dart';
 import 'package:vernet/values/globals.dart' as globals;
 
+import 'camera_detection/camera_detection.dart' as camera_detection_test;
 import 'device_detail/device_detail.dart' as device_detail_test;
 import 'dns/lookup/lookup.dart' as lookup_test;
 import 'dns/reverse_lookup/reverse_lookup.dart' as reverse_lookup;
@@ -18,6 +19,7 @@ import 'home_page/home_page.dart' as home_page_test;
 import 'network_score/network_score.dart' as network_score_test;
 import 'network_troubleshooting_test/ping_test/ping.dart' as ping_test;
 import 'port_scan/ipv6_port_scan.dart' as ipv6_port_scan_test;
+import 'scan_insights/scan_insights.dart' as scan_insights_test;
 import 'scan_report/scan_report.dart' as scan_report_test;
 import 'server_checker/server_checker_test.dart' as server_checker_test;
 import 'settings/settings.dart' as settings_test;
@@ -67,10 +69,12 @@ void main() {
   reverse_lookup.main();
   settings_test.main();
   home_page_test.main();
+  camera_detection_test.main();
   wake_on_lan_test.main();
   server_checker_test.main();
   device_detail_test.main();
   scan_report_test.main();
+  scan_insights_test.main();
   speed_test_test.main();
   network_score_test.main();
   subnet_calculator_test.main();

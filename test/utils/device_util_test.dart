@@ -13,6 +13,7 @@ DeviceData _device({
   String gatewayIp = '192.168.0.1',
   String? mdnsDomainName,
   String hostMake = 'Some Device',
+  String? deviceType,
 }) {
   return DeviceData(
     id: 1,
@@ -23,6 +24,7 @@ DeviceData _device({
     currentDeviceIp: currentIp,
     scanId: 1,
     mdnsDomainName: mdnsDomainName,
+    deviceType: deviceType,
   );
 }
 
@@ -85,6 +87,38 @@ void main() {
 
       expect(DeviceUtil.getDeviceMake(device), 'My Host');
     });
+
+    test('shows the inferred type when the network reported no name', () {
+      final camera = _device(
+        hostMake: 'Generic Device',
+        deviceType: 'Camera',
+      );
+
+      expect(DeviceUtil.getDeviceMake(camera), 'Camera');
+      expect(
+        DeviceUtil.makeLabel(l10nDe(), DeviceUtil.getDeviceMake(camera)),
+        l10nDe().deviceTypeCamera,
+      );
+    });
+
+    test('shows the type even without a placeholder name', () {
+      final camera = _device(hostMake: '', deviceType: 'Camera');
+
+      expect(DeviceUtil.getDeviceMake(camera), 'Camera');
+    });
+
+    test('keeps the placeholder when the type adds nothing', () {
+      expect(
+        DeviceUtil.getDeviceMake(
+          _device(hostMake: 'Generic Device', deviceType: 'Unknown Device'),
+        ),
+        'Generic Device',
+      );
+      expect(
+        DeviceUtil.getDeviceMake(_device(hostMake: 'Generic Device')),
+        'Generic Device',
+      );
+    });
   });
 
   group('DeviceUtil.getIconData', () {
@@ -131,6 +165,14 @@ void main() {
       expect(
         DeviceUtil.typeLabel(l10nDe(), 'Linux/Unix Device'),
         l10nDe().deviceTypeLinuxUnixDevice,
+      );
+      expect(
+        DeviceUtil.typeLabel(l10nDe(), 'Camera'),
+        l10nDe().deviceTypeCamera,
+      );
+      expect(
+        DeviceUtil.typeLabel(l10nDe(), 'Camera'),
+        isNot(l10nEn().deviceTypeCamera),
       );
     });
 

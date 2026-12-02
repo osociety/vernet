@@ -44,6 +44,7 @@ const Set<String> kGermanKeepsTheEnglish = {
   'signalStrengthUnit',
   'serverCheckerLatencyMs',
   'serverCheckerHttpStatus',
+  'pingMethodIcmp',
   'deviceDetailPortNumber',
   'neighborVlan',
   'portScanChipSsh',
@@ -51,6 +52,7 @@ const Set<String> kGermanKeepsTheEnglish = {
   'portScanChipHttps',
   'deviceTypeNas',
   'deviceDetailPing',
+  'settingsSectionPing',
 
   // Labels German networking uses as-is.
   'homeInternet',
@@ -70,18 +72,21 @@ const Set<String> kGermanKeepsTheEnglish = {
   'speedTestMetricDownload',
   'speedTestMetricUpload',
   'commonName',
+  'trustedDevicesNameLabel',
   'wakeOnLanNameLabel',
   'scanHistoryScansLabel',
   'scanHistoryStatusColumn',
   'scoreFactorsInfo',
   'updatesChannelBeta',
   'speedCapGaming',
+  'securitySeverityInfo',
 
   // Nothing but a placeholder and a label German abbreviates the same way.
   'pingSummaryMin',
   'pingSummaryMax',
   'speedTestServerAt',
   'scoreSpeedServerAt',
+  'scanTabCount',
 };
 
 /// The message entries of one ARB file, metadata (`@`-prefixed) left out.

@@ -1,0 +1,3 @@
+O Vernet agora fala 31 idiomas, e você escolhe o seu nas Configurações.
+As novas configurações de aparência trazem AMOLED preto, tamanho da fonte, modo compacto e alto contraste.
+A entrada de área de trabalho do Linux agora segue o seu idioma.

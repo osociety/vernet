@@ -15,6 +15,7 @@ import 'package:vernet/models/ndt7_result.dart';
 import 'package:vernet/models/network_connection_status.dart';
 import 'package:vernet/models/wifi_info.dart';
 import 'package:vernet/models/wifi_metrics.dart';
+import 'package:vernet/pages/camera_detection/camera_detection_page.dart';
 import 'package:vernet/pages/donate_page.dart';
 import 'package:vernet/pages/host_scan_page/host_scan_page.dart';
 import 'package:vernet/pages/host_scan_page/scan_history/scan_history_page.dart';
@@ -25,6 +26,7 @@ import 'package:vernet/pages/speed_test/speed_test_page.dart';
 import 'package:vernet/repository/network_score_repository.dart';
 import 'package:vernet/repository/notification_service.dart';
 import 'package:vernet/repository/wifi_repository.dart';
+import 'package:vernet/services/device_trust_service.dart';
 import 'package:vernet/services/impls/device_scanner_service.dart';
 import 'package:vernet/services/network_connectivity_service.dart';
 import 'package:vernet/ui/adaptive/adaptive_circular_progress_bar.dart';
@@ -132,6 +134,14 @@ class _WifiDetailState extends State<HomePage> {
         await NotificationService.showNotificationWithActions(
           deviceCount: devices.length,
         );
+        try {
+          if (getIt.isRegistered<DeviceTrustService>()) {
+            await getIt<DeviceTrustService>()
+                .recordScan(devices.values.toList());
+          }
+        } catch (error) {
+          debugPrint('Device trust evaluation failed: $error');
+        }
       });
     }
 
@@ -271,6 +281,15 @@ class _WifiDetailState extends State<HomePage> {
     Navigator.push(
       context,
       MaterialPageRoute<void>(builder: (context) => const ScanHistoryPage()),
+    );
+  }
+
+  void _openCameraDetection(WifiInfo info) {
+    Navigator.push(
+      context,
+      MaterialPageRoute<void>(
+        builder: (context) => CameraDetectionPage(wifiInfo: info),
+      ),
     );
   }
 
@@ -438,6 +457,18 @@ class _WifiDetailState extends State<HomePage> {
               ),
             ],
           ),
+          const SizedBox(height: 10),
+          SizedBox(
+            width: double.infinity,
+            child: OutlinedButton.icon(
+              key: WidgetKey.cameraDetectionButton.key,
+              onPressed: (connected || globals.testingActive)
+                  ? () => _openCameraDetection(info)
+                  : null,
+              icon: const Icon(Icons.videocam_outlined),
+              label: Text(l10n.cameraDetectionTitle),
+            ),
+          ),
         ],
       ),
     );
@@ -525,7 +556,7 @@ class _WifiDetailState extends State<HomePage> {
                     ),
                     const SizedBox(width: 8),
                     Text(
-                      '${speedData.downloadMbps.toStringAsFixed(1)} Mbps',
+                      '${formatDecimal(l10n.localeName, speedData.downloadMbps)} Mbps',
                       style: Theme.of(context).textTheme.titleLarge?.copyWith(
                             fontWeight: FontWeight.w700,
                             color: colors.primary,
@@ -556,7 +587,7 @@ class _WifiDetailState extends State<HomePage> {
                     ),
                     const SizedBox(width: 8),
                     Text(
-                      '${speedData.uploadMbps.toStringAsFixed(1)} Mbps',
+                      '${formatDecimal(l10n.localeName, speedData.uploadMbps)} Mbps',
                       style: Theme.of(context).textTheme.titleLarge?.copyWith(
                             fontWeight: FontWeight.w700,
                             color: colors.tertiary,
@@ -587,7 +618,7 @@ class _WifiDetailState extends State<HomePage> {
                     ),
                     const SizedBox(width: 8),
                     Text(
-                      '${speedData.latencyMs.toStringAsFixed(0)} ms',
+                      '${formatDecimal(l10n.localeName, speedData.latencyMs, fractionDigits: 0)} ms',
                       style: Theme.of(context).textTheme.titleLarge?.copyWith(
                             fontWeight: FontWeight.w700,
                             color:

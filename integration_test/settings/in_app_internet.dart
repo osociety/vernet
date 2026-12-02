@@ -8,6 +8,7 @@ import 'package:vernet/database/drift/drift_database.dart';
 import 'package:vernet/helper/app_settings.dart';
 import 'package:vernet/injection.dart';
 import 'package:vernet/main.dart';
+import 'package:vernet/pages/settings_category_page.dart';
 import 'package:vernet/repository/notification_service.dart';
 import 'package:vernet/values/build_flavor.dart';
 import 'package:vernet/values/globals.dart' as globals;
@@ -48,6 +49,11 @@ void main() {
       await tester.pumpAndSettle();
 
       await TestUtils.tapSettingsButton(tester, find);
+      await TestUtils.tapSettingsCategory(
+        WidgetKey.settingsOnlineFeaturesCategory,
+        tester,
+        find,
+      );
 
       await TestUtils.tapByWidgetKey(
         WidgetKey.inAppInternetSwitch,
@@ -56,13 +62,30 @@ void main() {
       );
 
       // The fdroid flavor ships no update check at all, so the tile this step
-      // reaches for is never built there.
+      // reaches for is never built there. Updates now live with app preferences
+      // rather than the online-feature toggle.
       if (kUpdateChecksEnabled) {
-        await TestUtils.scrollUntilVisibleByWidgetKey(
-          WidgetKey.updateSettingsTile,
+        await TestUtils.tapByWidgetKey(
+          WidgetKey.settingsCategoryBackButton,
           tester,
           find,
-          200.0,
+        );
+        await TestUtils.tapSettingsCategory(
+          WidgetKey.settingsGeneralCategory,
+          tester,
+          find,
+        );
+        await TestUtils.waitForWidget(
+          tester,
+          find.byType(SettingsCategoryPage),
+        );
+        // The updates tile sits below the appearance rows added for #553, so
+        // it is not built yet. scrollUntilVisibleByWidgetKey would fall back to
+        // the sidebar's Scrollable on a desktop window and never reach it.
+        await TestUtils.revealWithin(
+          tester,
+          find.byKey(WidgetKey.updateSettingsTile.key),
+          within: find.byType(SettingsCategoryPage),
         );
 
         await TestUtils.tapByWidgetKey(

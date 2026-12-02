@@ -124,6 +124,10 @@ jobs:
             {
               echo "body<<CHANGELOG_EOF"
               cat "$changelog_file"
+              # Keep the delimiter on its own line even when the changelog has
+              # no trailing newline; otherwise GitHub rejects the output with
+              # "Matching delimiter not found".
+              echo
               echo "CHANGELOG_EOF"
             } >> "$GITHUB_OUTPUT"
           else

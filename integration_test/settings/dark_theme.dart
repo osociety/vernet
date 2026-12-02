@@ -49,6 +49,11 @@ void main() {
 
       // Change to Dark
       await TestUtils.tapSettingsButton(tester, find);
+      await TestUtils.tapSettingsCategory(
+        WidgetKey.settingsGeneralCategory,
+        tester,
+        find,
+      );
       await tester.tap(find.byKey(WidgetKey.changeThemeTile.key));
       await tester.pumpAndSettle();
       await tester.tap(find.byKey(WidgetKey.darkThemeRadioButton.key));
@@ -65,6 +70,15 @@ void main() {
       await tester.tap(find.text('Close'));
       await tester.pumpAndSettle();
       expect(await darkThemePreference.getTheme(), ThemePreference.light);
+
+      // Change to AMOLED
+      await tester.tap(find.byKey(WidgetKey.changeThemeTile.key));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(WidgetKey.amoledThemeRadioButton.key));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Close'));
+      await tester.pumpAndSettle();
+      expect(await darkThemePreference.getTheme(), ThemePreference.amoled);
 
       // Change to System
       await tester.tap(find.byKey(WidgetKey.changeThemeTile.key));

@@ -4,12 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Vernet - Know your network</title>
-<meta name="description" content="Score your network's health, discover devices, review scan history, monitor servers, calculate IPv4 and IPv6 subnets, test speed, scan ports, and run ping and DNS checks with Vernet.">
+<meta name="description" content="Find hidden cameras and rate device risk, score network health, discover devices, review scan history, monitor servers, calculate IPv4 and IPv6 subnets, and run speed, port, ping and DNS checks with Vernet — now in 31 languages, with AMOLED, text size, compact mode and high contrast settings.">
 <link rel="canonical" href="https://vernet-app.web.app/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Vernet">
 <meta property="og:title" content="Vernet - Know your network">
-<meta property="og:description" content="Score your network's health, discover devices, review scan history, monitor servers, calculate IPv4 and IPv6 subnets, test speed, scan ports, and run ping and DNS checks with Vernet.">
+<meta property="og:description" content="Find hidden cameras and rate device risk, score network health, discover devices, review scan history, monitor servers, calculate IPv4 and IPv6 subnets, and run speed, port, ping and DNS checks with Vernet — now in 31 languages, with AMOLED, text size, compact mode and high contrast settings.">
 <meta property="og:url" content="https://vernet-app.web.app/">
 <meta property="og:image" content="https://vernet-app.web.app/images/og-preview.png">
 <meta property="og:image:secure_url" content="https://vernet-app.web.app/images/og-preview.png">
@@ -19,12 +19,20 @@
 <meta property="og:image:alt" content="Vernet helps you discover devices, test network speed, and stay in control.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Vernet - Know your network">
-<meta name="twitter:description" content="Score your network's health, discover devices, review scan history, monitor servers, calculate IPv4 and IPv6 subnets, test speed, scan ports, and run ping and DNS checks with Vernet.">
+<meta name="twitter:description" content="Find hidden cameras and rate device risk, score network health, discover devices, review scan history, monitor servers, calculate IPv4 and IPv6 subnets, and run speed, port, ping and DNS checks with Vernet — now in 31 languages, with AMOLED, text size, compact mode and high contrast settings.">
 <meta name="twitter:image" content="https://vernet-app.web.app/images/og-preview.png">
 <meta name="twitter:image:alt" content="Vernet helps you discover devices, test network speed, and stay in control.">
 <link rel="ard" href="/.well-known/ard.json">
 <link rel="ai-catalog" href="/.well-known/ai-catalog.json">
 <meta name="theme-color" content="#f4f6f1">
+<script>
+  // Ambient and entrance motion hang off this class. It is set before the first
+  // paint so revealed blocks never flash from visible to hidden, and a reader
+  // who asked for reduced motion never gets it at all.
+  if (window.matchMedia && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.documentElement.classList.add('motion');
+  }
+</script>
 <link rel="icon" type="image/png" href="/favicon-64.png">
 <link rel="apple-touch-icon" href="/favicon.png">
 <style>
@@ -191,51 +199,45 @@
   .section-head h2 { font-size: clamp(1.7rem, 3.5vw, 2.3rem); margin: 0 0 14px; letter-spacing: -0.02em; }
   .section-head p { color: var(--ink-dim); font-size: 1.02rem; line-height: 1.6; margin: 0; }
 
-  .carousel-toolbar {
-    display: flex; align-items: center; justify-content: center;
-    margin-top: 12px;
-  }
-  .carousel-controls { display: flex; gap: 8px; flex-shrink: 0; }
-  .carousel-controls button {
-    display: grid; place-items: center; width: 40px; height: 40px;
-    padding: 0; border: 1px solid var(--card-border); border-radius: 6px;
-    background: var(--card); color: var(--ink); cursor: pointer;
-    transition: border-color 0.16s ease, background 0.16s ease, opacity 0.16s ease;
-  }
-  .carousel-controls button:hover:not(:disabled) { border-color: var(--purple-accent); background: rgba(160,107,255,0.1); }
-  .carousel-controls button:focus-visible { outline: 2px solid var(--purple-accent-2); outline-offset: 3px; }
-  .carousel-controls button:disabled { cursor: default; opacity: 0.4; }
-  .carousel-controls svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
   .feature-carousel {
     display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 40px) / 3); gap: 20px;
     overflow-x: auto; overscroll-behavior-inline: contain; padding: 4px 4px 16px;
-    scroll-padding-inline: 4px; scroll-snap-type: x mandatory; scrollbar-width: thin;
-    scrollbar-color: rgba(201,166,255,0.45) transparent;
+    scrollbar-width: none;
   }
-  .feature-carousel > .card { min-height: 230px; height: 100%; scroll-snap-align: start; }
+  .feature-carousel::-webkit-scrollbar { display: none; }
+  .feature-carousel > .card { min-height: 200px; height: 100%; }
+  .feature-carousel + .feature-carousel { margin-top: 20px; }
   @media (max-width: 820px) {
     .feature-carousel { grid-auto-columns: calc((100% - 20px) / 2); }
   }
   @media (max-width: 560px) {
     .feature-carousel { grid-auto-columns: 86%; gap: 14px; }
+    .card .icon { width: 52px; height: 52px; }
+    .card .icon svg { width: 48px; height: 48px; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .feature-carousel { scroll-behavior: auto; }
+    .feature-carousel {
+      scroll-behavior: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 4px;
+      scrollbar-width: thin; scrollbar-color: rgba(201,166,255,0.45) transparent;
+    }
+    .feature-carousel > .card { scroll-snap-align: start; }
   }
 
   .card {
     background: var(--card); border: 1px solid var(--card-border); border-radius: 8px;
-    padding: 28px; transition: border-color 0.2s ease, transform 0.2s ease;
+    padding: 20px; box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+    transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
   }
-  .card:hover { border-color: rgba(115,219,191,0.45); transform: translateY(-3px); }
+  .card:hover { border-color: rgba(160,107,255,0.55); transform: translateY(-3px); box-shadow: 0 12px 28px rgba(0,0,0,0.2); }
   .card .icon {
-    width: 44px; height: 44px; border-radius: 12px; margin-bottom: 18px;
-    display: flex; align-items: center; justify-content: center; font-size: 1.3rem;
-    background: linear-gradient(135deg, rgba(115,219,191,0.16), rgba(22,87,71,0.34));
-    border: 1px solid rgba(115,219,191,0.3);
+    width: 56px; height: 56px; margin-bottom: 12px;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--purple-accent-2);
+    filter: drop-shadow(0 0 18px rgba(160,107,255,0.35));
   }
-  .card h3 { margin: 0 0 8px; font-size: 1.05rem; letter-spacing: -0.01em; }
-  .card p { margin: 0; color: var(--ink-dim); font-size: 0.92rem; line-height: 1.55; }
+  .card .icon svg { width: 52px; height: 52px; fill: none; stroke: currentColor; stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; }
+  .card h3 { margin: 0 0 6px; font-size: 1.05rem; letter-spacing: 0; }
+  .card p { margin: 0; color: var(--ink-dim); font-size: 0.92rem; line-height: 1.45; }
 
   /* Showcase (alt image + text) */
   .showcase {
@@ -249,7 +251,9 @@
     box-shadow: 0 30px 70px -25px rgba(0,0,0,0.65);
     width: 100%; max-width: 320px; margin: 0 auto;
   }
-  .showcase img.investigate-shot {
+  /* A screenshot already carrying its own light frame sits in a padded card so
+     every walkthrough shot keeps the same width and breathing room. */
+  .showcase img.framed-shot {
     background: #100a1a; border-color: rgba(255,255,255,0.14); border-radius: 22px; padding: 12px;
   }
   .showcase img.feature-shot {
@@ -438,27 +442,8 @@
   .showcase .txt h2, .oss h2 { font-size: 2rem; letter-spacing: 0; }
   .section-head h2 { font-size: 2.2rem; }
   .section-head p, .showcase .txt p { color: var(--ink-dim); }
-  .card {
-    border-radius: 6px;
-    border-color: var(--card-border);
-    padding: 26px;
-    box-shadow: 0 8px 24px rgba(0,0,0,0.12);
-  }
-  .card:hover { border-color: rgba(160,107,255,0.55); box-shadow: 0 12px 28px rgba(0,0,0,0.2); }
-  .card .icon {
-    width: 42px;
-    height: 42px;
-    border-radius: 8px;
-    margin-bottom: 18px;
-    background: rgba(115,219,191,0.1);
-    border: 1px solid rgba(115,219,191,0.24);
-    color: var(--purple-accent);
-  }
-  .card .icon svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-  .card h3 { letter-spacing: 0; }
-  .card p { color: var(--ink-dim); }
   .showcase img { border-radius: 14px; border-color: rgba(255,255,255,0.12); box-shadow: 0 24px 48px -24px rgba(0,0,0,0.6); }
-  .showcase img.investigate-shot { background: #100a1a; border-radius: 14px; }
+  .showcase img.framed-shot { background: #100a1a; border-radius: 14px; }
   .checklist li { color: var(--ink-dim); }
   .checklist li::before { color: var(--mint-accent); }
   .platforms { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
@@ -682,6 +667,118 @@
     .release-head { padding: 16px; }
     .release-assets { padding: 8px 16px 12px; }
   }
+
+  /* Motion: ambient drift, entrance reveals and hover polish. Every rule that
+     moves sits behind the `motion` class set in <head>, so a reduced-motion
+     reader gets the plain static page, and the media block below is a second
+     guard for a preference changed after load. */
+  .motion .hero { isolation: isolate; }
+  .motion .hero::before,
+  .motion .hero::after {
+    content: ""; position: absolute; z-index: -1; width: 44rem; height: 44rem;
+    border-radius: 50%; pointer-events: none;
+  }
+  .motion .hero::before {
+    top: -20rem; left: -14rem;
+    background: radial-gradient(circle, rgba(160,107,255,0.22), transparent 62%);
+    animation: hero-drift 19s ease-in-out infinite alternate;
+  }
+  .motion .hero::after {
+    top: -16rem; right: -16rem;
+    background: radial-gradient(circle, rgba(115,219,191,0.13), transparent 60%);
+    animation: hero-drift 25s ease-in-out infinite alternate-reverse;
+  }
+  @keyframes hero-drift {
+    from { transform: translate3d(-2rem, 0, 0) scale(1); }
+    to { transform: translate3d(3rem, 2.5rem, 0) scale(1.08); }
+  }
+  .motion .hero .wrap > * { animation: rise-in 0.7s cubic-bezier(0.2, 0.8, 0.25, 1) backwards; }
+  .motion .hero .wrap > :nth-child(2) { animation-delay: 0.06s; }
+  .motion .hero .wrap > :nth-child(3) { animation-delay: 0.12s; }
+  .motion .hero .wrap > :nth-child(4) { animation-delay: 0.18s; }
+  .motion .hero .wrap > :nth-child(5) { animation-delay: 0.24s; }
+  .motion .hero .wrap > :nth-child(6) { animation-delay: 0.3s; }
+  .motion .hero .wrap > :nth-child(7) { animation-delay: 0.36s; }
+  @keyframes rise-in { from { opacity: 0; transform: translateY(18px); } }
+  .motion .android-phone { --float: -9px; animation: float-soft 7s ease-in-out infinite; }
+  .motion .screens .desktop-preview { --float: -6px; animation: float-soft 9s ease-in-out infinite; }
+  @keyframes float-soft { 50% { translate: 0 var(--float); } }
+
+  /* Blocks below the fold start held back and slide in when the reader reaches
+     them; the observer in the page script adds `is-inview` to release them. */
+  .motion .section-head,
+  .motion .showcase > *,
+  .motion .feature-carousel,
+  .motion .platform-card,
+  .motion .oss,
+  .motion .video-container,
+  .motion footer .wrap {
+    opacity: 0;
+    transform: translateY(26px);
+    transition: opacity 0.65s ease, transform 0.65s cubic-bezier(0.2, 0.8, 0.25, 1);
+    transition-delay: var(--reveal-delay, 0s);
+  }
+  .motion .showcase > :nth-child(2) { --reveal-delay: 0.1s; }
+  .motion .feature-carousel + .feature-carousel { --reveal-delay: 0.1s; }
+  .motion .platform-card:nth-child(2) { --reveal-delay: 0.06s; }
+  .motion .platform-card:nth-child(3) { --reveal-delay: 0.12s; }
+  .motion .platform-card:nth-child(4) { --reveal-delay: 0.18s; }
+  .motion .platform-card:nth-child(5) { --reveal-delay: 0.24s; }
+  .motion .platform-card:nth-child(6) { --reveal-delay: 0.3s; }
+  .motion .section-head.is-inview,
+  .motion .showcase.is-inview > *,
+  .motion .feature-carousel.is-inview,
+  .motion .platform-card.is-inview,
+  .motion .oss.is-inview,
+  .motion .video-container.is-inview,
+  .motion footer .wrap.is-inview {
+    opacity: 1;
+    transform: none;
+  }
+
+  .motion .card .icon { transition: transform 0.25s ease; }
+  .motion .card:hover .icon,
+  .motion .card:focus-within .icon { transform: translateY(-2px) scale(1.06); }
+  .motion .store-pill { transition: border-color 0.16s ease, color 0.16s ease, transform 0.16s ease; }
+  .motion .store-pill:hover { transform: translateY(-1px); }
+  .motion .btn { position: relative; overflow: hidden; }
+  .motion .btn::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(105deg, transparent 40%, rgba(255,255,255,0.24) 50%, transparent 60%);
+    transform: translateX(-130%);
+    transition: transform 0.55s ease;
+  }
+  .motion .btn:hover::after,
+  .motion .btn:focus-visible::after { transform: translateX(130%); }
+  .motion .oss {
+    background-image: linear-gradient(135deg, rgba(160,107,255,0.16), rgba(85,23,140,0.26) 48%, rgba(115,219,191,0.10) 82%);
+    background-size: 220% 220%;
+    animation: oss-glow 16s ease-in-out infinite alternate;
+  }
+  @keyframes oss-glow { to { background-position: 100% 65%; } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .motion .hero { isolation: auto; }
+    .motion .hero::before,
+    .motion .hero::after,
+    .motion .android-phone,
+    .motion .screens .desktop-preview,
+    .motion .oss,
+    .motion .hero .wrap > * { animation: none; }
+    .motion .section-head,
+    .motion .showcase > *,
+    .motion .feature-carousel,
+    .motion .platform-card,
+    .motion .oss,
+    .motion .video-container,
+    .motion footer .wrap { opacity: 1; transform: none; transition: none; }
+    .motion .card .icon,
+    .motion .store-pill { transition: none; }
+    .motion .card:hover .icon,
+    .motion .card:focus-within .icon,
+    .motion .store-pill:hover { transform: none; }
+    .motion .btn::after { display: none; }
+  }
 </style>
 </head>
 <body>
@@ -691,9 +788,9 @@
     <a class="brand" href="#top" aria-label="Vernet home"><img src="favicon-64.png" width="64" height="64" alt=""> Vernet</a>
     <div class="nav-links">
       <a href="#features">Features</a>
-      <a href="#demo">Demo</a>
       <a href="#how">How it works</a>
       <a href="#download">Download</a>
+      <a href="#demo">Demo</a>
     </div>
     <a href="#download" class="btn small">Get the app</a>
   </nav>
@@ -704,7 +801,7 @@
   <div class="wrap">
     <span class="eyebrow">Free &amp; open source</span>
     <h1>See what's really<br class="desktop-break"> happening on <span>your network</span></h1>
-    <p class="sub">Score your network's health, discover devices and inspect their details, review past scans, monitor servers, wake compatible devices, calculate IPv4 and IPv6 subnets, and run speed, port, ping, and DNS checks in one network utility.</p>
+    <p class="sub">Find devices that may be hidden cameras and rate every device's risk, with a network health score, device details, past scans, server monitoring, Wake-on-LAN, IPv4 and IPv6 subnets, and speed, port, ping, and DNS checks in one utility — now in 31 languages, with AMOLED, text size, compact mode and high contrast settings.</p>
     <div class="cta-row">
       <a href="https://play.google.com/store/apps/details?id=org.fsociety.vernet.store" class="btn">Get it on Google Play</a>
       <a href="https://f-droid.org/packages/org.fsociety.vernet" class="btn ghost">Get it on F-Droid</a>
@@ -758,6 +855,11 @@
     </div>
     <div class="feature-carousel" id="feature-carousel" role="region" aria-roledescription="carousel" aria-label="Vernet features" tabindex="0">
       <div class="card">
+        <div class="icon"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 8h3l2-3h8l2 3h3v11H3V8Z"/><circle cx="12" cy="13.5" r="3.5"/></svg></div>
+        <h3>Hidden camera detection</h3>
+        <p>Scan for devices that look like cameras from vendor, ports and name — every match gets its own tab, and the scan never touches a video stream.</p>
+      </div>
+      <div class="card">
         <div class="icon"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12.55a11 11 0 0 1 14.08 0M1.42 9a16 16 0 0 1 21.16 0M8.53 16.11a6 6 0 0 1 6.95 0M12 20h.01"/></svg></div>
         <h3>Wi-Fi details</h3>
         <p>See your Wi-Fi name, BSSID, local address, gateway, and subnet at a glance.</p>
@@ -776,6 +878,11 @@
         <div class="icon"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01M11 7.5h6M11 16.5h6"/></svg></div>
         <h3>Open ports scanner</h3>
         <p>Check popular ports, a custom range, or a single port on any device or website.</p>
+      </div>
+      <div class="card">
+        <div class="icon"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m12 3 9 17H3L12 3Z"/><path d="M12 9v5m0 3h.01"/></svg></div>
+        <h3>Device risk ratings</h3>
+        <p>Every device is rated low, medium or high risk from its open ports, vendor and scan history, so the device worth checking first stands out.</p>
       </div>
       <div class="card">
         <div class="icon"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10Z"/></svg></div>
@@ -797,6 +904,8 @@
         <h3>Wake on LAN</h3>
         <p>Send a Wake-on-LAN request to wake compatible devices on your network.</p>
       </div>
+    </div>
+    <div class="feature-carousel" id="feature-carousel-2" role="region" aria-roledescription="carousel" aria-label="More Vernet features" tabindex="0">
       <div class="card">
         <div class="icon"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="5" rx="1"/><rect x="2" y="17" width="8" height="5" rx="1"/><rect x="14" y="17" width="8" height="5" rx="1"/><path d="M12 7v5M6 17v-3h12v3"/></svg></div>
         <h3>Switch discovery</h3>
@@ -810,7 +919,12 @@
       <div class="card">
         <div class="icon"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3.34 19a10 10 0 1 1 17.32 0"/><path d="m12 14 4-4"/></svg></div>
         <h3>Network health score</h3>
-        <p>One score out of 100 for how well your network is doing, built from security, health, reliability, and speed, with the checks behind each.</p>
+        <p>One score out of 100 for how well your network is doing, built from security, health, reliability, and speed, with the checks behind each and a graded report for every scan.</p>
+      </div>
+      <div class="card">
+        <div class="icon"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 3h6v3H9z"/><path d="m9 14 2 2 4-4"/></svg></div>
+        <h3>Findings and fixes</h3>
+        <p>Risky open ports become findings with numbered steps to close them, and open findings count against your network score.</p>
       </div>
       <div class="card">
         <div class="icon"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></svg></div>
@@ -828,19 +942,19 @@
         <p>Adjust scan ranges, ping count, and connection timeouts to suit your network.</p>
       </div>
       <div class="card">
+        <div class="icon"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.5 4 5.5 4 9s-1.5 6.5-4 9c-2.5-2.5-4-5.5-4-9s1.5-6.5 4-9Z"/></svg></div>
+        <h3>31 languages</h3>
+        <p>Choose your language during setup or switch any time in settings, and the whole interface follows.</p>
+      </div>
+      <div class="card">
+        <div class="icon"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></div>
+        <h3>Appearance &amp; accessibility</h3>
+        <p>Pick an AMOLED black theme, a larger text size, compact lists for desktop and tablet windows, and high contrast colors.</p>
+      </div>
+      <div class="card">
         <div class="icon"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/></svg></div>
         <h3>Privacy controls</h3>
         <p>Choose whether Vernet can use internet access and location permission. Your location stays on your device.</p>
-      </div>
-    </div>
-    <div class="carousel-toolbar">
-      <div class="carousel-controls" role="group" aria-label="Feature carousel controls">
-        <button type="button" data-carousel-step="-1" aria-label="Previous feature" aria-controls="feature-carousel" disabled>
-          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg>
-        </button>
-        <button type="button" data-carousel-step="1" aria-label="Next feature" aria-controls="feature-carousel">
-          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>
-        </button>
       </div>
     </div>
   </div>
@@ -863,31 +977,20 @@
     </div>
     <div class="showcase">
       <div class="txt">
-        <span class="eyebrow">Investigate</span>
-        <h2>Check open ports on any device or site</h2>
-        <p>Curious what services a device or website exposes? Scan the top ports, a custom range, or a single port, and see clear, plain-English results — no security expertise needed.</p>
+        <span class="eyebrow">Cameras</span>
+        <h2>Find the cameras that don't announce themselves</h2>
+        <p>Devices that look like cameras get a tab of their own next to the full list. Open a match to see the ports it exposes, how confident the match is, numbered steps to block it from your router, and a way to mark it as not a camera so it stops appearing.</p>
         <ul class="checklist">
-          <li>Popular targets and common ports built in</li>
-          <li>Custom ranges for deeper checks</li>
-          <li>Useful findings, explained simply</li>
+          <li>Confidence and open ports on every suspected camera</li>
+          <li>Numbered steps to block it from your router</li>
+          <li>Mark a false match once and it stays out of future lists</li>
+          <li>Vernet never connects to a video stream, so the scan stays passive</li>
         </ul>
       </div>
-      <img class="investigate-shot" loading="lazy" decoding="async" width="520" height="729" src="images/port-scan.webp" alt="Vernet open ports scanner">
+      <img class="framed-shot" loading="lazy" decoding="async" width="520" height="729" src="images/camera-detection.webp" alt="Vernet camera detection page listing a suspected camera with its open ports and block actions">
     </div>
     <div class="showcase">
-      <img class="feature-shot speed-test-shot" loading="lazy" decoding="async" width="506" height="900" src="images/speed-test.webp" alt="Vernet built-in internet speed test">
-      <div class="txt">
-        <span class="eyebrow">Measure</span>
-        <h2>Test your internet speed in seconds</h2>
-        <p>Run an inbuilt speed test to see how your connection is performing, right from Vernet.</p>
-        <ul class="checklist">
-          <li>Check your download and upload speeds</li>
-          <li>Watch results update as the test runs</li>
-          <li>Run a fresh test whenever you need it</li>
-        </ul>
-      </div>
-    </div>
-    <div class="showcase">
+      <img class="feature-shot ping-test-shot" loading="lazy" decoding="async" width="450" height="900" src="images/ping-test.webp" alt="Vernet ping tool checking a website connection">
       <div class="txt">
         <span class="eyebrow">Check connection</span>
         <h2>Ping a website and check if it responds</h2>
@@ -898,7 +1001,32 @@
           <li>Spot connection delays or dropped replies</li>
         </ul>
       </div>
-      <img class="feature-shot ping-test-shot" loading="lazy" decoding="async" width="450" height="900" src="images/ping-test.webp" alt="Vernet ping tool checking a website connection">
+    </div>
+    <div class="showcase">
+      <div class="txt">
+        <span class="eyebrow">Measure</span>
+        <h2>Test your internet speed in seconds</h2>
+        <p>Run an inbuilt speed test to see how your connection is performing, right from Vernet.</p>
+        <ul class="checklist">
+          <li>Check your download and upload speeds</li>
+          <li>Watch results update as the test runs</li>
+          <li>Run a fresh test whenever you need it</li>
+        </ul>
+      </div>
+      <img class="feature-shot speed-test-shot" loading="lazy" decoding="async" width="506" height="900" src="images/speed-test.webp" alt="Vernet built-in internet speed test">
+    </div>
+    <div class="showcase">
+      <img class="framed-shot" loading="lazy" decoding="async" width="520" height="729" src="images/port-scan.webp" alt="Vernet open ports scanner">
+      <div class="txt">
+        <span class="eyebrow">Investigate</span>
+        <h2>Check open ports on any device or site</h2>
+        <p>Curious what services a device or website exposes? Scan the top ports, a custom range, or a single port, and see clear, plain-English results — no security expertise needed.</p>
+        <ul class="checklist">
+          <li>Popular targets and common ports built in</li>
+          <li>Custom ranges for deeper checks</li>
+          <li>Useful findings, explained simply</li>
+        </ul>
+      </div>
     </div>
   </div>
 </section>
@@ -979,97 +1107,180 @@
 </footer>
 
 <script>
-  const featureCarousel = document.getElementById('feature-carousel');
-  if (featureCarousel) {
-    const carouselButtons = document.querySelectorAll('[data-carousel-step]');
-    const interactionTargets = [featureCarousel, document.querySelector('.carousel-toolbar')];
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    let pointerInside = false;
-    let focusInside = false;
-    let pointerDown = false;
-    let rotationTimer;
+  // Reveal on scroll: the blocks below the fold slide in as the reader reaches
+  // them. Without the `motion` class (reduced motion, scripting off or this
+  // script failing) the hidden pre-state in CSS never applies, so content stays
+  // readable; here we only add the `is-inview` that releases it.
+  (() => {
+    const targets = [
+      ...document.querySelectorAll(
+        '.section-head, .showcase, .feature-carousel, .platform-card, .oss, .video-container, footer .wrap'
+      )
+    ];
+    if (!targets.length) return;
+    const reveal = target => target.classList.add('is-inview');
 
-    const updateCarouselButtons = () => {
-      const atStart = featureCarousel.scrollLeft <= 1;
-      const atEnd = featureCarousel.scrollLeft + featureCarousel.clientWidth >= featureCarousel.scrollWidth - 1;
-      carouselButtons.forEach(button => {
-        button.disabled = button.dataset.carouselStep === '-1' ? atStart : atEnd;
-      });
-    };
-
-    const scrollOneCard = (direction, behavior) => {
-      const firstCard = featureCarousel.querySelector('.card');
-      if (!firstCard) return;
-      const gap = parseFloat(getComputedStyle(featureCarousel).columnGap) || 0;
-      featureCarousel.scrollBy({
-        left: (firstCard.getBoundingClientRect().width + gap) * direction,
-        behavior
-      });
-    };
-
-    const updateRotation = () => {
-      window.clearInterval(rotationTimer);
-      if (reducedMotion.matches || pointerInside || focusInside || pointerDown) return;
-
-      rotationTimer = window.setInterval(() => {
-        const atEnd = featureCarousel.scrollLeft + featureCarousel.clientWidth >= featureCarousel.scrollWidth - 1;
-        if (atEnd) {
-          featureCarousel.scrollTo({ left: 0, behavior: reducedMotion.matches ? 'auto' : 'smooth' });
-        } else {
-          scrollOneCard(1, reducedMotion.matches ? 'auto' : 'smooth');
-        }
-      }, 1500);
-    };
-
-    const isInsideInteractionTarget = target =>
-      interactionTargets.some(element => element.contains(target));
-
-    carouselButtons.forEach(button => {
-      button.addEventListener('click', () => {
-        scrollOneCard(Number(button.dataset.carouselStep), reducedMotion.matches ? 'auto' : 'smooth');
-      });
-    });
-
-    if (window.matchMedia('(hover: hover)').matches) {
-      interactionTargets.forEach(element => element.addEventListener('mouseenter', () => {
-        pointerInside = true;
-        updateRotation();
-      }));
-      interactionTargets.forEach(element => element.addEventListener('mouseleave', event => {
-        pointerInside = isInsideInteractionTarget(event.relatedTarget);
-        updateRotation();
-      }));
+    if (!('IntersectionObserver' in window)) {
+      targets.forEach(reveal);
+      return;
     }
 
-    interactionTargets.forEach(element => {
+    const watcher = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        reveal(entry.target);
+        watcher.unobserve(entry.target);
+      }
+    }, { threshold: 0.15 });
+    targets.forEach(target => watcher.observe(target));
+
+    // A preference changed after load must not leave anything held back.
+    window.matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', event => {
+      document.documentElement.classList.toggle('motion', !event.matches);
+      if (!event.matches) targets.forEach(reveal);
+    });
+  })();
+</script>
+
+<script>
+  // Two rows of feature cards glide past each other. Each row repeats its cards
+  // once (hidden from assistive tech) so the scroll can wrap without a seam, and
+  // the second row runs backwards so the pair never travel the same way.
+  const carouselRows = [
+    { element: document.getElementById('feature-carousel'), direction: 1 },
+    { element: document.getElementById('feature-carousel-2'), direction: -1 },
+  ].filter(row => row.element);
+
+  if (carouselRows.length) {
+    const SPEED = 20; // px per second
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const originals = row => [...row.element.querySelectorAll('.card:not([data-clone])')];
+    let paused = false;
+    let pointerDown = false;
+    let hovering = 0;
+    let focused = 0;
+    let lastFrame = 0;
+
+    // scrollLeft rounds to whole pixels, so a sub-pixel step read back from the
+    // element never accumulates. Each row carries its own float position instead.
+    const periodOf = row => {
+      if (row.period) return row.period;
+      const cards = originals(row);
+      const clone = row.element.querySelector('.card[data-clone]');
+      if (!clone || !cards.length) return 0;
+      const period = clone.getBoundingClientRect().left - cards[0].getBoundingClientRect().left;
+      if (period > 0) row.period = period;
+      return period;
+    };
+
+    const setPaused = () => {
+      paused = pointerDown || hovering > 0 || focused > 0;
+    };
+
+    const addClones = row => {
+      originals(row).forEach(card => {
+        const clone = card.cloneNode(true);
+        clone.setAttribute('aria-hidden', 'true');
+        clone.setAttribute('data-clone', '');
+        row.element.appendChild(clone);
+      });
+      row.period = 0;
+    };
+
+    const removeClones = row => {
+      row.element.querySelectorAll('.card[data-clone]').forEach(clone => clone.remove());
+      row.period = 0;
+    };
+
+    const applyMotionPreference = () => {
+      carouselRows.forEach(row => {
+        const hasClones = row.element.querySelector('.card[data-clone]');
+        if (reducedMotion.matches && hasClones) removeClones(row);
+        if (!reducedMotion.matches && !hasClones) addClones(row);
+      });
+      if (reducedMotion.matches) {
+        carouselRows.forEach(row => {
+          row.position = 0;
+          row.element.scrollLeft = 0;
+        });
+        return;
+      }
+      carouselRows[0].position = carouselRows[0].element.scrollLeft;
+      const reverseRow = carouselRows[1];
+      if (reverseRow) {
+        // Starting on the seam shows the same cards as offset 0 while the row
+        // already travels rightward.
+        reverseRow.position = periodOf(reverseRow);
+        reverseRow.element.scrollLeft = Math.round(reverseRow.position);
+      }
+    };
+
+    const advance = (row, elapsed) => {
+      const period = periodOf(row);
+      row.position += row.direction * SPEED * elapsed;
+      if (period > 0) {
+        while (row.position >= period) row.position -= period;
+        while (row.position < 0) row.position += period;
+      }
+      row.element.scrollLeft = Math.round(row.position);
+    };
+
+    const frame = now => {
+      const elapsed = lastFrame ? Math.min(now - lastFrame, 100) / 1000 : 0;
+      lastFrame = now;
+      if (!paused && !reducedMotion.matches) {
+        carouselRows.forEach(row => advance(row, elapsed));
+      }
+      window.requestAnimationFrame(frame);
+    };
+
+    carouselRows.forEach(row => {
+      const element = row.element;
+      if (window.matchMedia('(hover: hover)').matches) {
+        element.addEventListener('mouseenter', () => {
+          hovering += 1;
+          setPaused();
+        });
+        element.addEventListener('mouseleave', () => {
+          hovering = Math.max(0, hovering - 1);
+          setPaused();
+        });
+      }
       element.addEventListener('focusin', () => {
-        focusInside = true;
-        updateRotation();
+        focused += 1;
+        setPaused();
       });
       element.addEventListener('focusout', event => {
-        if (!isInsideInteractionTarget(event.relatedTarget)) {
-          focusInside = false;
-          updateRotation();
+        if (!element.contains(event.relatedTarget)) {
+          focused = Math.max(0, focused - 1);
+          setPaused();
         }
       });
+      element.addEventListener('pointerdown', () => {
+        pointerDown = true;
+        setPaused();
+      }, { passive: true });
+      // While parked, a drag or arrow key moves the row: take its position back.
+      element.addEventListener('scroll', () => {
+        if (paused || reducedMotion.matches) row.position = element.scrollLeft;
+      }, { passive: true });
     });
-    featureCarousel.addEventListener('pointerdown', () => {
-      pointerDown = true;
-      updateRotation();
-    }, { passive: true });
-    window.addEventListener('pointerup', () => {
+
+    const releasePointer = () => {
       pointerDown = false;
-      updateRotation();
-    }, { passive: true });
-    window.addEventListener('pointercancel', () => {
-      pointerDown = false;
-      updateRotation();
-    }, { passive: true });
-    featureCarousel.addEventListener('scroll', updateCarouselButtons, { passive: true });
-    window.addEventListener('resize', updateCarouselButtons);
-    reducedMotion.addEventListener('change', updateRotation);
-    updateCarouselButtons();
-    updateRotation();
+      setPaused();
+    };
+    window.addEventListener('pointerup', releasePointer, { passive: true });
+    window.addEventListener('pointercancel', releasePointer, { passive: true });
+    window.addEventListener('resize', () => {
+      carouselRows.forEach(row => {
+        row.period = 0;
+      });
+    });
+    reducedMotion.addEventListener('change', applyMotionPreference);
+
+    applyMotionPreference();
+    window.requestAnimationFrame(frame);
   }
 
   const repositoryApi = 'https://api.github.com/repos/osociety/vernet';
@@ -1160,6 +1371,38 @@
     else rolling.push([slot, value]);
   };
 
+  // A spent shared-IP quota used to collapse the band. shields.io reads the same
+  // public counts on its own upstream quota, so the band can still open when the
+  // API refuses — at the cost of shields rounding large totals ("31k").
+  const repoStatBadges = {
+    stars: 'https://img.shields.io/github/stars/osociety/vernet.json',
+    forks: 'https://img.shields.io/github/forks/osociety/vernet.json',
+    downloads: 'https://img.shields.io/github/downloads/osociety/vernet/total.json'
+  };
+
+  const setBadgeStat = (key, value) => {
+    const slot = document.querySelector(`[data-repo-stat="${key}"]`);
+    const text = typeof value === 'string' ? value.trim() : '';
+    // An exact count from the API or the release sum outranks a rounded badge.
+    if (!slot || !text || slot.textContent.trim() !== '\u2013') return;
+    slot.textContent = text;
+    statsBand.hidden = false;
+  };
+
+  const loadBadgeStats = (keys = Object.keys(repoStatBadges)) => {
+    for (const key of keys) {
+      const url = repoStatBadges[key];
+      if (!url) continue;
+      fetch(url)
+        .then(response => {
+          if (!response.ok) throw new Error(`${url} lookup failed`);
+          return response.json();
+        })
+        .then(badge => setBadgeStat(key, badge.value || badge.message))
+        .catch(() => {});
+    }
+  };
+
   const fileSize = bytes => (typeof bytes === 'number' && Number.isFinite(bytes)
     ? `${(bytes / 1048576).toFixed(1)} MB`
     : '');
@@ -1248,23 +1491,52 @@
     return row;
   };
 
-  const renderReleases = releases => {
+  // The unauthenticated GitHub API allows sixty calls an hour per IP, and a
+  // shared network can spend that before a visitor arrives. A browser that has
+  // seen the list once keeps it, so a dead quota costs freshness, not the rows.
+  const releaseCacheKey = 'vernet-release-list';
+
+  const readReleaseCache = () => {
+    try {
+      const cached = JSON.parse(localStorage.getItem(releaseCacheKey) || 'null');
+      return Array.isArray(cached) && cached.length > 0 ? cached : null;
+    } catch {
+      return null;
+    }
+  };
+
+  const saveReleaseCache = releases => {
+    const stable = releases
+      .filter(release => !release.prerelease && !release.draft && release.tag_name)
+      .slice(0, 10);
+    try {
+      localStorage.setItem(releaseCacheKey, JSON.stringify(stable));
+    } catch {
+      // Private modes and full storage both throw; the live list still works.
+    }
+  };
+
+  const renderReleases = (releases, { live = true } = {}) => {
     // Betas are tagged releases too, and a buyer wants the supported line. A
     // release with no tag would name nothing, so it is dropped, not rendered.
     const stable = releases.filter(
       release => !release.prerelease && !release.draft && release.tag_name
     );
 
-    // `/releases` answers newest first, so the first stable entry is the release
-    // `/releases/latest` handed the platform links before this page listed it.
-    const latest = stable[0];
-    if (latest) {
-      for (const link of document.querySelectorAll('[data-release-platform]')) {
-        const suffix = releaseAssetSuffixes[link.dataset.releasePlatform];
-        const asset = (latest.assets || []).find(
-          item => String(item.name).toLowerCase().endsWith(suffix)
-        );
-        if (asset) link.href = asset.browser_download_url;
+    // A replayed list never rewrites the download links: they already point at
+    // `/releases/latest`, which is newer than anything the cache holds.
+    if (live) {
+      // `/releases` answers newest first, so the first stable entry is the release
+      // `/releases/latest` handed the platform links before this page listed it.
+      const latest = stable[0];
+      if (latest) {
+        for (const link of document.querySelectorAll('[data-release-platform]')) {
+          const suffix = releaseAssetSuffixes[link.dataset.releasePlatform];
+          const asset = (latest.assets || []).find(
+            item => String(item.name).toLowerCase().endsWith(suffix)
+          );
+          if (asset) link.href = asset.browser_download_url;
+        }
       }
     }
 
@@ -1276,8 +1548,10 @@
       stable.slice(0, 10).forEach((release, index) => {
         rows.append(renderRelease(release, index === 0));
       });
-      list.append(rows);
+      list.replaceChildren(rows);
     }
+
+    if (!live) return;
 
     // One page holds every release published so far, so this sum is the repo
     // total; past a hundred releases it would only cover the newest hundred.
@@ -1292,15 +1566,38 @@
   };
 
   githubJson(`${repositoryApi}/releases?per_page=100`)
-    .then(renderReleases)
-    .catch(() => {});
+    .then(releases => {
+      renderReleases(releases);
+      saveReleaseCache(releases);
+    })
+    .catch(() => {
+      // The release sum feeds the downloads slot; with the API quiet, the badge
+      // mirror still knows the repository total.
+      loadBadgeStats(['downloads']);
+      const cached = readReleaseCache();
+      if (cached) {
+        renderReleases(cached, { live: false });
+        return;
+      }
+      const list = document.getElementById('release-list');
+      if (!list) return;
+      const note = document.createElement('p');
+      note.className = 'release-empty';
+      note.append("The release list couldn't load just now. ");
+      const link = document.createElement('a');
+      link.className = 'release-page';
+      link.href = 'https://github.com/osociety/vernet/releases';
+      link.textContent = 'Every build is on GitHub';
+      note.append(link, '.');
+      list.append(note);
+    });
 
   githubJson(repositoryApi)
     .then(repo => {
       setRepoStat('stars', repo.stargazers_count);
       setRepoStat('forks', repo.forks_count);
     })
-    .catch(() => {});
+    .catch(() => loadBadgeStats(['stars', 'forks']));
 </script>
 
 </body>
