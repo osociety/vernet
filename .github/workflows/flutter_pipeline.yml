@@ -35,7 +35,8 @@ jobs:
   # A pull request or merge-queue batch runs the ubuntu leg only; a push to main
   # runs all three, so the ruleset on main must require `Unit tests and analysis
   # / Unit Tests on ubuntu` alone or pull requests wait forever on checks that
-  # never start.
+  # never start. A release PR (`chore/release-*`) runs the full integration
+  # matrix before merge — see the condition on the legs below.
   unit-tests:
     name: Unit tests and analysis
     if: github.event_name != 'pull_request' || github.event.pull_request.draft == false
@@ -45,30 +46,31 @@ jobs:
   integration-tests:
     name: Integration tests and coverage
     needs: unit-tests
-    if: github.event_name == 'push'
+    # Release PRs run the legs that otherwise only a push to main reaches, so a
+    # broken integration test cannot sit unnoticed until after merge. Ordinary
+    # PRs keep the unit-only path.
+    if: github.event_name == 'push' || (github.event_name == 'pull_request' && startsWith(github.event.pull_request.head.ref, 'chore/release-'))
     uses: ./.github/workflows/flutter_test_main.yml
     secrets: inherit
 
   android-integration-tests:
     name: Android integration tests
     needs: unit-tests
-    if: github.event_name == 'push'
+    if: github.event_name == 'push' || (github.event_name == 'pull_request' && startsWith(github.event.pull_request.head.ref, 'chore/release-'))
     uses: ./.github/workflows/android-integration-test.yml
     secrets: inherit
 
   ios-integration-tests:
     name: iOS integration tests
     needs: unit-tests
-    # Push only. The leg costs one macOS ARM job and every push to a pull
-    # request branch re-pays it, so it stays off the PR path now that the
-    # simulator bring-up has been validated there (PR #610 ran the latest
-    # runtime leg green). Re-add `|| github.event_name == 'pull_request'`
-    # temporarily when a workflow or prepare_ios_simulator.sh change needs
-    # validating before it reaches main.
+    # Push only, plus release PRs (`chore/release-*`), which run the full
+    # pipeline before merge. Every ordinary pull request push would re-pay one
+    # macOS ARM job, so it stays off that path now that the simulator bring-up
+    # has been validated there (PR #610 ran the latest runtime leg green).
     # Advisory either way: the ruleset on main requires only the
     # `Unit tests and analysis` ubuntu leg, and no release job lists this leg
     # in `needs`.
-    if: github.event_name == 'push'
+    if: github.event_name == 'push' || (github.event_name == 'pull_request' && startsWith(github.event.pull_request.head.ref, 'chore/release-'))
     uses: ./.github/workflows/ios-integration-test.yml
     secrets: inherit
 
