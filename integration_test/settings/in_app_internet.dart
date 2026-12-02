@@ -8,6 +8,7 @@ import 'package:vernet/database/drift/drift_database.dart';
 import 'package:vernet/helper/app_settings.dart';
 import 'package:vernet/injection.dart';
 import 'package:vernet/main.dart';
+import 'package:vernet/pages/settings_category_page.dart';
 import 'package:vernet/repository/notification_service.dart';
 import 'package:vernet/values/build_flavor.dart';
 import 'package:vernet/values/globals.dart' as globals;
@@ -74,11 +75,17 @@ void main() {
           tester,
           find,
         );
-        await TestUtils.scrollUntilVisibleByWidgetKey(
-          WidgetKey.updateSettingsTile,
+        await TestUtils.waitForWidget(
           tester,
-          find,
-          200.0,
+          find.byType(SettingsCategoryPage),
+        );
+        // The updates tile sits below the appearance rows added for #553, so
+        // it is not built yet. scrollUntilVisibleByWidgetKey would fall back to
+        // the sidebar's Scrollable on a desktop window and never reach it.
+        await TestUtils.revealWithin(
+          tester,
+          find.byKey(WidgetKey.updateSettingsTile.key),
+          within: find.byType(SettingsCategoryPage),
         );
 
         await TestUtils.tapByWidgetKey(
