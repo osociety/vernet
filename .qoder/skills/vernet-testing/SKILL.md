@@ -110,6 +110,12 @@ setUp(() async {
   Android is inside the keyboard window — the integration view reports zero
   `MediaQuery.viewInsets`, so nothing resizes away from it and the tap after it
   is silently dropped.
+- Name the pane when a page shares a `Scrollable` with the shell.
+  `scrollUntilVisibleByWidgetKey` falls back to the first `Scrollable` in the
+  tree, which on a desktop window is the sidebar, so it burns its drags without
+  building the target and ends in `Bad state: No element` — seen when #553's
+  appearance rows pushed the updates tile past the cache extent. Use
+  `TestUtils.revealWithin(tester, target, within: find.byType(SettingsCategoryPage))`.
 - A tap's `setState` lands on the *next* frame. Assert the label or style a tap
   changes only after a `tester.pump()`; checking in the same turn as the tap
   reports the old widget tree and looks like a dropped tap.
