@@ -423,7 +423,7 @@ test('release history lists the newest stable builds with their artifacts', asyn
     await expect(
       stats.locator(`[data-repo-stat="${key}"]`),
       `stat ${key} never filled`,
-    ).toHaveText(/^[\d,]+$/);
+    ).toHaveText(/^[\d,]+(?:\.\d+)?[kKmM]?$/);
   }
 
   // The band is a top-of-page proof, not a footer decoration: it left the
@@ -512,7 +512,7 @@ test('page boots without script errors', async ({ page }) => {
     // GitHub call reaches this handler as a bare "status of 403" — Chromium puts
     // the URL in the message location, never in the text.
     const where = message.text() + (message.location()?.url ?? '');
-    if (/api\.github\.com|cdn\.simpleicons\.org/.test(where)) return;
+    if (/api\.github\.com|img\.shields\.io|cdn\.simpleicons\.org/.test(where)) return;
     errors.push(message.text());
   });
 
@@ -756,72 +756,82 @@ test('the hero names the real packages and flags the ad-supported build', async 
   await expect(hero.locator('.screens img')).not.toHaveCount(0);
 });
 
-test('the feature carousel documents each tool once and pages one card per step', async ({
-  page,
-}) => {
-  // Reduced motion keeps the carousel from auto-advancing underneath the clicks
-  // and makes each step land in one frame instead of an animation.
+test('the feature carousel shows every tool once across two rows of cards', async ({ page }) => {
+  // Reduced motion parks the rows so the structure can be measured in place.
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/');
 
-  const carousel = page.locator('#feature-carousel');
-  await expect(carousel).toHaveAttribute('role', 'region');
-  await expect(carousel).toHaveAttribute('aria-roledescription', 'carousel');
-  await expect(carousel).toHaveAttribute('aria-label', /feature/i);
-  await expect(carousel).toHaveAttribute('tabindex', '0');
-
-  const titles = await carousel.locator('.card h3').allTextContents();
-  expect(titles.length, 'the feature carousel has no cards').toBeGreaterThanOrEqual(10);
-  expect(new Set(titles.map((t) => t.trim())).size, 'duplicate feature titles').toBe(titles.length);
-  const thin = await carousel
-    .locator('.card')
-    .evaluateAll((cards) => cards.filter((card) => !card.querySelector('h3') || !card.querySelector('p')).length);
-  expect(thin, 'a feature card has a heading but no description').toBe(0);
-  const unlabelledIcons = await carousel
-    .locator('.card .icon svg')
-    .evaluateAll((icons) => icons.filter((icon) => icon.getAttribute('aria-hidden') !== 'true').length);
-  expect(unlabelledIcons, 'a card icon is not marked decorative').toBe(0);
-
-  const prev = page.locator('[data-carousel-step="-1"]');
-  const next = page.locator('[data-carousel-step="1"]');
-  for (const button of [prev, next]) {
-    await expect(button).toHaveAttribute('aria-controls', 'feature-carousel');
-    await expect(button).toHaveAttribute('aria-label', /feature/i);
+  const rows = [page.locator('#feature-carousel'), page.locator('#feature-carousel-2')];
+  for (const row of rows) {
+    await expect(row).toHaveAttribute('role', 'region');
+    await expect(row).toHaveAttribute('aria-roledescription', 'carousel');
+    await expect(row).toHaveAttribute('aria-label', /feature/i);
+    await expect(row).toHaveAttribute('tabindex', '0');
   }
-  await expect(prev, 'the previous arrow must start dead').toBeDisabled();
-  await expect(next).toBeEnabled();
 
-  const geometry = await carousel.evaluate((el) => ({
-    paged: el.scrollWidth > el.clientWidth + 1,
-    start: el.scrollLeft,
-    step: (() => {
-      const card = el.querySelector('.card');
-      const gap = parseFloat(getComputedStyle(el).columnGap) || 0;
-      return card.getBoundingClientRect().width + gap;
-    })(),
-  }));
-  expect(geometry.paged, 'the carousel has nothing to page through').toBe(true);
-  expect(geometry.start, 'the carousel did not start at the first card').toBe(0);
-
-  await next.click();
-  const after = await carousel.evaluate((el) => el.scrollLeft);
-  expect(after, 'the next arrow did not move the carousel').toBeGreaterThan(0);
-  expect(after, `one step moved ${Math.round(after)}px, a card is ${Math.round(geometry.step)}px`)
-    .toBeLessThanOrEqual(geometry.step + 8);
-  await expect(prev, 'the previous arrow stayed dead after paging forward').toBeEnabled();
-
-  await prev.click();
-  await expect
-    .poll(() => carousel.evaluate((el) => el.scrollLeft), { timeout: 5000 })
-    .toBe(0);
-  await expect(prev, 'the previous arrow revived at the start').toBeDisabled();
-
-  // The 1500ms rotation timer must not run when the reader asked for stillness.
-  const still = await carousel.evaluate((el) => el.scrollLeft);
-  await page.waitForTimeout(2400);
-  expect(await carousel.evaluate((el) => el.scrollLeft), 'the carousel auto-rotated anyway').toBe(
-    still,
+  const titles = [];
+  for (const row of rows) {
+    const rowTitles = await row.locator('.card:not([data-clone]) h3').allTextContents();
+    expect(rowTitles.length, 'a carousel row has no cards').toBeGreaterThanOrEqual(5);
+    titles.push(...rowTitles.map((title) => title.trim()));
+    const thin = await row
+      .locator('.card:not([data-clone])')
+      .evaluateAll((cards) => cards.filter((card) => !card.querySelector('h3') || !card.querySelector('p')).length);
+    expect(thin, 'a feature card has a heading but no description').toBe(0);
+    const unlabelledIcons = await row
+      .locator('.card:not([data-clone]) .icon svg')
+      .evaluateAll((icons) => icons.filter((icon) => icon.getAttribute('aria-hidden') !== 'true').length);
+    expect(unlabelledIcons, 'a card icon is not marked decorative').toBe(0);
+  }
+  expect(titles.length, 'the feature carousel has no cards').toBeGreaterThanOrEqual(10);
+  expect(new Set(titles).size, 'duplicate feature titles').toBe(titles.length);
+  expect(titles[0], 'camera detection is no longer the first feature card').toBe(
+    'Hidden camera detection',
   );
+
+  // The loop clones only when the rows move; reduced motion leaves the original
+  // cards as the whole list.
+  const clones = await page.locator('.card[data-clone]').count();
+  expect(clones, 'decorative card clones exist despite reduced motion').toBe(0);
+
+  const scrollLefts = () =>
+    page.evaluate(() => [
+      document.getElementById('feature-carousel').scrollLeft,
+      document.getElementById('feature-carousel-2').scrollLeft,
+    ]);
+  const starts = await scrollLefts();
+  await page.waitForTimeout(1200);
+  expect(await scrollLefts(), 'a carousel row moved despite reduced motion').toEqual(starts);
+});
+
+test('the two carousel rows glide on their own in opposite directions', async ({ page }) => {
+  await page.goto('/');
+
+  // Each row repeats its cards once, out of the accessibility tree, so the loop
+  // can wrap without a visible seam.
+  const clones = page.locator('.card[data-clone]');
+  expect(await clones.count(), 'the rows never cloned their cards').toBeGreaterThanOrEqual(10);
+  const exposed = await clones.evaluateAll(
+    (cards) => cards.filter((card) => card.getAttribute('aria-hidden') !== 'true').length,
+  );
+  expect(exposed, 'a cloned card is exposed to assistive tech').toBe(0);
+
+  const scrollLefts = () =>
+    page.evaluate(() => [
+      document.getElementById('feature-carousel').scrollLeft,
+      document.getElementById('feature-carousel-2').scrollLeft,
+    ]);
+  const before = await scrollLefts();
+  await page.waitForTimeout(900);
+  const after = await scrollLefts();
+  expect(after[0] - before[0], 'the first row is not moving forward').toBeGreaterThan(0);
+  expect(after[1] - before[1], 'the second row is not moving the other way').toBeLessThan(0);
+
+  // Pointing at a row parks both rows under the cursor.
+  await page.locator('#feature-carousel').hover();
+  const hovered = await scrollLefts();
+  await page.waitForTimeout(700);
+  expect(await scrollLefts(), 'the rows kept gliding under the pointer').toEqual(hovered);
 });
 
 test('each walkthrough block pairs a heading, a screenshot and a checklist', async ({ page }) => {
@@ -1001,11 +1011,13 @@ test('the page leads with camera detection wherever a visitor first reads it', a
       hero: text(document.querySelector('.hero .sub')),
       description:
         document.querySelector('meta[name="description"]')?.getAttribute('content') ?? '',
-      firstCard: text(document.querySelector('#feature-carousel .card h3')),
-      firstCardCopy: text(document.querySelector('#feature-carousel .card p')),
-      cards: [...document.querySelectorAll('#feature-carousel .card h3')].map((h) =>
-        h.textContent.trim(),
-      ),
+      firstCard: text(document.querySelector('#feature-carousel .card:not([data-clone]) h3')),
+      firstCardCopy: text(document.querySelector('#feature-carousel .card:not([data-clone]) p')),
+      cards: [
+        ...document.querySelectorAll(
+          '#feature-carousel .card:not([data-clone]) h3, #feature-carousel-2 .card:not([data-clone]) h3',
+        ),
+      ].map((h) => h.textContent.trim()),
     };
   });
 
@@ -1460,23 +1472,28 @@ test('Hosting applies the cache policy firebase.json declares', async ({ request
 // Resilience: the page without its third-party calls, and without motion
 // ---------------------------------------------------------------------------
 
-test('the page still offers downloads when the GitHub API is unreachable', async ({ page }) => {
+test('the page still offers downloads when every stats source is unreachable', async ({
+  page,
+}) => {
   const errors = [];
   page.on('pageerror', (error) => errors.push(String(error)));
   page.on('console', (message) => {
     if (message.type() !== 'error') return;
     // Chromium logs an aborted request as `Failed to load resource: ERR_FAILED`
     // and puts the URL in the message location, not the text.
-    if (/api\.github\.com/.test(message.text() + (message.location()?.url ?? ''))) return;
+    if (/api\.github\.com|img\.shields\.io/.test(message.text() + (message.location()?.url ?? '')))
+      return;
     errors.push(message.text());
   });
   await page.route('**api.github.com/**', (route) => route.abort());
+  await page.route('**img.shields.io/**', (route) => route.abort());
 
   await page.goto('/');
   await page.waitForLoadState('networkidle');
 
   // The band is reveal-on-data. Showing `–` placeholders for numbers nobody asked
-  // a server for would advertise a broken site, so the whole strip collapses.
+  // a server for would advertise a broken site, so with both sources down the
+  // whole strip collapses.
   const band = page.locator('#repo-stats');
   await expect(band, 'the stats band revealed itself without its numbers').toBeHidden();
   expect(
@@ -1508,6 +1525,35 @@ test('the page still offers downloads when the GitHub API is unreachable', async
   await expect(page.locator('.hero .cta-row a').first()).toBeVisible();
 
   expect(errors, 'the failed lookups raised uncaught errors:\n' + errors.join('\n')).toEqual([]);
+});
+
+test('the stats band falls back to the badge mirror when the GitHub API is spent', async ({
+  page,
+}) => {
+  // The unauthenticated API allows sixty calls an hour per IP address, and a
+  // shared network spends that before a reader arrives. The mirror reads the
+  // same public counts on its own quota, so the band still opens.
+  await page.route('**api.github.com/**', (route) => route.abort());
+  await page.route('**img.shields.io/**', (route) => {
+    const url = route.request().url();
+    const value = url.includes('/stars/') ? '583' : url.includes('/forks/') ? '55' : '31k';
+    return route.fulfill({
+      contentType: 'application/json',
+      headers: { 'access-control-allow-origin': '*' },
+      body: JSON.stringify({ name: 'stat', label: 'stat', value, message: value }),
+    });
+  });
+
+  await page.goto('/');
+  const band = page.locator('#repo-stats');
+  await expect(band, 'the mirror answered but the band stayed shut').toBeVisible();
+  await expect(
+    page.locator('[data-repo-stat="stars"]'),
+    'stars never took the mirror value',
+  ).toHaveText('583');
+  await expect(page.locator('[data-repo-stat="forks"]')).toHaveText('55');
+  // Shields rounds big totals to "31k"-style text; the slot must accept that.
+  await expect(page.locator('[data-repo-stat="downloads"]')).toHaveText('31k');
 });
 
 test('release history survives a reload after the GitHub API goes quiet', async ({ page }) => {
@@ -1731,12 +1777,18 @@ test('reduced motion switches off the decorative animation', async ({ page }) =>
   const motion = await page.evaluate(() => {
     document.getElementById('repo-stats').hidden = false;
     const stat = document.querySelector('.stat');
+    const head = getComputedStyle(document.querySelector('#download .section-head'));
     return {
       rise: getComputedStyle(stat).animationName,
       duration: getComputedStyle(stat).transitionDuration,
       sheen: getComputedStyle(document.querySelector('.stats'), '::before').animationName,
       carousel: getComputedStyle(document.getElementById('feature-carousel')).scrollBehavior,
       htmlSmooth: getComputedStyle(document.documentElement).scrollBehavior,
+      armed: document.documentElement.classList.contains('motion'),
+      revealOpacity: head.opacity,
+      revealTransform: head.transform,
+      heroGlow: getComputedStyle(document.querySelector('.hero'), '::before').animationName,
+      heroTitle: getComputedStyle(document.querySelector('.hero h1')).animationName,
     };
   });
 
@@ -1747,6 +1799,37 @@ test('reduced motion switches off the decorative animation', async ({ page }) =>
     `the hover lift still animates over ${motion.duration}`,
   ).toBe(0);
   expect(motion.carousel, 'the carousel still smooth-scrolls').toBe('auto');
+  expect(motion.armed, 'reduced motion still armed the entrance machinery').toBe(false);
+  expect(motion.revealOpacity, 'a section is still held transparent').toBe('1');
+  expect(motion.revealTransform, 'a section is still held shifted down').toBe('none');
+  expect(motion.heroGlow, 'the hero glow still drifts').toBe('none');
+  expect(motion.heroTitle, 'the hero still animates in').toBe('none');
+});
+
+test('blocks below the fold slide in when the reader reaches them', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto('/');
+  const head = page.locator('#download .section-head');
+  const held = await head.evaluate((el) => ({
+    armed: document.documentElement.classList.contains('motion'),
+    revealed: el.classList.contains('is-inview'),
+    opacity: getComputedStyle(el).opacity,
+    hero: getComputedStyle(document.querySelector('.hero h1')).animationName,
+  }));
+  expect(held.armed, 'the motion class is missing, so nothing would animate').toBe(true);
+  expect(held.revealed, 'a below-the-fold block revealed while still off screen').toBe(false);
+  expect(parseFloat(held.opacity), 'the hidden pre-state never painted').toBe(0);
+  expect(held.hero, 'the hero never animated in').not.toBe('none');
+
+  await head.scrollIntoViewIfNeeded();
+  await expect(head, 'scrolling to the block never released it').toHaveClass(/is-inview/);
+  await expect
+    .poll(() => head.evaluate((el) => getComputedStyle(el).opacity))
+    .toBe('1');
+  expect(
+    await head.evaluate((el) => getComputedStyle(el).transform),
+    'the block never finished its slide',
+  ).toBe('none');
 });
 
 test('the layout never overflows sideways at any width', async ({ page }) => {

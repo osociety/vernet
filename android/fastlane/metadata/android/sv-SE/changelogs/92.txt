@@ -1,0 +1,3 @@
+Vernet talar nu 31 språk och du väljer ditt i Inställningar.
+Nya utseendeinställningar lägger till AMOLED-svart, textstorlek, kompakt läge och hög kontrast.
+Linux-skrivbordsposten följer nu ditt språk.

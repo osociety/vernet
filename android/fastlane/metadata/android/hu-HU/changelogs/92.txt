@@ -1,0 +1,3 @@
+A Vernet már 31 nyelven beszél, és a sajátját a Beállításokban választhatod.
+Az új megjelenési beállítások AMOLED-feketét, betűméretet, kompakt módot és nagy kontrasztot adnak.
+A Linux asztali bejegyzés most követi a nyelvedet.

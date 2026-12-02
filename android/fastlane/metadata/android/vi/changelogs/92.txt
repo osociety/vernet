@@ -1,0 +1,3 @@
+Vernet nay nói 31 ngôn ngữ và bạn có thể chọn ngôn ngữ trong Cài đặt.
+Cài đặt giao diện mới thêm màu đen AMOLED, cỡ chữ, chế độ thu gọn và độ tương phản cao.
+Mục nhập màn hình Linux giờ đây theo ngôn ngữ của bạn.
