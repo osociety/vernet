@@ -1,0 +1,3 @@
+Vernet spreekt nu 31 talen en je kiest de jouwe in Instellingen.
+Nieuwe weergave-instellingen voegen AMOLED-zwart, tekstgrootte, compacte modus en hoog contrast toe.
+De Linux-desktopvermelding volgt nu je taal.
