@@ -1,0 +1,3 @@
+Vernet puhuu nyt 31 kieltä, ja valitset omasi Asetuksista.
+Uudet ulkoasuasetukset lisäävät AMOLED-mustan, fonttikoon, kompaktin tilan ja suuren kontrastin.
+Linuxin työpöytätietue seuraa nyt kieltäsi.

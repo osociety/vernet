@@ -1,0 +1,3 @@
+Vernet mówi teraz w 31 językach, a swój wybierzesz w Ustawieniach.
+Nowe ustawienia wyglądu dodają czerń AMOLED, rozmiar czcionki, tryb kompaktowy i wysoki kontrast.
+Wpis na pulpicie Linuxa działa teraz w Twoim języku.
