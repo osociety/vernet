@@ -1263,10 +1263,22 @@ test('every platform card routes its OS to a source that exists', async ({ page 
   await expect(page.locator('#download a[href="#releases"]')).toHaveCount(1);
 });
 
-test('the demo embeds a player rather than a bare video link', async ({ page }) => {
+test('the demo loads the player only when a reader asks for it', async ({ page }) => {
   await page.goto('/');
+  const facade = page.locator('#demo .video-facade');
+  await expect(facade, 'the demo section has no player').toHaveCount(1);
+  await expect(
+    page.locator('#demo iframe'),
+    'the YouTube player loaded before anyone clicked, so every visit pays for a video nobody watched',
+  ).toHaveCount(0);
+  await expect(facade, 'the play control has no accessible name').toHaveAttribute(
+    'aria-label',
+    /play/i,
+  );
+
+  await facade.click();
   const frame = page.locator('#demo iframe');
-  await expect(frame, 'the demo section has no player').toHaveCount(1);
+  await expect(frame, 'the click never mounted the player').toHaveCount(1);
 
   const attrs = await frame.evaluate((el) => ({
     src: el.getAttribute('src') ?? '',
