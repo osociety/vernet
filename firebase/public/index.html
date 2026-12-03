@@ -86,10 +86,11 @@
   .nav-links a, header .btn { white-space: nowrap; }
   .nav-links a:hover { color: var(--ink); }
   .nav-links a:focus-visible, header .btn:focus-visible { outline: 2px solid var(--purple-accent-2); outline-offset: 4px; }
-  /* The row needs about 620px of content; stack it before it gets that tight.
-     `header nav.wrap` is repeated because the theme block further down
-     re-declares `.nav-links { gap: 30px }`, which a plain class rule loses to. */
-  @media (max-width: 640px) {
+  /* The row needs about 690px of content with the Blog link; stack it before it
+     gets that tight. `header nav.wrap` is repeated because the theme block
+     further down re-declares `.nav-links { gap: 30px }`, which a plain class
+     rule loses to. */
+  @media (max-width: 760px) {
     header nav.wrap { flex-wrap: wrap; row-gap: 10px; padding: 14px 20px; }
     header nav.wrap .nav-links {
       order: 3; flex: 1 0 100%; justify-content: center; flex-wrap: wrap;
@@ -191,9 +192,9 @@
 
   /* Sections */
   section { padding: 64px 0; scroll-margin-top: 88px; }
-  /* The nav stacks into two ~109px rows at this width, so a nav jump needs more
-     clearance than the single-row header measures. */
-  @media (max-width: 640px) { section { scroll-margin-top: 124px; } }
+  /* Five nav labels wrap into extra rows on a narrow screen, so a nav jump
+     needs more clearance than the single-row header measures. */
+  @media (max-width: 760px) { section { scroll-margin-top: 160px; } }
   .section-head { text-align: center; max-width: 620px; margin: 0 auto 38px; }
   .section-head .eyebrow { margin-bottom: 16px; }
   .section-head h2 { font-size: clamp(1.7rem, 3.5vw, 2.3rem); margin: 0 0 14px; letter-spacing: -0.02em; }
@@ -606,8 +607,7 @@
     .stats::before, .stat { animation: none; }
     .stat { transition: none; }
   }
-  /* Two columns until the row has room for three numbers at this size, which
-     is the same width the header starts stacking at. */
+  /* Two columns until the row has room for three numbers at this size. */
   @media (max-width: 640px) {
     .stats {
       grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; padding: 22px 14px 18px;
@@ -789,6 +789,7 @@
     <div class="nav-links">
       <a href="#features">Features</a>
       <a href="#how">How it works</a>
+      <a href="/blog/">Blog</a>
       <a href="#download">Download</a>
       <a href="#demo">Demo</a>
     </div>
@@ -1098,6 +1099,7 @@
     <div class="foot-links">
       <a href="https://github.com/osociety/vernet">GitHub</a>
       <a href="https://github.com/osociety/vernet/discussions">Discussions</a>
+      <a href="/blog/">Blog</a>
       <a href="https://github.com/osociety/vernet/wiki/Privacy-Policy">Privacy Policy</a>
       <a href="mailto:fs0c19ty@protonmail.com">Contact</a>
     </div>

@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
+  <title id="title">Device risk ratings thumbnail</title>
+  <desc id="desc">Three device cards sorted from low to high risk, each marked with a shield in mint, amber or coral.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1b1230"/>
+      <stop offset=".55" stop-color="#140c21"/>
+      <stop offset="1" stop-color="#0b0713"/>
+    </linearGradient>
+    <radialGradient id="glow" cx=".5" cy=".5" r=".62">
+      <stop offset="0" stop-color="#a06bff" stop-opacity=".26"/>
+      <stop offset=".6" stop-color="#6f27ad" stop-opacity=".08"/>
+      <stop offset="1" stop-color="#6f27ad" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="dots" width="34" height="34" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.6" fill="#c9a6ff" opacity=".13"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <rect width="1200" height="675" fill="url(#dots)"/>
+  <ellipse cx="600" cy="340" rx="520" ry="300" fill="url(#glow)"/>
+  <ellipse cx="850" cy="340" rx="150" ry="200" fill="#ff8b8b" opacity=".07"/>
+
+  <!-- low -->
+  <g>
+    <rect x="250" y="190" width="200" height="300" rx="24" fill="#150d23" stroke="#73dbbf" stroke-opacity=".55" stroke-width="4"/>
+    <rect x="320" y="212" width="60" height="8" rx="4" fill="#2c2142"/>
+    <g transform="translate(350 278)">
+      <path d="M0 0l46 16v39c0 34-28 56-46 64-18-8-46-30-46-64V16z" fill="#73dbbf" fill-opacity=".1" stroke="#73dbbf" stroke-width="5"/>
+      <path d="M-17 56l12 12 22-24" fill="none" stroke="#73dbbf" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <circle cx="330" cy="440" r="6" fill="#73dbbf"/>
+    <circle cx="350" cy="440" r="6" fill="#3a2c52"/>
+    <circle cx="370" cy="440" r="6" fill="#3a2c52"/>
+  </g>
+
+  <!-- medium -->
+  <g>
+    <rect x="500" y="190" width="200" height="300" rx="24" fill="#150d23" stroke="#f0c46b" stroke-opacity=".55" stroke-width="4"/>
+    <rect x="570" y="212" width="60" height="8" rx="4" fill="#2c2142"/>
+    <g transform="translate(600 278)">
+      <path d="M0 0l46 16v39c0 34-28 56-46 64-18-8-46-30-46-64V16z" fill="#f0c46b" fill-opacity=".1" stroke="#f0c46b" stroke-width="5"/>
+      <path d="M0 36v24" fill="none" stroke="#f0c46b" stroke-width="7" stroke-linecap="round"/>
+      <circle cx="0" cy="76" r="4.5" fill="#f0c46b"/>
+    </g>
+    <circle cx="580" cy="440" r="6" fill="#f0c46b"/>
+    <circle cx="600" cy="440" r="6" fill="#f0c46b"/>
+    <circle cx="620" cy="440" r="6" fill="#3a2c52"/>
+  </g>
+
+  <!-- high -->
+  <g>
+    <rect x="750" y="190" width="200" height="300" rx="24" fill="#150d23" stroke="#ff8b8b" stroke-opacity=".7" stroke-width="4"/>
+    <rect x="820" y="212" width="60" height="8" rx="4" fill="#2c2142"/>
+    <g transform="translate(850 278)">
+      <circle cx="0" cy="60" r="74" fill="none" stroke="#ff8b8b" stroke-opacity=".22" stroke-width="4"/>
+      <path d="M0 0l46 16v39c0 34-28 56-46 64-18-8-46-30-46-64V16z" fill="#ff8b8b" fill-opacity=".12" stroke="#ff8b8b" stroke-width="5"/>
+      <path d="M0 36v24" fill="none" stroke="#ff8b8b" stroke-width="7" stroke-linecap="round"/>
+      <circle cx="0" cy="76" r="4.5" fill="#ff8b8b"/>
+    </g>
+    <circle cx="830" cy="440" r="6" fill="#ff8b8b"/>
+    <circle cx="850" cy="440" r="6" fill="#ff8b8b"/>
+    <circle cx="870" cy="440" r="6" fill="#ff8b8b"/>
+  </g>
+</svg>

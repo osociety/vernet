@@ -14,6 +14,18 @@
         ]
       },
       {
+        "source": "/images/**",
+        "headers": [
+          { "key": "Cache-Control", "value": "public, max-age=2592000" }
+        ]
+      },
+      {
+        "source": "/blog/blog.css",
+        "headers": [
+          { "key": "Cache-Control", "value": "public, max-age=604800" }
+        ]
+      },
+      {
         "source": "/favicon-64.png",
         "headers": [
           { "key": "Cache-Control", "value": "public, max-age=2592000" }

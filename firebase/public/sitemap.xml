@@ -1,6 +1,64 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://vernet-app.web.app/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <image:image>
+      <image:loc>https://vernet-app.web.app/images/og-preview.png</image:loc>
+      <image:title>Vernet network diagnostics app</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://vernet-app.web.app/blog/</loc>
+    <lastmod>2026-12-03</lastmod>
+  </url>
+  <url>
+    <loc>https://vernet-app.web.app/blog/how-to-find-devices-on-your-network.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <image:image>
+      <image:loc>https://vernet-app.web.app/images/blog/how-to-find-devices.svg</image:loc>
+      <image:title>Finding every device on a network</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://vernet-app.web.app/blog/hidden-camera-detection.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <image:image>
+      <image:loc>https://vernet-app.web.app/images/blog/camera-detection.svg</image:loc>
+      <image:title>Hidden camera detection with Vernet</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://vernet-app.web.app/blog/network-health-score.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <image:image>
+      <image:loc>https://vernet-app.web.app/images/blog/network-health-score.svg</image:loc>
+      <image:title>Vernet network health score gauge</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://vernet-app.web.app/blog/device-risk-ratings.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <image:image>
+      <image:loc>https://vernet-app.web.app/images/blog/device-risk-ratings.svg</image:loc>
+      <image:title>Low, medium and high device risk ratings</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://vernet-app.web.app/blog/find-devices-on-your-network.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <image:image>
+      <image:loc>https://vernet-app.web.app/images/blog/find-devices-on-your-network.svg</image:loc>
+      <image:title>Devices found on a Wi-Fi network</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://vernet-app.web.app/blog/internet-speed-test.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <image:image>
+      <image:loc>https://vernet-app.web.app/images/blog/internet-speed-test.svg</image:loc>
+      <image:title>Internet download and upload speed test</image:title>
+    </image:image>
   </url>
 </urlset>

@@ -35,6 +35,9 @@ const RELEASE_ASSET_LABELS = new Set([
 const contentTypeOf = (response) =>
   (response.headers()['content-type'] ?? '').split(';')[0].trim();
 
+const metaContent = (html, key) =>
+  new RegExp(`<meta (?:property|name)="${key}" content="([^"]*)"`).exec(html)?.[1];
+
 const fellBackToIndex = (response) => contentTypeOf(response) === 'text/html';
 
 const IS_LOOPBACK = /^(127\.0\.0\.1|localhost|\[::1\])$/;
@@ -493,6 +496,124 @@ test('SEO and agent endpoints are real files, not the fallback page', async ({
       `sitemap.xml advertises the unregistered host in ${location}`,
     ).toMatch(ALLOWED_HOSTS);
   }
+});
+
+test('the blog index and its guides are real pages', async ({ request }) => {
+  const index = await request.get('/blog/', { failOnStatusCode: false });
+  expect(index.ok(), '/blog/ is not deployed').toBe(true);
+  expect(contentTypeOf(index), '/blog/ is not HTML').toBe('text/html');
+  const html = await index.text();
+  expect(html, '/blog/ answered with the landing page').not.toContain('id="feature-carousel"');
+  expect(html, '/blog/ has no heading').toMatch(/<h1[\s>]/);
+
+  // Every post link on the index, deduplicated: five guides, each addressable.
+  const posts = [
+    ...new Set([...html.matchAll(/href="(\/blog\/[a-z0-9-]+\.html)"/g)].map((match) => match[1])),
+  ];
+  expect(posts.length, 'the blog index does not link at least five posts').toBeGreaterThanOrEqual(
+    5,
+  );
+
+  const sitemap = await (await request.get('/sitemap.xml')).text();
+  expect(sitemap, 'sitemap.xml does not list the blog index').toContain(
+    'https://vernet-app.web.app/blog/',
+  );
+  expect(sitemap, 'sitemap.xml lists no images').toContain('<image:loc>');
+
+  for (const href of posts) {
+    const response = await request.get(href, { failOnStatusCode: false });
+    expect(response.ok(), `${href} is missing`).toBe(true);
+    expect(contentTypeOf(response), `${href} was not served as HTML`).toBe('text/html');
+    const body = await response.text();
+    expect(body, `${href} rendered the landing page`).not.toContain('id="feature-carousel"');
+    expect(body, `${href} has no article heading`).toMatch(/<article[^>]*>[\s\S]*?<h1[\s>]/);
+    expect(sitemap, `sitemap.xml does not list ${href}`).toContain(
+      `https://vernet-app.web.app${href}`,
+    );
+
+    // Each guide is a self-contained, shareable page: a canonical URL, a card
+    // sized for social previews, and machine-readable metadata for search.
+    const canonical = new RegExp(`<link rel="canonical" href="([^"]+)"`).exec(body)?.[1];
+    expect(canonical, `${href} has no canonical URL`).toBe(`https://vernet-app.web.app${href}`);
+    expect(body, `${href} does not advertise the blog feed`).toContain(
+      'rel="alternate" type="application/rss+xml"',
+    );
+    expect(body, `${href} has no robots policy`).toMatch(
+      /<meta name="robots" content="[^"]*max-image-preview:large/,
+    );
+
+    const ogImage = /<meta property="og:image" content="([^"]+)"/.exec(body)?.[1];
+    expect(ogImage, `${href} has no og:image`).toMatch(
+      /^https:\/\/vernet-app\.web\.app\/images\/blog\/[a-z0-9-]+-social\.jpg$/,
+    );
+    expect(
+      metaContent(body, 'og:image:width'),
+      `${href} does not declare the preview width`,
+    ).toBe('1200');
+    expect(
+      metaContent(body, 'og:image:height'),
+      `${href} does not declare the preview height`,
+    ).toBe('630');
+    const ogAlt = metaContent(body, 'og:image:alt');
+    expect(ogAlt, `${href} has no preview alt text`).toBeTruthy();
+    expect(metaContent(body, 'twitter:image:alt'), `${href} alt drifts`).toBe(ogAlt);
+    expect(metaContent(body, 'twitter:image'), `${href} preview drifts`).toBe(ogImage);
+
+    const card = await request.get(new URL(ogImage).pathname, { failOnStatusCode: false });
+    expect(card.ok(), `${href} preview card is missing`).toBe(true);
+    expect(contentTypeOf(card), `${href} preview card is not an image`).toMatch(/^image\//);
+    expect((await card.body()).byteLength, `${href} preview card is empty`).toBeGreaterThan(1000);
+
+    const ld = /<script type="application\/ld\+json">([\s\S]*?)<\/script>/.exec(body)?.[1];
+    expect(ld, `${href} has no structured data`).toBeTruthy();
+    const graph = JSON.parse(ld)['@graph'] ?? [];
+    const article = graph.find((node) => node['@type'] === 'BlogPosting');
+    expect(article, `${href} does not describe a BlogPosting`).toBeTruthy();
+    expect(article.mainEntityOfPage?.['@id'], `${href} structured URL drifts`).toBe(canonical);
+    expect(
+      graph.some((node) => node['@type'] === 'BreadcrumbList'),
+      `${href} has no breadcrumb trail`,
+    ).toBe(true);
+
+    const coverArt = /class="cover-art" style="background-image: url\('([^']+)'\)"/.exec(body)?.[1];
+    expect(coverArt, `${href} has no cover artwork`).toMatch(/^\/images\/blog\/[a-z0-9-]+\.svg$/);
+    expect(
+      /<section class="post-cover">[\s\S]*?class="cover-shade"/.test(body),
+      `${href} cover has no legibility shade`,
+    ).toBe(true);
+    expect(body, `${href} still renders a separate hero image`).not.toContain('class="post-hero"');
+  }
+
+  // The feed is the syndication path: readers and aggregators subscribe to it,
+  // and every item must resolve to one of the pages the index links.
+  const feed = await request.get('/blog/feed.xml', { failOnStatusCode: false });
+  expect(feed.ok(), '/blog/feed.xml is missing').toBe(true);
+  expect(contentTypeOf(feed), '/blog/feed.xml is not XML').toMatch(/(xml|rss)/);
+  const feedXml = await feed.text();
+  const items = [...feedXml.matchAll(/<item>([\s\S]*?)<\/item>/g)].map((match) => match[1]);
+  expect(items.length, 'the feed does not carry every guide the index lists').toBe(posts.length);
+  for (const href of posts) {
+    expect(feedXml, `the feed omits ${href}`).toContain(`https://vernet-app.web.app${href}`);
+  }
+  expect(feedXml, 'the feed has no self link').toContain(
+    '<atom:link href="https://vernet-app.web.app/blog/feed.xml" rel="self"',
+  );
+});
+
+test('a guide cover carries the artwork and fades it away on scroll', async ({ page }) => {
+  await page.goto('/blog/hidden-camera-detection.html');
+  const cover = page.locator('.post-cover');
+  expect((await cover.boundingBox()).height, 'the cover header is too short').toBeGreaterThan(240);
+
+  const art = page.locator('.post-cover .cover-art');
+  const opacity = () => art.evaluate((node) => Number(getComputedStyle(node).opacity));
+  expect(await opacity(), 'the cover starts faded').toBe(1);
+
+  await page.evaluate(() => window.scrollTo(0, document.querySelector('.post-cover').offsetHeight));
+  await page.waitForFunction(
+    () => Number(getComputedStyle(document.querySelector('.post-cover .cover-art')).opacity) < 0.05,
+  );
+  expect(await opacity(), 'the cover artwork never dissolves').toBeLessThan(0.05);
 });
 
 test('site copy carries no leftover placeholders', async ({ page }) => {
