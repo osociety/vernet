@@ -1,2 +1,2 @@
-Vernet now speaks 31 languages, and you can pick yours in settings.
-New appearance settings add an AMOLED black theme, text size, compact mode and high contrast.
+The support page now links to the Vernet YouTube community.
+The Vernet website now has a blog with network guides and tips.
