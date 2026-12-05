@@ -13,8 +13,8 @@ import 'package:vernet/values/store_links.dart';
 /// The store on this platform where a rating actually reaches other users.
 enum RatingStore { play, microsoft, none }
 
-/// Channels that fund Vernet's development, mirroring the repository's
-/// README and `.github/FUNDING.yml`.
+/// Support channels, mirroring the repository's README and
+/// `.github/FUNDING.yml`.
 class DonatePage extends StatelessWidget {
   const DonatePage({super.key});
 
