@@ -4792,16 +4792,12 @@
   "@whatsNewReleaseLink": {
     "description": "Link at the foot of the release-notes dialog that opens the running build's own GitHub release page, where the full asset list and the discussion live."
   },
-  "changelogLanguages": "Vernet now speaks 31 languages, and you can pick yours in settings",
-  "@changelogLanguages": {
+  "changelogYoutubeCommunity": "The support page now links to the Vernet YouTube community",
+  "@changelogYoutubeCommunity": {
     "description": "What's New release-note bullet."
   },
-  "changelogAppearance": "New appearance settings add an AMOLED black theme, text size, compact mode and high contrast",
-  "@changelogAppearance": {
-    "description": "What's New release-note bullet."
-  },
-  "changelogSnapLanguage": "The Linux desktop entry now follows your language",
-  "@changelogSnapLanguage": {
+  "changelogGuidesBlog": "The Vernet website now has a blog with network guides and tips",
+  "@changelogGuidesBlog": {
     "description": "What's New release-note bullet."
   },
   "commonCouldNotLaunch": "Could not launch {url}",
