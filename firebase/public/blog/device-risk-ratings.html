@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>How to read device risk ratings - Vernet Blog</title>
+<meta name="description" content="Vernet rates every device low, medium or high risk from its open ports, vendor and scan history. Here is what moves a device up the list and which findings to fix first.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="author" content="Vernet">
+<link rel="canonical" href="https://vernet-app.web.app/blog/device-risk-ratings.html">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="Vernet">
+<meta property="og:title" content="How to read device risk ratings">
+<meta property="og:description" content="What moves a device from low to high risk, and which open ports deserve attention first.">
+<meta property="og:url" content="https://vernet-app.web.app/blog/device-risk-ratings.html">
+<meta property="og:image" content="https://vernet-app.web.app/images/blog/device-risk-ratings-social.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Three device cards marked with low-risk, medium-risk and high-risk shields.">
+<meta property="article:published_time" content="2026-12-03T00:00:00+00:00">
+<meta property="article:modified_time" content="2026-12-03T00:00:00+00:00">
+<meta property="article:section" content="Security">
+<meta property="article:tag" content="device risk">
+<meta property="article:tag" content="open ports">
+<meta property="article:tag" content="network security">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How to read device risk ratings">
+<meta name="twitter:description" content="What moves a device from low to high risk, and which open ports deserve attention first.">
+<meta name="twitter:image" content="https://vernet-app.web.app/images/blog/device-risk-ratings-social.jpg">
+<meta name="twitter:image:alt" content="Three device cards marked with low-risk, medium-risk and high-risk shields.">
+<meta name="theme-color" content="#100a1a">
+<link rel="icon" type="image/png" href="/favicon-64.png">
+<link rel="apple-touch-icon" href="/favicon.png">
+<link rel="alternate" type="application/rss+xml" title="Vernet Blog" href="/blog/feed.xml">
+<link rel="stylesheet" href="/blog/blog.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "headline": "How to read device risk ratings",
+      "description": "What moves a Vernet device from low to high risk, and which open ports deserve attention first.",
+      "datePublished": "2026-12-03",
+      "dateModified": "2026-12-03",
+      "inLanguage": "en",
+      "articleSection": "Security",
+      "keywords": "device risk, open ports, network security",
+      "author": { "@type": "Organization", "name": "Vernet" },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Vernet",
+        "logo": { "@type": "ImageObject", "url": "https://vernet-app.web.app/favicon-64.png" }
+      },
+      "isPartOf": { "@type": "Blog", "name": "Vernet Blog", "url": "https://vernet-app.web.app/blog/" },
+      "mainEntityOfPage": { "@type": "WebPage", "@id": "https://vernet-app.web.app/blog/device-risk-ratings.html" },
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://vernet-app.web.app/images/blog/device-risk-ratings-social.jpg",
+        "width": 1200,
+        "height": 630
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://vernet-app.web.app/" },
+        { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://vernet-app.web.app/blog/" },
+        { "@type": "ListItem", "position": 3, "name": "Device risk ratings", "item": "https://vernet-app.web.app/blog/device-risk-ratings.html" }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<header>
+  <nav class="wrap" aria-label="Main">
+    <a class="brand" href="/" aria-label="Vernet home"><img src="/favicon-64.png" width="64" height="64" alt=""> Vernet</a>
+    <div class="nav-links">
+      <a href="/#features">Features</a>
+      <a href="/#how">How it works</a>
+      <a href="/blog/" aria-current="page">Blog</a>
+      <a href="/#download">Download</a>
+      <a href="/#demo">Demo</a>
+    </div>
+    <a href="/#download" class="btn">Get the app</a>
+  </nav>
+</header>
+
+<main>
+  <article class="post">
+    <section class="post-cover">
+      <div class="cover-art" style="background-image: url('/images/blog/device-risk-ratings.svg')" aria-hidden="true"></div>
+      <div class="cover-shade" aria-hidden="true"></div>
+      <div class="wrap">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span aria-hidden="true">/</span>
+        <a href="/blog/">Blog</a>
+        <span aria-hidden="true">/</span>
+        <span>Device risk ratings</span>
+      </nav>
+
+      <header class="post-header">
+        <span class="eyebrow">Security</span>
+        <h1>How to read device risk ratings</h1>
+        <p class="dek">Vernet sorts every device into low, medium or high risk. The label is a starting point, not a verdict — and the findings behind it tell you what to actually do.</p>
+        <p class="post-meta"><time datetime="2026-12-03">December 3, 2026</time><span class="dot" aria-hidden="true"></span><span>5 min read</span></p>
+      </header>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <div class="post-body">
+        <p>A list of devices is useful, but it does not tell you where to start. Risk ratings exist to answer one question quickly: which device on this network deserves attention first?</p>
+
+        <figure class="post-figure">
+          <img src="/images/port-scan.webp" width="520" height="729" loading="lazy" decoding="async" alt="Vernet open port scan results with plain-English findings">
+          <figcaption>Open port results for one device, with plain-English findings and the steps that would close each one.</figcaption>
+        </figure>
+
+        <h2>What the three levels mean</h2>
+        <p>Vernet rates each device <strong>low</strong>, <strong>medium</strong>, or <strong>high</strong> risk. The rating is a summary of three inputs:</p>
+        <ul>
+          <li><strong>Open ports.</strong> A device exposing a service that should not be reachable is the strongest signal. The more concerning the port, the more it pushes the rating up.</li>
+          <li><strong>Vendor.</strong> The manufacturer behind a device's hardware address helps interpret what the ports are likely to be. A known device exposing a printer port is different from an unknown device exposing a management interface.</li>
+          <li><strong>Scan history.</strong> A device that keeps the same small set of ports behaves predictably. A device whose exposure changes between scans is worth a closer look.</li>
+        </ul>
+        <p>None of this is a vulnerability scanner. A low rating means nothing obviously wrong was found in this scan; it does not mean the device is patched or trustworthy. A high rating means the combination looked unusual enough to surface.</p>
+
+        <h2>Ratings rank; findings explain</h2>
+        <p>The rating tells you where to look. The findings tell you what is happening. Risky open ports become findings with numbered steps to close them, written for someone who is not a security specialist. You do not have to know what a service name means to follow the fix.</p>
+
+        <p>Open findings also count against the <a href="/blog/network-health-score.html">network health score</a>. That is deliberate: as long as a risky port stays open, the network keeps a visible mark against it, even if you have decided to live with it for a while.</p>
+
+        <div class="callout">
+          <p><strong>Start high, then check history.</strong> Fix high-risk findings first, then look for medium-risk devices whose open ports changed between scans. Those changes are often the most informative part of the list.</p>
+        </div>
+
+        <h2>What raises a rating</h2>
+        <ul>
+          <li>A new open port appearing on a device that previously exposed nothing.</li>
+          <li>A management or remote-access service reachable from the local network without a clear reason.</li>
+          <li>An unfamiliar vendor combined with several open ports.</li>
+          <li>A device whose exposure changes between two scans on the same network.</li>
+        </ul>
+
+        <h2>What lowers it</h2>
+        <p>Ratings fall when the evidence changes. Close an unused service and the next scan stops reporting the port. Remove a device you do not recognize and it leaves the list entirely. For a device you understand and trust, the points that matter are that the ports are expected and stable — and that you can explain them if someone asks.</p>
+
+        <h2>A simple triage routine</h2>
+        <ol>
+          <li>Open the high-risk devices first and read each finding.</li>
+          <li>Follow the numbered steps for anything you do not need. If you do need the service, note why and leave it.</li>
+          <li>Check medium-risk devices for anything that changed since the last scan.</li>
+          <li>Run the scan again. A rating that drops after a fix is confirmation that the fix landed.</li>
+        </ol>
+
+        <p>Risk ratings are not there to make every network look alarming. They are there to stop you from treating a printer, a router, and an unknown camera-shaped device as if they carried the same weight.</p>
+
+        <p>If a device also looks like a camera, <a href="/blog/hidden-camera-detection.html">the camera detection guide</a> covers the separate signals behind that tab.</p>
+      </div>
+
+      <div class="post-cta">
+        <h2>See which device deserves attention</h2>
+        <p>Vernet is free and open source. Scan your network to get a risk rating for every device and numbered steps to fix what matters.</p>
+        <div class="cta-row">
+          <a href="https://play.google.com/store/apps/details?id=org.fsociety.vernet.store" class="btn">Get it on Google Play</a>
+          <a href="/#download" class="btn ghost">All download options</a>
+        </div>
+      </div>
+
+      <nav class="related" aria-label="Related posts">
+        <h2>Keep reading</h2>
+        <p>Two more guides that pair well with a risk rating.</p>
+        <ul>
+          <li><a href="/blog/hidden-camera-detection.html">How to spot a hidden camera on your Wi-Fi network<span>Security &rarr;</span></a></li>
+          <li><a href="/blog/network-health-score.html">What your network health score actually measures<span>Network health &rarr;</span></a></li>
+        </ul>
+      </nav>
+    </div>
+  </article>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-links">
+      <a href="/">Home</a>
+      <a href="/blog/">Blog</a>
+      <a href="https://github.com/osociety/vernet">GitHub</a>
+      <a href="https://github.com/osociety/vernet/discussions">Discussions</a>
+      <a href="https://github.com/osociety/vernet/wiki/Privacy-Policy">Privacy Policy</a>
+      <a href="mailto:fs0c19ty@protonmail.com">Contact</a>
+    </div>
+    <div>Vernet is an independent open-source project and is not affiliated with any device manufacturer or ISP.</div>
+    <p class="trademark-note">Apple, iOS, macOS, Android, Google Play, F-Droid, Microsoft, Windows, and Linux names and logos are trademarks or registered trademarks of their respective owners. Their use here is for identification only and does not imply endorsement or affiliation.</p>
+  </div>
+</footer>
+
+<script>
+  // The cover artwork dissolves as the post scrolls, so the title never sits on
+  // a half-visible image. Motion-sensitive readers keep the static cover.
+  (() => {
+    const art = document.querySelector('.post-cover .cover-art');
+    if (!art || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let frame = 0;
+    const fade = () => {
+      frame = 0;
+      const height = art.parentElement.offsetHeight || 1;
+      art.style.opacity = Math.max(0, 1 - window.scrollY / height).toFixed(3);
+    };
+    window.addEventListener('scroll', () => {
+      if (!frame) frame = requestAnimationFrame(fade);
+    }, { passive: true });
+    fade();
+  })();
+</script>
+
+</body>
+</html>

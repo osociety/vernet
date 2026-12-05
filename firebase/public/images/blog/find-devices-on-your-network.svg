@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
+  <title id="title">Device discovery thumbnail</title>
+  <desc id="desc">A router broadcasting signal arcs to a laptop, a phone and a television.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1d1332"/>
+      <stop offset=".55" stop-color="#140c21"/>
+      <stop offset="1" stop-color="#0b0713"/>
+    </linearGradient>
+    <radialGradient id="glow" cx=".5" cy=".7" r=".6">
+      <stop offset="0" stop-color="#a06bff" stop-opacity=".3"/>
+      <stop offset=".6" stop-color="#6f27ad" stop-opacity=".09"/>
+      <stop offset="1" stop-color="#6f27ad" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#dcc7ff"/>
+      <stop offset="1" stop-color="#7b34c0"/>
+    </linearGradient>
+    <pattern id="dots" width="34" height="34" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.6" fill="#c9a6ff" opacity=".13"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <rect width="1200" height="675" fill="url(#dots)"/>
+  <ellipse cx="600" cy="450" rx="520" ry="330" fill="url(#glow)"/>
+
+  <g fill="none" stroke="#a06bff" stroke-linecap="round">
+    <path d="M515 470A90 90 0 0 1 695 470" stroke-width="6" opacity=".65"/>
+    <path d="M455 470A150 150 0 0 1 755 470" stroke-width="6" opacity=".45"/>
+    <path d="M395 470A210 210 0 0 1 815 470" stroke-width="6" opacity=".28"/>
+  </g>
+
+  <g stroke="#6b5a8f" stroke-width="3" stroke-dasharray="6 11" opacity=".6">
+    <path d="M292 330L570 456"/>
+    <path d="M600 267v183"/>
+    <path d="M908 330L640 456"/>
+  </g>
+
+  <!-- router -->
+  <g>
+    <path d="M525 470v-62" stroke="url(#accent)" stroke-width="7" stroke-linecap="round"/>
+    <path d="M685 470v-62" stroke="url(#accent)" stroke-width="7" stroke-linecap="round"/>
+    <circle cx="525" cy="402" r="9" fill="#c9a6ff"/>
+    <circle cx="685" cy="402" r="9" fill="#c9a6ff"/>
+    <rect x="500" y="470" width="210" height="84" rx="18" fill="#150d23" stroke="url(#accent)" stroke-width="7"/>
+    <circle cx="540" cy="512" r="6" fill="#73dbbf"/>
+    <circle cx="562" cy="512" r="6" fill="#a06bff"/>
+    <circle cx="584" cy="512" r="6" fill="#3a2c52"/>
+  </g>
+
+  <!-- laptop node -->
+  <g>
+    <circle cx="250" cy="300" r="44" fill="#150d23" stroke="#a06bff" stroke-opacity=".55" stroke-width="4"/>
+    <rect x="228" y="284" width="44" height="28" rx="4" fill="none" stroke="#c9a6ff" stroke-width="4"/>
+    <path d="M220 318h60" stroke="#c9a6ff" stroke-width="4" stroke-linecap="round"/>
+  </g>
+
+  <!-- phone node -->
+  <g>
+    <circle cx="600" cy="225" r="44" fill="#150d23" stroke="#a06bff" stroke-opacity=".55" stroke-width="4"/>
+    <rect x="585" y="202" width="30" height="46" rx="6" fill="none" stroke="#c9a6ff" stroke-width="4"/>
+    <path d="M597 240h6" stroke="#c9a6ff" stroke-width="4" stroke-linecap="round"/>
+  </g>
+
+  <!-- tv node -->
+  <g>
+    <circle cx="950" cy="300" r="44" fill="#150d23" stroke="#73dbbf" stroke-opacity=".7" stroke-width="4"/>
+    <rect x="924" y="282" width="52" height="32" rx="4" fill="none" stroke="#73dbbf" stroke-width="4"/>
+    <path d="M940 322v8h20v-8" fill="none" stroke="#73dbbf" stroke-width="4" stroke-linejoin="round"/>
+    <circle cx="978" cy="272" r="7" fill="#73dbbf"/>
+  </g>
+</svg>

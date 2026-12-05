@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
+  <title id="title">Camera detection thumbnail</title>
+  <desc id="desc">A stylised security camera sending out detection waves, with a verified shield badge beside it.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#201233"/>
+      <stop offset=".55" stop-color="#140c21"/>
+      <stop offset="1" stop-color="#0b0713"/>
+    </linearGradient>
+    <radialGradient id="glow" cx=".5" cy=".48" r=".6">
+      <stop offset="0" stop-color="#a06bff" stop-opacity=".34"/>
+      <stop offset=".6" stop-color="#6f27ad" stop-opacity=".1"/>
+      <stop offset="1" stop-color="#6f27ad" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="lens" cx=".38" cy=".35" r=".75">
+      <stop offset="0" stop-color="#c9a6ff"/>
+      <stop offset=".45" stop-color="#7b34c0"/>
+      <stop offset="1" stop-color="#1a1030"/>
+    </radialGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#dcc7ff"/>
+      <stop offset="1" stop-color="#7b34c0"/>
+    </linearGradient>
+    <pattern id="dots" width="34" height="34" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.6" fill="#c9a6ff" opacity=".13"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <rect width="1200" height="675" fill="url(#dots)"/>
+  <ellipse cx="600" cy="330" rx="470" ry="320" fill="url(#glow)"/>
+
+  <g fill="none" stroke="#73dbbf" stroke-linecap="round">
+    <path d="M520 205a128 128 0 0 0-86 86" stroke-width="7" opacity=".9"/>
+    <path d="M487 160a186 186 0 0 0-125 125" stroke-width="6" opacity=".55"/>
+    <path d="M454 115a244 244 0 0 0-164 164" stroke-width="5" opacity=".3"/>
+  </g>
+
+  <path d="M540 228v-34a14 14 0 0 1 14-14h92a14 14 0 0 1 14 14v34" fill="none" stroke="url(#accent)" stroke-width="8" stroke-linecap="round"/>
+  <path d="M494 228l26-34h160l26 34" fill="#120b1e" stroke="url(#accent)" stroke-width="8" stroke-linejoin="round"/>
+  <rect x="420" y="228" width="360" height="214" rx="30" fill="#120b1e" stroke="url(#accent)" stroke-width="8"/>
+  <circle cx="600" cy="335" r="64" fill="#0a0712" stroke="#c9a6ff" stroke-width="8"/>
+  <circle cx="600" cy="335" r="31" fill="url(#lens)"/>
+  <path d="M576 318a30 30 0 0 1 20-10" fill="none" stroke="#f5f2fb" stroke-width="5" stroke-linecap="round" opacity=".8"/>
+  <circle cx="742" cy="266" r="9" fill="#73dbbf"/>
+  <circle cx="742" cy="266" r="17" fill="none" stroke="#73dbbf" stroke-width="3" opacity=".35"/>
+  <g stroke="#c9a6ff" stroke-width="4" stroke-linecap="round" opacity=".65">
+    <path d="M600 244v-20"/>
+    <path d="M600 426v20"/>
+    <path d="M509 335h-20"/>
+    <path d="M691 335h20"/>
+  </g>
+
+  <g transform="translate(724 396)">
+    <path d="M44 0l44 15v37c0 33-27 53-44 61-17-8-44-28-44-61V15z" fill="#102a24" stroke="#73dbbf" stroke-width="6"/>
+    <path d="M26 47l13 13 24-26" fill="none" stroke="#73dbbf" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

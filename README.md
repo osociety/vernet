@@ -40,6 +40,14 @@ Vernet helps you spot possible connection and security concerns. It does not
 replace a professional security audit, but it gives you useful findings to
 review, such as devices and services that are reachable on your network.
 
+## Website and guides
+
+The project site is [vernet-app.web.app](https://vernet-app.web.app/), with
+plain-English [guides](https://vernet-app.web.app/blog/) covering
+[how to find every device on your network](https://vernet-app.web.app/blog/how-to-find-devices-on-your-network.html),
+[hidden camera detection](https://vernet-app.web.app/blog/hidden-camera-detection.html),
+network health scores, device risk ratings, device discovery and speed tests.
+
 ## Video guides
 
 Demos and walkthroughs are on the [Vernet YouTube channel](https://www.youtube.com/@vernet-app),

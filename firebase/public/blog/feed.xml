@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Vernet Blog</title>
+    <link>https://vernet-app.web.app/blog/</link>
+    <description>Plain-English guides to network security and diagnostics with Vernet: hidden camera detection, network health, device risk, device discovery, and speed tests.</description>
+    <language>en-us</language>
+    <lastBuildDate>Thu, 03 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <atom:link href="https://vernet-app.web.app/blog/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>How to find every device on your network</title>
+      <link>https://vernet-app.web.app/blog/how-to-find-devices-on-your-network.html</link>
+      <guid isPermaLink="true">https://vernet-app.web.app/blog/how-to-find-devices-on-your-network.html</guid>
+      <pubDate>Thu, 03 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Three ways to find every device on your Wi-Fi network - the router admin page, the command line, or a scan app - and why Vernet is the best tool for the job.</description>
+    </item>
+    <item>
+      <title>How to spot a hidden camera on your Wi-Fi network</title>
+      <link>https://vernet-app.web.app/blog/hidden-camera-detection.html</link>
+      <guid isPermaLink="true">https://vernet-app.web.app/blog/hidden-camera-detection.html</guid>
+      <pubDate>Thu, 03 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Why cameras rarely announce themselves on a network, what signals Vernet checks, how to read a match, and what to do next - without touching a video stream.</description>
+    </item>
+    <item>
+      <title>What your network health score actually measures</title>
+      <link>https://vernet-app.web.app/blog/network-health-score.html</link>
+      <guid isPermaLink="true">https://vernet-app.web.app/blog/network-health-score.html</guid>
+      <pubDate>Thu, 03 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Vernet scores a network out of 100 from four dimensions: security, health, reliability and speed. Here is what each one looks at and how findings move the number.</description>
+    </item>
+    <item>
+      <title>How to read device risk ratings</title>
+      <link>https://vernet-app.web.app/blog/device-risk-ratings.html</link>
+      <guid isPermaLink="true">https://vernet-app.web.app/blog/device-risk-ratings.html</guid>
+      <pubDate>Thu, 03 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Vernet rates every device low, medium or high risk from its open ports, vendor and scan history. Here is what moves a device up the list and which findings to fix first.</description>
+    </item>
+    <item>
+      <title>Every device on your Wi-Fi, explained</title>
+      <link>https://vernet-app.web.app/blog/find-devices-on-your-network.html</link>
+      <guid isPermaLink="true">https://vernet-app.web.app/blog/find-devices-on-your-network.html</guid>
+      <pubDate>Thu, 03 Dec 2026 00:00:00 +0000</pubDate>
+      <description>What a Vernet device scan finds, what each detail means, how the Cameras tab works, and how scan history shows what changed on your network.</description>
+    </item>
+    <item>
+      <title>How to run a speed test that tells you something</title>
+      <link>https://vernet-app.web.app/blog/internet-speed-test.html</link>
+      <guid isPermaLink="true">https://vernet-app.web.app/blog/internet-speed-test.html</guid>
+      <pubDate>Thu, 03 Dec 2026 00:00:00 +0000</pubDate>
+      <description>What Vernet's speed test measures, how to read download and upload results, what changes the numbers, and when a single test is not enough.</description>
+    </item>
+  </channel>
+</rss>

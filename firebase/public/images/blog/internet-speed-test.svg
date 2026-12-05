@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
+  <title id="title">Internet speed test thumbnail</title>
+  <desc id="desc">A speedometer pushed high next to download and upload arrows with motion lines.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1d1332"/>
+      <stop offset=".55" stop-color="#140c21"/>
+      <stop offset="1" stop-color="#0b0713"/>
+    </linearGradient>
+    <radialGradient id="glow" cx=".4" cy=".62" r=".62">
+      <stop offset="0" stop-color="#a06bff" stop-opacity=".3"/>
+      <stop offset=".6" stop-color="#6f27ad" stop-opacity=".09"/>
+      <stop offset="1" stop-color="#6f27ad" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="speed" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#73dbbf"/>
+      <stop offset=".5" stop-color="#a06bff"/>
+      <stop offset="1" stop-color="#c9a6ff"/>
+    </linearGradient>
+    <pattern id="dots" width="34" height="34" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.6" fill="#c9a6ff" opacity=".13"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <rect width="1200" height="675" fill="url(#dots)"/>
+  <ellipse cx="520" cy="440" rx="470" ry="320" fill="url(#glow)"/>
+
+  <!-- gauge -->
+  <g>
+    <path d="M305 440A215 215 0 0 1 735 440" fill="none" stroke="#2a2140" stroke-width="30" stroke-linecap="round"/>
+    <path d="M305 440A215 215 0 0 1 735 440" fill="none" stroke="url(#speed)" stroke-width="30" stroke-linecap="round" stroke-dasharray="500 676"/>
+    <g stroke="#4a3a68" stroke-width="6" stroke-linecap="round">
+      <path d="M735 440H712"/>
+      <path d="M706.2 332.5l-13.9 11.5"/>
+      <path d="M627.5 253.8l-11.5 19.9"/>
+      <path d="M520 225v23"/>
+      <path d="M412.5 253.8l11.5 19.9"/>
+      <path d="M333.8 332.5l13.9 11.5"/>
+      <path d="M305 440h23"/>
+    </g>
+    <path d="M520 440L614.6 304.8" stroke="#e9dcff" stroke-width="9" stroke-linecap="round"/>
+    <circle cx="520" cy="440" r="18" fill="#150d23" stroke="#c9a6ff" stroke-width="5"/>
+    <circle cx="520" cy="440" r="6" fill="#73dbbf"/>
+  </g>
+
+  <!-- download -->
+  <g>
+    <line x1="965" y1="262" x2="1075" y2="238" stroke="#73dbbf" stroke-width="5" stroke-linecap="round" opacity=".3"/>
+    <line x1="965" y1="284" x2="1120" y2="272" stroke="#73dbbf" stroke-width="5" stroke-linecap="round" opacity=".45"/>
+    <line x1="965" y1="306" x2="1045" y2="292" stroke="#73dbbf" stroke-width="5" stroke-linecap="round" opacity=".25"/>
+    <rect x="856" y="240" width="96" height="96" rx="22" fill="#150d23" stroke="#73dbbf" stroke-width="5"/>
+    <path d="M904 268v40" stroke="#73dbbf" stroke-width="7" stroke-linecap="round"/>
+    <path d="M886 292l18 18 18-18" fill="none" stroke="#73dbbf" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <!-- upload -->
+  <g>
+    <line x1="965" y1="394" x2="1055" y2="404" stroke="#c9a6ff" stroke-width="5" stroke-linecap="round" opacity=".25"/>
+    <line x1="965" y1="416" x2="1120" y2="428" stroke="#c9a6ff" stroke-width="5" stroke-linecap="round" opacity=".45"/>
+    <line x1="965" y1="438" x2="1075" y2="462" stroke="#c9a6ff" stroke-width="5" stroke-linecap="round" opacity=".3"/>
+    <rect x="856" y="372" width="96" height="96" rx="22" fill="#150d23" stroke="#c9a6ff" stroke-width="5"/>
+    <path d="M904 444v-40" stroke="#c9a6ff" stroke-width="7" stroke-linecap="round"/>
+    <path d="M886 420l18-18 18 18" fill="none" stroke="#c9a6ff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

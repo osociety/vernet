@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
+  <title id="title">Network health score thumbnail</title>
+  <desc id="desc">A gauge showing a high score, with the four contributing dimensions marked around the arc.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1c1430"/>
+      <stop offset=".55" stop-color="#140c21"/>
+      <stop offset="1" stop-color="#0b0713"/>
+    </linearGradient>
+    <radialGradient id="glow" cx=".5" cy=".62" r=".58">
+      <stop offset="0" stop-color="#a06bff" stop-opacity=".3"/>
+      <stop offset=".6" stop-color="#6f27ad" stop-opacity=".09"/>
+      <stop offset="1" stop-color="#6f27ad" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="arc" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#73dbbf"/>
+      <stop offset=".45" stop-color="#a06bff"/>
+      <stop offset="1" stop-color="#c9a6ff"/>
+    </linearGradient>
+    <pattern id="dots" width="34" height="34" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.6" fill="#c9a6ff" opacity=".13"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bg)"/>
+  <rect width="1200" height="675" fill="url(#dots)"/>
+  <ellipse cx="600" cy="500" rx="480" ry="300" fill="url(#glow)"/>
+
+  <path d="M350 500A250 250 0 0 1 850 500" fill="none" stroke="#2a2140" stroke-width="28" stroke-linecap="round"/>
+  <path d="M350 500A250 250 0 0 1 850 500" fill="none" stroke="url(#arc)" stroke-width="28" stroke-linecap="round" stroke-dasharray="613 785"/>
+
+  <g stroke="#6b5a8f" stroke-width="3" stroke-linecap="round" opacity=".65">
+    <path d="M316 500h20"/>
+    <path d="M337.6 391.3l18.5 7.7"/>
+    <path d="M399.2 299l14.1 14.3"/>
+    <path d="M491.3 237.6l7.7 18.5"/>
+    <path d="M600 216v20"/>
+    <path d="M708.7 237.6l-7.7 18.5"/>
+    <path d="M800.8 299l-14.1 14.3"/>
+    <path d="M862.4 391.3l-18.5 7.7"/>
+    <path d="M884 500h-20"/>
+  </g>
+
+  <g>
+    <circle cx="365.1" cy="414.5" r="9" fill="#73dbbf" stroke="#0d0817" stroke-width="4"/>
+    <circle cx="494.4" cy="273.4" r="9" fill="#a06bff" stroke="#0d0817" stroke-width="4"/>
+    <circle cx="685.5" cy="265.1" r="9" fill="#c9a6ff" stroke="#0d0817" stroke-width="4"/>
+    <circle cx="826.6" cy="394.4" r="9" fill="#73dbbf" stroke="#0d0817" stroke-width="4"/>
+  </g>
+
+  <path d="M600 500L727.1 358.8" fill="none" stroke="#f5f2fb" stroke-width="9" stroke-linecap="round"/>
+  <circle cx="600" cy="500" r="18" fill="#c9a6ff"/>
+  <circle cx="600" cy="500" r="7" fill="#120b1e"/>
+</svg>
