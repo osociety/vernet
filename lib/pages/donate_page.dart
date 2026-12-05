@@ -13,14 +13,15 @@ import 'package:vernet/values/store_links.dart';
 /// The store on this platform where a rating actually reaches other users.
 enum RatingStore { play, microsoft, none }
 
-/// Channels that fund Vernet's development, mirroring the repository's
-/// README and `.github/FUNDING.yml`.
+/// Support channels, mirroring the repository's README and
+/// `.github/FUNDING.yml`.
 class DonatePage extends StatelessWidget {
   const DonatePage({super.key});
 
   static const String liberapayUrl = 'https://liberapay.com/OpenSociety/donate';
   static const String koFiUrl = 'https://ko-fi.com/fs0c13ty';
   static const String repositoryUrl = githubRepositoryUrl;
+  static const String youtubeUrl = youtubeCommunityUrl;
   static const String playStoreUrl = playStoreListingUrl;
   static const String microsoftStoreUrl = microsoftStoreListingUrl;
 
@@ -95,6 +96,14 @@ class DonatePage extends StatelessWidget {
                 title: l10n.donateStarTitle,
                 subtitle: l10n.donateStarDesc,
                 url: repositoryUrl,
+              ),
+              _channel(
+                context,
+                tileKey: WidgetKey.donateYoutubeTile.key,
+                icon: Icons.ondemand_video,
+                title: l10n.youtubeCommunityTitle,
+                subtitle: l10n.youtubeCommunityDesc,
+                url: youtubeUrl,
               ),
               if (rating == RatingStore.play)
                 _channel(

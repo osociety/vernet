@@ -129,6 +129,7 @@ enum WidgetKey implements Comparable<WidgetKey> {
   donateLiberapayTile('donateLiberapayTile'),
   donateKofiTile('donateKofiTile'),
   donateRepositoryTile('donateRepositoryTile'),
+  donateYoutubeTile('donateYoutubeTile'),
   donatePlayStoreTile('donatePlayStoreTile'),
   donateMicrosoftStoreTile('donateMicrosoftStoreTile'),
   donateSettingsTile('donateSettingsTile'),

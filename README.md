@@ -15,6 +15,7 @@ Vernet - Know your network
 [![GitHub release](https://img.shields.io/github/v/release/osociety/vernet?label=Release)](https://github.com/osociety/vernet/releases/latest)
 [![Google Play](https://img.shields.io/endpoint?url=https%3A%2F%2Fplay.cuzi.workers.dev%2Fplay%3Fid%3Dorg.fsociety.vernet.store%26hl%3Den%26gl%3DUS%26l%3D%24version&label=Google%20Play)](https://play.google.com/store/apps/details?id=org.fsociety.vernet.store)
 [![vernet](https://snapcraft.io/vernet/badge.svg)](https://snapcraft.io/vernet)
+[![YouTube](https://img.shields.io/badge/YouTube-%40vernet--app-red?logo=youtube&logoColor=white)](https://www.youtube.com/@vernet-app)
 
 ## Download
 
@@ -46,6 +47,12 @@ plain-English [guides](https://vernet-app.web.app/blog/) covering
 [how to find every device on your network](https://vernet-app.web.app/blog/how-to-find-devices-on-your-network.html),
 [hidden camera detection](https://vernet-app.web.app/blog/hidden-camera-detection.html),
 network health scores, device risk ratings, device discovery and speed tests.
+
+## Video guides
+
+Demos and walkthroughs are on the [Vernet YouTube channel](https://www.youtube.com/@vernet-app),
+and the [community tab](https://www.youtube.com/@vernet-app/community) carries
+release posts and polls.
 
 ## Screenshots
 

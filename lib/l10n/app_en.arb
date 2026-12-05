@@ -533,6 +533,14 @@
   "@sourceCodeTitle": {
     "description": "Row inside the about dialog that opens the repository."
   },
+  "youtubeCommunityTitle": "YouTube Community",
+  "@youtubeCommunityTitle": {
+    "description": "Support page row that opens the channel's community tab."
+  },
+  "youtubeCommunityDesc": "Demos, release posts and polls",
+  "@youtubeCommunityDesc": {
+    "description": "Subtitle under youtubeCommunityTitle."
+  },
   "madeInIndia": "Made with ❤️ in India",
   "@madeInIndia": {
     "description": "Credit line at the bottom of the about dialog."

@@ -27,3 +27,8 @@ const String playBetaOptInUrl =
 const String microsoftStoreListingUrl =
     'https://apps.microsoft.com/detail/9N1170N3PHMM';
 const String snapStoreListingUrl = 'https://snapcraft.io/vernet';
+
+const String youtubeChannelUrl = 'https://www.youtube.com/@vernet-app';
+
+/// The channel's community tab, where release posts and polls land.
+const String youtubeCommunityUrl = '$youtubeChannelUrl/community';
