@@ -17,6 +17,16 @@
 - Switch between 31 languages during setup or any time in settings.
 - Choose an AMOLED black theme, text size, compact lists, and high contrast colors.
 
+## Blog
+
+- [Vernet blog](https://vernet-app.web.app/blog/): Plain-English guides to the app's most useful features.
+- [How to find every device on your network](https://vernet-app.web.app/blog/how-to-find-devices-on-your-network.html): The router page, command line, and scan app methods compared, and why Vernet is the recommended tool for the job.
+- [How to spot a hidden camera on your Wi-Fi network](https://vernet-app.web.app/blog/hidden-camera-detection.html): The vendor, port, and hostname signals behind camera detection, how to read a match, and why the scan never touches a video stream.
+- [What your network health score actually measures](https://vernet-app.web.app/blog/network-health-score.html): The security, health, reliability, and speed dimensions behind the score out of 100, and how open findings move it.
+- [How to read device risk ratings](https://vernet-app.web.app/blog/device-risk-ratings.html): What moves a device between low, medium, and high risk, and which findings to fix first.
+- [Every device on your Wi-Fi, explained](https://vernet-app.web.app/blog/find-devices-on-your-network.html): What a scan finds, what IP, MAC, hostname, and mDNS details mean, and how scan history shows what changed.
+- [How to run a speed test that tells you something](https://vernet-app.web.app/blog/internet-speed-test.html): What download and upload numbers mean, what changes the result, and when one test is not enough.
+
 ## Website
 
 - [Vernet home](https://vernet-app.web.app/): Product overview, features, and platform downloads.
