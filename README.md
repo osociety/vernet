@@ -15,6 +15,7 @@ Vernet - Know your network
 [![GitHub release](https://img.shields.io/github/v/release/osociety/vernet?label=Release)](https://github.com/osociety/vernet/releases/latest)
 [![Google Play](https://img.shields.io/endpoint?url=https%3A%2F%2Fplay.cuzi.workers.dev%2Fplay%3Fid%3Dorg.fsociety.vernet.store%26hl%3Den%26gl%3DUS%26l%3D%24version&label=Google%20Play)](https://play.google.com/store/apps/details?id=org.fsociety.vernet.store)
 [![vernet](https://snapcraft.io/vernet/badge.svg)](https://snapcraft.io/vernet)
+[![YouTube](https://img.shields.io/badge/YouTube-%40vernet--app-red?logo=youtube&logoColor=white)](https://www.youtube.com/@vernet-app)
 
 ## Download
 
@@ -38,6 +39,12 @@ The Google Play build contains ads. The F-Droid and GitHub builds are ad-free.
 Vernet helps you spot possible connection and security concerns. It does not
 replace a professional security audit, but it gives you useful findings to
 review, such as devices and services that are reachable on your network.
+
+## Video guides
+
+Demos and walkthroughs are on the [Vernet YouTube channel](https://www.youtube.com/@vernet-app),
+and the [community tab](https://www.youtube.com/@vernet-app/community) carries
+release posts and polls.
 
 ## Screenshots
 

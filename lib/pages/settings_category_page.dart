@@ -590,6 +590,11 @@ class _SettingsCategoryPageState extends State<SettingsCategoryPage> {
           onTap: () => launchURLWithWarning(context, githubRepositoryUrl),
         ),
         ListTile(
+          leading: const Icon(Icons.ondemand_video),
+          title: Text(l10n.youtubeCommunityTitle),
+          onTap: () => launchURLWithWarning(context, youtubeCommunityUrl),
+        ),
+        ListTile(
           title: Text(l10n.madeInIndia, textAlign: TextAlign.center),
         ),
       ],

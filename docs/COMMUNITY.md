@@ -17,3 +17,8 @@ template is required, and questions get answered — pick the shelf that fits:
 
 Watching the repository (**Watch → Discussions**) means a new release shows up
 as a notification, and beta builds are announced there first.
+
+The [Vernet YouTube channel](https://www.youtube.com/@vernet-app) carries demos
+and walkthroughs. Its [community tab](https://www.youtube.com/@vernet-app/community)
+is where release posts and polls land; longer troubleshooting threads still
+belong in Discussions, where they stay searchable.
