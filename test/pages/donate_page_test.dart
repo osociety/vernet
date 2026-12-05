@@ -28,6 +28,7 @@ void main() {
       WidgetKey.donateLiberapayTile.key,
       WidgetKey.donateKofiTile.key,
       WidgetKey.donateRepositoryTile.key,
+      WidgetKey.donateYoutubeTile.key,
     ];
 
     testWidgets('lists every support channel', (tester) async {
@@ -57,11 +58,30 @@ void main() {
       expect(find.text(DonatePage.koFiUrl), findsOneWidget);
     });
 
+    testWidgets('the YouTube tile opens the channel community tab',
+        (tester) async {
+      await tester.pumpWidget(_wrap(const DonatePage()));
+
+      final tile = find.byKey(WidgetKey.donateYoutubeTile.key);
+      await tester.dragUntilVisible(
+        tile,
+        find.byType(ListView),
+        const Offset(0, 100),
+      );
+      await tester.tap(tile);
+      await tester.pumpAndSettle();
+
+      expect(find.text('Open this link?'), findsOneWidget);
+      expect(find.text(DonatePage.youtubeUrl), findsOneWidget);
+    });
+
     test('channels match what the repository advertises', () {
       expect(
           DonatePage.liberapayUrl, 'https://liberapay.com/OpenSociety/donate');
       expect(DonatePage.koFiUrl, 'https://ko-fi.com/fs0c13ty');
       expect(DonatePage.repositoryUrl, 'https://github.com/osociety/vernet');
+      expect(DonatePage.youtubeUrl,
+          'https://www.youtube.com/@vernet-app/community');
       expect(DonatePage.playStoreUrl, contains('org.fsociety.vernet.store'));
       expect(DonatePage.microsoftStoreUrl, contains('9N1170N3PHMM'));
     });

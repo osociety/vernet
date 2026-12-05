@@ -669,21 +669,6 @@ void main() {
       expect(find.textContaining('git-elliot'), findsNothing);
     });
 
-    testWidgets('YouTube community tile opens the channel community tab',
-        (tester) async {
-      await openAboutDialog(tester);
-
-      await tester.tap(
-        find.widgetWithText(ListTile, l10nEn().youtubeCommunityTitle),
-      );
-      await tester.pumpAndSettle();
-
-      expect(
-        find.text('https://www.youtube.com/@vernet-app/community'),
-        findsOneWidget,
-      );
-    });
-
     testWidgets('About dialog donate tile opens the donation page',
         (tester) async {
       await openAboutDialog(tester);
