@@ -13,7 +13,7 @@ dependencies:
   android_intent_plus: ^6.1.0
   # Helps implement the BLoC pattern.
   bloc: ^9.2.2
-  dart_ping: ^10.0.1
+  dart_ping: ^10.0.2
   # Remove git url and use pub version once fix is available in source. 
   drift: ^2.35.4
   drift_flutter: ^0.3.1
