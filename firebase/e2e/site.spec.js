@@ -1,8 +1,8 @@
 import { expect, test } from '@playwright/test';
 
-// `firebase/firebase.json` rewrites `**` to `/index.html`, so a missing asset
-// answers HTTP 200 with the landing page instead of a 404. Every assertion here
-// therefore judges a response by its content type, never by its status.
+// `firebase/firebase.json` serves the static tree directly with no catch-all
+// rewrite, so a missing path answers HTTP 404. Assertions still judge a 200 by
+// its content type, never assume any 200 HTML is the page under test.
 
 const ALLOWED_HOSTS = /\.web\.app$/;
 
@@ -38,15 +38,15 @@ const contentTypeOf = (response) =>
 const metaContent = (html, key) =>
   new RegExp(`<meta (?:property|name)="${key}" content="([^"]*)"`).exec(html)?.[1];
 
-const fellBackToIndex = (response) => contentTypeOf(response) === 'text/html';
+const servedAsHtml = (response) => contentTypeOf(response) === 'text/html';
 
 const IS_LOOPBACK = /^(127\.0\.0\.1|localhost|\[::1\])$/;
 
 /**
- * The `**` rewrite and the Cache-Control policy both come from firebase.json, so
- * only a real Hosting channel can be checked for them; a loopback server run
- * over firebase/public would report the harness instead of the site. Every other
- * test in this file has to pass in both places.
+ * The Cache-Control policy comes from firebase.json, so only a real Hosting
+ * channel can be checked for it; a loopback server run over firebase/public
+ * would report the harness instead of the site. Every other test in this file
+ * has to pass in both places.
  */
 const hostedByFirebase = () => !IS_LOOPBACK.test(new URL(process.env.SITE_URL).hostname);
 
@@ -199,9 +199,7 @@ test('the header keeps one line per label and no collisions at any width', async
   expect(problems, problems.join('\n')).toEqual([]);
 });
 
-test('every referenced asset is served as itself, not as the SPA fallback', async ({
-  page,
-}) => {
+test('every referenced asset is served as itself', async ({ page }) => {
   await page.goto('/');
   const references = await sameOriginReferences(page);
   expect(references.length, 'no same-origin assets found to verify').toBeGreaterThan(0);
@@ -213,7 +211,7 @@ test('every referenced asset is served as itself, not as the SPA fallback', asyn
     });
     if (!response.ok()) {
       broken.push(`${url.pathname} -> HTTP ${response.status()}`);
-    } else if (fellBackToIndex(response)) {
+    } else if (servedAsHtml(response)) {
       broken.push(`${url.pathname} -> 200 but served as text/html (missing file)`);
     }
   }
@@ -246,7 +244,7 @@ test('opengraph preview image and its SVG source are real files', async ({ page 
   const svgResponse = await page.request.get('/images/og-preview.svg', {
     failOnStatusCode: false,
   });
-  if (!svgResponse.ok() || fellBackToIndex(svgResponse)) {
+  if (!svgResponse.ok() || servedAsHtml(svgResponse)) {
     test.info().annotations.push({
       type: 'note',
       description: '/images/og-preview.svg is not deployed; skipping its hrefs.',
@@ -261,7 +259,7 @@ test('opengraph preview image and its SVG source are real files', async ({ page 
   for (const master of masters) {
     const path = new URL(master, ogUrl.origin + '/images/').pathname;
     const response = await page.request.get(path, { failOnStatusCode: false });
-    if (!response.ok() || fellBackToIndex(response)) broken.push(path);
+    if (!response.ok() || servedAsHtml(response)) broken.push(path);
   }
   expect(
     broken,
@@ -452,7 +450,7 @@ test('release history lists the newest stable builds with their artifacts', asyn
   ).toBeGreaterThan(placement.stats);
 });
 
-test('SEO and agent endpoints are real files, not the fallback page', async ({
+test('SEO and agent endpoints are real files, not the landing page', async ({
   request,
 }) => {
   const checks = [
@@ -469,7 +467,7 @@ test('SEO and agent endpoints are real files, not the fallback page', async ({
     expect(
       contentTypeOf(response),
       `${path} was served as ${contentTypeOf(response)}, not ${expectedType} — it is ` +
-        `either missing from firebase/public/ or swallowed by the ** rewrite`,
+        `either missing from firebase/public/ or served with the wrong type`,
     ).toMatch(expectedType);
     expect((await response.body()).byteLength, `${path} is empty`).toBeGreaterThan(10);
   }
@@ -482,7 +480,7 @@ test('SEO and agent endpoints are real files, not the fallback page', async ({
       failOnStatusCode: false,
     });
     expect(
-      fellBackToIndex(response),
+      servedAsHtml(response),
       `robots.txt advertises ${declared}, which is not deployed`,
     ).toBe(false);
   }
@@ -495,6 +493,17 @@ test('SEO and agent endpoints are real files, not the fallback page', async ({
       new URL(location).hostname,
       `sitemap.xml advertises the unregistered host in ${location}`,
     ).toMatch(ALLOWED_HOSTS);
+  }
+});
+
+test('an unknown path is a 404, not the landing page', async ({ request }) => {
+  for (const path of ['/definitely-not-a-page', '/blog/definitely-not-a-post.html']) {
+    const response = await request.get(path, { failOnStatusCode: false });
+    expect(response.status(), `${path} must not answer 200`).toBe(404);
+    const body = await response.text();
+    expect(body, `${path} was answered by the landing page`).not.toContain(
+      'id="feature-carousel"',
+    );
   }
 });
 
@@ -1484,7 +1493,7 @@ test('social metadata agrees with the title, description and preview', async ({ 
 test('llms.txt and the agent manifests describe this app', async ({ request }) => {
   const llms = await request.get('/llms.txt', { failOnStatusCode: false });
   expect(llms.ok(), 'llms.txt is not deployed').toBe(true);
-  expect(fellBackToIndex(llms), 'llms.txt was served as the landing page').toBe(false);
+  expect(servedAsHtml(llms), 'llms.txt was served as the landing page').toBe(false);
   const llmsText = await llms.text();
   expect(llmsText, 'llms.txt must open with its title').toMatch(/^# Vernet$/m);
   expect(llmsText, 'llms.txt must say what the app is').toMatch(/^> .{40,}/m);
@@ -1495,7 +1504,7 @@ test('llms.txt and the agent manifests describe this app', async ({ request }) =
   const catalogResponse = await request.get('/.well-known/ai-catalog.json', {
     failOnStatusCode: false,
   });
-  expect(fellBackToIndex(catalogResponse), 'ai-catalog.json was served as the landing page').toBe(
+  expect(servedAsHtml(catalogResponse), 'ai-catalog.json was served as the landing page').toBe(
     false,
   );
   const catalog = await catalogResponse.json();
@@ -1504,7 +1513,7 @@ test('llms.txt and the agent manifests describe this app', async ({ request }) =
   expect(Array.isArray(catalog.entries), 'ai-catalog.json entries must be a list').toBe(true);
 
   const ardResponse = await request.get('/.well-known/ard.json', { failOnStatusCode: false });
-  expect(fellBackToIndex(ardResponse), 'ard.json was served as the landing page').toBe(false);
+  expect(servedAsHtml(ardResponse), 'ard.json was served as the landing page').toBe(false);
   const ard = await ardResponse.json();
   expect(Array.isArray(ard.entries), 'ard.json entries must be a list').toBe(true);
 
@@ -1532,7 +1541,7 @@ test('app-ads.txt and the Google verification files are served as themselves', a
   await page.goto('/');
 
   // AdMob refuses to serve ads to an app whose developer site has no parseable
-  // app-ads.txt, and the `**` rewrite would hand it HTML.
+  // app-ads.txt, so this file has to be served as plain text, not HTML.
   const ads = await request.get('/app-ads.txt', { failOnStatusCode: false });
   expect(ads.ok(), 'app-ads.txt is not deployed').toBe(true);
   expect(contentTypeOf(ads), 'app-ads.txt must be text/plain').toMatch(/^text\/plain/);
@@ -1551,7 +1560,8 @@ test('app-ads.txt and the Google verification files are served as themselves', a
     const response = await request.get(`/${token}`, { failOnStatusCode: false });
     expect(response.ok(), `/${token} is not deployed`).toBe(true);
     const body = await response.text();
-    // Content is the only tell here: a rewrite would also answer 200 as HTML.
+    // Content is the only tell here: a different HTML file at the same path
+    // would also answer 200.
     expect(
       body,
       `/${token} answered with the landing page, not the token`,
@@ -1581,8 +1591,8 @@ test('Hosting applies the cache policy firebase.json declares', async ({ request
   );
 
   const checks = [
-    // The document is rewritten for `**`, so it must revalidate: this page carries
-    // release numbers that change on every publish.
+    // The document changes with every publish, so it must revalidate: this page
+    // carries release numbers that change on every publish.
     ['/index.html', 'no-cache'],
     ['/favicon-64.png', 'public, max-age=2592000'],
     ['/favicon.png', 'public, max-age=2592000'],
